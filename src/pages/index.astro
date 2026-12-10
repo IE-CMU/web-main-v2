@@ -1,16 +1,14 @@
 ---
+import Layout from "@layouts/MainLayout.astro";
+// import PageHome from "@components/site/PageHome.astro";
+// import { getLocale } from "@utils/locale";
+
+// This page needs to be SSR becuase of the session data for the menu.
+export const prerender = false;
+
+// const locale = getLocale(Astro);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Home">
+  <div>Hello</div>
+</Layout>
