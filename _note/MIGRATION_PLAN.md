@@ -1,8 +1,8 @@
 # IE Website v2: Migration Plan
 
-Status: draft for discussion. Last updated 2026-12-10.
+Status: draft for discussion. Last updated 2026-12-11.
 
-Move from the Next.js site in `_previous/` to Astro. Dynamic content is read from a local SQLite database that a background worker keeps up to date, so content changes never need a rebuild.
+Move from the Next.js site in `_previous/` to Astro. Dynamic content, including downloaded images and CVs, is read from a local SQLite database that a background worker keeps up to date, so content changes never need a rebuild.
 
 ## Decision log
 
@@ -12,11 +12,13 @@ Move from the Next.js site in `_previous/` to Astro. Dynamic content is read fro
 | 2026-12-10 | The **person code** (NR, AC, SR, ...) is the URL slug. It is unique across faculty and staff. |
 | 2026-12-10 | Announcements use `/announcements/[id]` (ERPNext id). |
 | 2026-12-10 | The worker downloads **images and CVs (PDF)** from ERPNext. |
-| 2026-12-10 | Downloaded media is served by an **Astro route** (`/media/[...path]`), not from `public/` and not by nginx. |
+| 2026-12-10 | Downloaded media is served by an **Astro route**, not from `public/` and not by nginx. |
 | 2026-12-10 | **Self-contained docker compose**: only the `web` container exposes a port. The VM nginx keeps its single `proxy_pass` and needs no changes. |
 | 2026-12-10 | Job framework: thin in-house registry on `croner`. Not Sidequest (its SQLite backend is not meant for production) and not BullMQ (Redis isn't worth it for about 10 cron jobs). It can be swapped later. |
 | 2026-12-10 | Static pages are **plain `.astro` files** (daisyUI usable). **Thai and English live in the same file** (`t()`, `<Bi>`, data objects; see §9). |
 | 2026-12-10 | Modern redesign. The **curriculum pages get a visual revamp**; their content format is still open. |
+| 2026-12-11 | **Stay on SQLite.** PostgreSQL was considered (to store files in the DB and to use BullMQ) and rejected: the site accepts no user input, BullMQ is not needed (and would need Redis, not PostgreSQL), and SQLite can store files too. Revisit only if the site ever has to run on more than one machine. |
+| 2026-12-11 | **Files (images, CVs, FB pictures) are stored as BLOBs in SQLite**, in a content-addressed `file` table, not on the filesystem. One transaction updates rows and files together, there are no paths to traverse, GC is a SQL `DELETE`, and one backup covers everything. |
 
 ---
 
@@ -47,8 +49,8 @@ Move from the Next.js site in `_previous/` to Astro. Dynamic content is read fro
 | CMS | Headless WordPress (WPGraphQL) | **ERPNext** custom endpoint (JSON, shaped like the old types) |
 | Data flow | ISR calls WordPress/Facebook on each revalidate | Worker syncs into SQLite and pages read SQLite |
 | Scopus | Local script writes JSON into the repo and needs a rebuild | ERPNext stores it and the worker syncs it |
-| CVs | Linked to WordPress media URL | Worker downloads the PDF and the site serves it |
-| Facebook | Called at ISR time; images use expiring FB CDN URLs plus an image proxy | Worker syncs posts and **downloads images locally** |
+| CVs | Linked to WordPress media URL | Worker stores the PDF in the DB and the site serves it |
+| Facebook | Called at ISR time; images use expiring FB CDN URLs plus an image proxy | Worker syncs posts and **stores the images in the DB** |
 | Static text (about, curriculum, service) | Markdown in `_contents/` | Plain `.astro` pages with both languages in one file |
 | Hardcoded data (former faculty, executives, contact) | Inside `.tsx` files | `.ts` data files that pages loop over |
 | URLs | `/people/faculty/[wpDatabaseId]` | `/people/[code]` (e.g. `/people/nr`) plus 301s from old ids |
@@ -63,8 +65,8 @@ Move from the Next.js site in `_previous/` to Astro. Dynamic content is read fro
  │   worker (no published port)            volume ./data                        │
  │   ┌───────────────────────┐            ┌────────────────────────┐            │
  │   │ scheduler (croner)    │──writes───►│ site.sqlite (WAL)      │            │
- │   │ job registry, jobs/*  │            │ media/img, media/cv,   │            │
- │   │ internal HTTP :4400   │            │ media/fb               │            │
+ │   │ job registry, jobs/*  │            │ content tables and     │            │
+ │   │ internal HTTP :4400   │            │ `file` BLOBs           │            │
  │   └──────────▲────────────┘            └──────────┬─────────────┘            │
  │              │ http://worker:4400/run/<job>       │ reads                    │
  │              │ (compose network only)             ▼                          │
@@ -80,11 +82,12 @@ Move from the Next.js site in `_previous/` to Astro. Dynamic content is read fro
 
 - **web**: Astro SSR with read-only SQLite access. It never calls external APIs during a page request. It serves:
   - pages
-  - `/media/*` (downloaded images and CVs, from the shared volume)
+  - `/media/*` and `/people/[code]/cv.pdf` (images and CVs, read from the `file` table)
   - `/api/hooks/erpnext` (checks the webhook secret, then forwards to the worker)
   - `/admin/*` (sync status, "run now")
 - **worker**: a separate Node process from the same image and codebase, and the only writer to SQLite. Its HTTP port (`/run/:job`, `/health`) is reachable only on the compose network.
 - **SQLite in WAL mode**: one writer and many readers at the same time. Reads take well under a millisecond, so SSR is cheap and no cache layer is needed for this traffic.
+- **Both containers run on the same Linux host** with `./data` on local disk. SQLite locking is not safe on network filesystems (NFS/SMB) or across machines.
 
 ---
 
@@ -95,7 +98,7 @@ Move from the Next.js site in `_previous/` to Astro. Dynamic content is read fro
 | Framework | Astro 7, `@astrojs/node` standalone | Already set up |
 | UI islands | Vue 3 | Only for the carousel, tabs, filters, and the mobile menu if needed |
 | Styling | Tailwind 4 and daisyUI 5 | Custom daisyUI theme for the redesign |
-| DB | SQLite with Drizzle ORM and `@libsql/client` | Already set up. Set `PRAGMA journal_mode=WAL`, `busy_timeout=5000`. |
+| DB | SQLite with Drizzle ORM and `@libsql/client` | Already set up. Set `PRAGMA journal_mode=WAL`, `busy_timeout=5000`, and `auto_vacuum=INCREMENTAL` (must be set before the first table is created) so space from deleted files can be reclaimed. Files are stored as BLOBs (§7). |
 | Validation | `zod` | Every external payload is validated before it is written. The schemas are the **contract with ERPNext**. |
 | Scheduling | `croner` behind our own `scheduler.ts` | See §6 |
 | HTTP | Native `fetch` with a small retry/timeout helper | Drops `axios` |
@@ -145,7 +148,8 @@ ERPNext will expose a custom whitelisted API (`/api/method/<app>.website_api.<re
 
 - Five pages (UG TH, Master IM, Grad, IE, Logist), with page tokens stored in env.
 - Upgrade from Graph API v19 to the current version.
-- Store posts in SQLite and download `full_picture` into `media/fb/`, because FB CDN URLs expire.
+- Store posts in SQLite and store `full_picture` in the `file` table, because FB CDN URLs expire.
+- Retention: keep images only for the latest N posts per page (e.g. 50), so the DB doesn't grow without limit.
 - Keep the old de-duplication rule (the same picture cross-posted to several pages).
 - Token health: when a request fails on the token, mark the run failed and show it on `/admin/status`.
 - Keep the token-exchange helper from `_previous/src/facebook/index.ts` as a CLI script (`pnpm fb:tokens`).
@@ -190,11 +194,11 @@ export interface SyncJob<TRaw = unknown, TParsed = unknown> {
 ### Runner rules
 
 1. **Lock per job:** a row in `job_lock` with a TTL, so a slow run never overlaps the next one.
-2. Run `fetch`, then `parse`, then `write` **inside one transaction**. Any error rolls back, so the previous data keeps serving.
+2. Run `fetch` and `parse` **outside** any transaction (never hold the write lock during a network call), then download files (rule 6). Finally run `write` and insert the new file rows **inside one `BEGIN IMMEDIATE` transaction**. Any error rolls back, so the previous data keeps serving.
 3. Upsert by external id/code. Hide or delete rows that are missing from the payload.
 4. Record every run in `sync_runs` (job, trigger, started/finished, status, counts, error, duration).
 5. Keep the last N raw payloads in `sync_payloads`, so data can be re-parsed after a transform bug fix without calling the API again.
-6. **File step** (after commit): download the images and CVs from `files()`, skipping any whose hash hasn't changed. Images go through sharp to WebP. PDFs are stored as-is, with a size limit and a MIME check. Write to a temp file, then rename, so a half-written file is never served.
+6. **File step** (before the write transaction): download the images and CVs from `files()`, skipping any whose source hash hasn't changed. Images go through sharp to WebP. PDFs are stored as-is, with a size limit (e.g. 10 MB) and a MIME check. The bytes are inserted into `file` in the same transaction as the rows that reference them, so a row never points to a missing or half-written file.
 
 ### Triggers
 
@@ -215,7 +219,7 @@ Create `src/worker/jobs/<name>.ts`, add a zod contract, add Drizzle tables and a
 | `erp.research` (centers, areas) | hourly | webhook |
 | `erp.scopus` | daily 03:00 | manual |
 | `facebook.feed` | every 30 min | manual |
-| `media.gc` (delete unreferenced files) | weekly | |
+| `media.gc` (delete unreferenced `file` rows, then `PRAGMA incremental_vacuum`) | weekly | |
 
 ---
 
@@ -228,18 +232,18 @@ person             code PK (e.g. "NR", stored upper-case), type ('faculty'|'staf
                    rank, is_phd, title_th/en, first_name_th/en, last_name_th/en, name_suffix_en,
                    full_name_th/en (computed in worker), positions_th/en (json),
                    admin_positions_th/en (json), emails (json), phones_th/en (json),
-                   education (json), links (json), photo_path, cv_path,
+                   education (json), links (json), photo_hash, cv_hash,
                    display_order, visible, erp_modified, synced_at
 research_center    id, slug UNIQUE (abbreviation), name_th/en, abbreviation, description_th/en (html),
-                   logo_path, cover_path, display_order, visible
+                   logo_hash, cover_hash, display_order, visible
 research_area      id, slug, name_th/en
 person_research_center    person_code, research_center_id, role
 person_research_area      person_code, research_area_id
 announcement       id PK (ERPNext id), title_th/en, body_th/en (sanitised html), excerpt_th/en,
-                   cover_path, published_at, expires_at, visible, erp_modified
+                   cover_hash, published_at, expires_at, visible, erp_modified
 announcement_type  id, slug, name_th/en
 announcement_announcement_type
-announcement_attachment   announcement_id, file_path, label_th/en
+announcement_attachment   announcement_id, file_hash, filename, label_th/en
 scopus_author      person_code PK, scopus_id, orcid
 scopus_metrics     person_code, period_start, period_end, scholarly_output, citation_count,
                    h_index, fwci, citations_per_pub, fetched_at
@@ -250,9 +254,11 @@ legacy_redirect    from_path PK, to_path               -- old WP ids/paths → n
 sync_runs          id, job, trigger, status, started_at, finished_at, stats (json), error
 sync_payloads      job, fetched_at, payload (json)
 job_lock           job PK, locked_until, holder
-file               path PK, kind ('img'|'cv'|'fb'), source_url, hash, mime, bytes, width, height,
-                   last_referenced_at
+file               hash PK (sha256 of the stored bytes), kind ('img'|'cv'|'fb'|'attachment'),
+                   mime, size, width, height, data BLOB, source_url, source_hash, created_at
 ```
+
+Columns ending in `_hash` reference `file.hash`, so identical files are stored once. `source_hash` (from ERPNext's `{ hash | modified }`) lets the worker skip re-downloading unchanged files. Never select `data` in list queries: only the media and CV routes read it.
 
 The existing `users_table` placeholder migration is dropped and replaced by the real schema.
 
@@ -275,12 +281,13 @@ Thai is the default with no prefix; English is under `/en/...` (matches `astro.c
 | `/research-centers`, `/research-centers/[slug]` | SSR | DB |
 | `/curriculum/[program]` | prerender | static (`undergrad`, `master-ie`, `master-im`, `master-logistics`, `phd`) |
 | `/about`, `/service`, `/contact` | prerender | static |
-| `/media/[...path]` | SSR endpoint | files from `data/media` (image/CV), `Cache-Control` set, path-traversal safe |
+| `/media/[hash].[ext]` | SSR endpoint | image or attachment from the `file` table, immutable cache |
+| `/people/[code]/cv.pdf` | SSR endpoint | the person's current CV from the `file` table; stable URL, `ETag` = hash |
 | `/api/hooks/erpnext` | SSR endpoint | HMAC-verified, forwards to the worker |
 | `/admin/status` | SSR, protected | `sync_runs`, run-now buttons |
 | `/sitemap.xml`, `/robots.txt` | SSR endpoint | DB and static list |
 
-**Media URLs:** stable paths plus a version query, e.g. `/media/cv/nr.pdf?v=<hash8>` and `/media/img/people/nr.webp?v=<hash8>`. Links never change, but browsers fetch the new file when it changes, so `Cache-Control: public, max-age=31536000, immutable` is safe. CVs are served with `Content-Disposition: inline; filename="NR-CV.pdf"`.
+**Media URLs:** images and attachments are content-addressed (`/media/<hash>.webp`). The URL changes whenever the file changes, so `Cache-Control: public, max-age=31536000, immutable` is safe, and the route accepts only a well-formed hash (no paths). CVs need a link people can share, so they use the stable `/people/nr/cv.pdf`, served with `ETag: <hash>` and `Cache-Control: no-cache` (browsers revalidate and get `304` until the CV changes), plus `Content-Disposition: inline; filename="NR-CV.pdf"`.
 
 **Redirects from the old site (301, via middleware and `legacy_redirect`):**
 
@@ -326,7 +333,7 @@ src/
     env/                 env parsing (exists)
     locale/              getLocale, useT, pick, Bilingual (exists, extended)
     repo/                read-only queries for pages: getPerson(code), listAnnouncements(...)
-    media/               path helpers and the safe file resolver for /media route
+    media/               file lookup by hash and the response helper (headers, ETag, 304)
     seo/
   db/
     schema.ts            Drizzle schema (shared by web and worker)
@@ -336,7 +343,7 @@ src/
     index.ts             entry: migrate → register jobs → start scheduler → start internal HTTP
     scheduler.ts         croner + lock + run recording (the only part to swap for BullMQ)
     runner.ts
-    files.ts             download, hash, sharp, atomic write
+    files.ts             download, hash, sharp, size and MIME checks
     http.ts              /run/:job, /health (compose network only)
     sources/
       erpnext.ts         typed client: auth, versioned envelope, file download
@@ -382,8 +389,8 @@ services:
 - **One image, two commands.** The worker runs Drizzle migrations on start; web waits for the worker to be healthy.
 - **Only web publishes a port**, bound to `127.0.0.1` so the VM nginx's existing `proxy_pass` is the only entry. No VM nginx changes. The worker has no published port.
 - `/admin/*` is protected inside Astro (basic auth from env for now; see open questions).
-- Backups: nightly `sqlite3 data/site.sqlite ".backup ..."` (cron on the host, or a tiny job in the worker). The DB is a cache and can be rebuilt with `pnpm sync all`. Downloaded media can also be re-downloaded.
-- Secrets in `.env` next to the compose file, never in the image: `ERP_URL`, `ERP_API_KEY`, `ERP_API_SECRET`, `ERP_WEBHOOK_SECRET`, FB page ids and tokens, `ADMIN_USER`, `ADMIN_PASSWORD`, `DB_FILE_NAME`, `MEDIA_DIR`.
+- Backups: nightly `sqlite3 data/site.sqlite ".backup ..."` (cron on the host, or a tiny job in the worker). Files are in the DB, so one backup covers everything. The DB is a cache and can be rebuilt with `pnpm sync all`.
+- Secrets in `.env` next to the compose file, never in the image: `ERP_URL`, `ERP_API_KEY`, `ERP_API_SECRET`, `ERP_WEBHOOK_SECRET`, FB page ids and tokens, `ADMIN_USER`, `ADMIN_PASSWORD`, `DB_FILE_NAME`.
 - Release: build and push the image (locally or CI) → on the VM `docker compose pull && docker compose up -d`.
 
 ---
@@ -396,7 +403,7 @@ services:
 | 1 | **Foundation**: schema and migrations, DB client (WAL), worker skeleton (registry, runner, lock, sync_runs, files, CLI), Dockerfile and compose | `pnpm sync all` works on fixtures | 0 |
 | 2 | **Design**: moodboard, daisyUI theme, layout, navbar/footer, core cards, bilingual helpers (done: `t()`, `<Bi>`) | Style guide page `/dev/styleguide` | runs alongside 1 |
 | 3 | **Static pages**: about, service, contact, former faculty; **curriculum revamp** | Prerendered pages | 2 |
-| 4 | **Dynamic pages**: home, announcements, people lists, `/people/[code]`, executives, research centers; `/media` route | All SSR pages on fixture data | 1, 2 |
+| 4 | **Dynamic pages**: home, announcements, people lists, `/people/[code]`, executives, research centers; `/media` and CV routes | All SSR pages on fixture data | 1, 2 |
 | 5 | **Facebook job** with media download | Live FB posts on home | 1 |
 | 6 | **ERPNext endpoint live**: switch from fixtures to the API; webhooks via `/api/hooks/erpnext` | Live data | ERPNext endpoint |
 | 7 | **Scopus via ERPNext** | Metrics and publications on profiles | ERPNext Scopus module |
@@ -413,12 +420,12 @@ Phase 7 can come after launch. Until it does, profiles show Scopus data from the
 | --- | --- |
 | ERPNext endpoint slips or changes shape | Fixtures in the agreed contract; versioned envelope; zod fails the run and old data keeps serving |
 | FB token expires or app review changes | Token health in `sync_runs`; home page degrades to announcements only |
-| SQLite write contention | Single writer (worker), WAL, `busy_timeout`, short transactions |
+| SQLite write contention | Single writer (worker), WAL, `busy_timeout`, `BEGIN IMMEDIATE`, no network calls inside a transaction |
+| DB grows from file BLOBs | FB image retention, weekly `media.gc` with `incremental_vacuum`, download size limit |
 | Person code reused in future | Codes are unique now. If a code is ever reused, `legacy_redirect` and a `former` flag handle it. Confirm the policy with the department. |
-| Private CVs exposed | The endpoint returns only CVs marked public; the worker deletes a CV file when it is no longer returned |
-| Half-downloaded file served | Download to a temp file, then rename |
+| Private CVs exposed | The endpoint returns only CVs marked public; the worker clears `cv_hash` when a CV is no longer returned, so the CV route returns 404 at once and `media.gc` deletes the bytes |
 | SEO loss on URL change | Full 301 map from the WP export, sitemap submitted at cutover |
-| Path traversal on `/media` | Resolver normalises the path and rejects anything outside `MEDIA_DIR` |
+| Path traversal on `/media` | Not possible: files are looked up by hash in the DB, and the route rejects anything that isn't a well-formed hash |
 
 ---
 
