@@ -1,14 +1,12 @@
 ---
 import MainLayout from "@components/layouts/Main.astro";
 import PageHome from "@components/site/PageHome.astro";
-import { getLocale } from "@lib/locale";
 
-// This page needs to be SSR becuase of the session data for the menu.
+// SSR: the home page will show live announcements and Facebook posts from the DB.
+// The page component reads the locale itself (Astro.currentLocale), so no prop is needed.
 export const prerender = false;
-
-const locale = getLocale(Astro);
 ---
 
-<MainLayout title="Home">
-  <PageHome locale={locale} />
+<MainLayout title={{ th: "หน้าแรก", en: "Home" }}>
+  <PageHome />
 </MainLayout>

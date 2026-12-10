@@ -1,0 +1,22 @@
+---
+// Bilingual block: keep Thai and English side by side, render the current one.
+//
+//   <Bi>
+//     <p slot="th">ภาควิชาฯ ก่อตั้งเมื่อ <strong>พ.ศ. 2516</strong></p>
+//     <p slot="en">The department was founded in <strong>1973</strong></p>
+//   </Bi>
+//
+// Use <Fragment slot="th">…</Fragment> to wrap several elements.
+// If the English slot is missing, Thai is shown (with a warning in dev).
+import { getLocale } from '@lib/locale'
+
+const locale = getLocale(Astro)
+const hasEn = Astro.slots.has('en')
+const showEn = locale === 'en' && hasEn
+
+if (import.meta.env.DEV && !hasEn) {
+  console.warn(`[Bi] Missing English slot on ${Astro.url.pathname}`)
+}
+---
+
+{showEn ? <slot name="en" /> : <slot name="th" />}

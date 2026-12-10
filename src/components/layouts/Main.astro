@@ -1,23 +1,26 @@
 ---
 import "../../styles/global.css";
-import { getLocale } from "@lib/locale";
+import { type Bilingual, useT } from "@lib/locale";
 import NavbarWrapper from "@components/navbar/Wrapper.astro";
 
 interface Props {
-  title: string;
+  // Plain string, or { th, en } to translate the page title.
+  title?: string | Bilingual;
 }
 const { title } = Astro.props;
-const locale = getLocale(Astro);
+const t = useT(Astro);
+const locale = t.locale;
+const pageTitle = typeof title === "string" ? title : title ? t(title) : "";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title ? `${title} - IE Network 2027` : 'IE Network 2027'}</title>
+    <title>{pageTitle ? `${pageTitle} - IE Network 2027` : 'IE Network 2027'}</title>
   </head>
   <body class="bg-white text-gray-900">
     <NavbarWrapper locale={locale} />

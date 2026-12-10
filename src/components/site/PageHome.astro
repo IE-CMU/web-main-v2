@@ -1,17 +1,50 @@
 ---
-import { type Locale } from "@lib/locale";
-// import { getRelativeLocaleUrl } from "astro:i18n";
+// Shared home page for both locales (src/pages/index.astro and src/pages/en/index.astro).
+// Reference pattern for bilingual pages, with Thai and English kept in this one file:
+//   1. t({ th, en })   short strings
+//   2. <Bi>            rich blocks with markup
+//   3. data objects    repeated/structured content rendered with t()
+import Bi from '@components/locale/Bi.astro'
+import { type Bilingual, useT } from '@lib/locale'
 
-interface Props {
-  locale: Locale;
-}
-const { locale } = Astro.props;
+const t = useT(Astro)
+
+// 3. Structured content: fields are Bilingual, so a missing translation is a type error.
+const programs: { key: string; title: Bilingual; years: number }[] = [
+  { key: 'undergrad', title: { th: 'ปริญญาตรี', en: 'Bachelor' }, years: 4 },
+  { key: 'master', title: { th: 'ปริญญาโท', en: 'Master' }, years: 2 },
+  { key: 'phd', title: { th: 'ปริญญาเอก', en: 'Doctoral' }, years: 3 },
+]
 ---
 
-<main>
-  {locale === "th" ? (
-    <h1>ยินดีต้อนรับสู่เว็บไซต์ของเรา!</h1>
-  ) : (
-    <h1>Welcome to our website!</h1>
-  )}
+<main class="mx-auto max-w-5xl px-4 py-10">
+  <!-- 1. Short strings -->
+  <h1 class="text-3xl font-bold">
+    {t({ th: 'ยินดีต้อนรับสู่เว็บไซต์ของเรา!', en: 'Welcome to our website!' })}
+  </h1>
+
+  <!-- 2. Rich block -->
+  <Bi>
+    <p slot="th" class="mt-4">
+      ภาควิชาวิศวกรรมอุตสาหการ <strong>มหาวิทยาลัยเชียงใหม่</strong>
+    </p>
+    <p slot="en" class="mt-4">
+      Department of Industrial Engineering, <strong>Chiang Mai University</strong>
+    </p>
+  </Bi>
+
+  <div class="mt-8 grid gap-4 sm:grid-cols-3">
+    {
+      programs.map((p) => (
+        <div class="card bg-base-200">
+          <div class="card-body">
+            <h2 class="card-title">{t(p.title)}</h2>
+            <p>
+              {p.years} {t({ th: 'ปี', en: p.years === 1 ? 'year' : 'years' })}
+            </p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
 </main>
