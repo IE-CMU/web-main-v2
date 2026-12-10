@@ -1,10 +1,13 @@
 ---
-import "../styles/global.css";
+import "../../styles/global.css";
+import { getLocale } from "@lib/locale";
+import NavbarWrapper from "@components/navbar/Wrapper.astro";
 
 interface Props {
   title: string;
 }
 const { title } = Astro.props;
+const locale = getLocale(Astro);
 ---
 
 <!doctype html>
@@ -17,7 +20,7 @@ const { title } = Astro.props;
     <title>{title ? `${title} - IE Network 2027` : 'IE Network 2027'}</title>
   </head>
   <body class="bg-white text-gray-900">
-    <!-- <Menu user={user} locale={locale} /> -->
+    <NavbarWrapper locale={locale} />
     <slot />
     <!-- <Footer locale={locale} /> -->
   </body>

@@ -1,0 +1,83 @@
+---
+import { type Locale } from "@lib/locale";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { getUrlListCustom } from "@lib/locale";
+import { type MenuItem, isMenuGroup } from "@components/navbar/menu";
+
+interface Props {
+  items: MenuItem[];
+  locale: Locale;
+  LocaleUrlList: ReturnType<typeof getUrlListCustom>;
+}
+const { items, locale, LocaleUrlList } = Astro.props;
+---
+
+<div class="drawer">
+  <input id="my-drawer-1" type="checkbox" class="drawer-toggle" />
+  <div class="drawer-content">
+    <!-- Page content here -->
+    <label for="my-drawer-1" class="btn drawer-button">
+      <svg viewBox="0 0 100 80" width="20" height="20" fill="#9E76B4">
+        <rect width="100" height="15"></rect>
+        <rect y="30" width="100" height="15"></rect>
+        <rect y="60" width="100" height="15"></rect>
+      </svg>
+    </label>
+  </div>
+  <div class="drawer-side">
+    <label
+      for="my-drawer-1"
+      aria-label="close sidebar"
+      class="drawer-overlay"
+    ></label>
+    <ul class="menu bg-base-200 min-h-full w-80 p-4 text-base">
+      <!-- Sidebar content here -->
+      {items.map((item) =>
+        isMenuGroup(item) ? (
+          <li
+            class:list={[
+              item.tone === "role" &&
+                "mt-1 rounded-box bg-violet-50 text-violet-800",
+            ]}
+          >
+            <details>
+              <summary
+                class:list={[item.tone === "role" && "hover:bg-violet-100"]}
+              >
+                {item.label[locale]}
+              </summary>
+              <ul>
+                {item.children.map((child) => (
+                  <li>
+                    <a
+                      href={child.url}
+                      class:list={[
+                        item.tone === "role" && "hover:bg-violet-100",
+                      ]}
+                    >
+                      {child.label[locale]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        ) : (
+          <li>
+            <a href={item.url}>{item.label[locale]}</a>
+          </li>
+        ),
+      )}
+
+      <div class="divider my-2"></div>
+
+      <li class="mt-4">
+        <LanguageSwitcher
+          locale={locale}
+          localeUrlList={LocaleUrlList}
+          class="justify-start"
+        />
+      </li>
+    </ul>
+  </div>
+</div>

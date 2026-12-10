@@ -1,0 +1,17 @@
+---
+import { type Locale } from "@lib/locale";
+// import { getRelativeLocaleUrl } from "astro:i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<main>
+  {locale === "th" ? (
+    <h1>ยินดีต้อนรับสู่เว็บไซต์ของเรา!</h1>
+  ) : (
+    <h1>Welcome to our website!</h1>
+  )}
+</main>

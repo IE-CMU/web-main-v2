@@ -1,0 +1,32 @@
+---
+import { type Locale } from "@lib/locale";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import NavbarDesktop from "@components/navbar/Desktop.astro";
+import NavbarMobile from "@components/navbar/Mobile.astro";
+import { getUrlListCustom } from "@lib/locale";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+// For language picker, we need to get the URL list for each locale based on the current path
+const localeUrlList = getUrlListCustom(Astro.url.pathname);
+
+// Function to get the relative URL for a given path based on the current locale
+const url = (path: string) => getRelativeLocaleUrl(locale, path);
+
+const items = [
+  { label: { en: "Home", th: "หน้าแรก" }, url: url("/") },
+  {
+    label: { en: "About", th: "เกี่ยวกับ" },
+    children: [
+      { label: { en: "Department", th: "แผนก" }, url: url("/about") },
+      { label: { en: "Contact", th: "ติดต่อ" }, url: url("/contact") },
+    ],
+  },
+];
+---
+
+<NavbarDesktop items={items} locale={locale} LocaleUrlList={localeUrlList} />
+<NavbarMobile items={items} locale={locale} LocaleUrlList={localeUrlList} />

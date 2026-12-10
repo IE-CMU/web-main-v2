@@ -1,14 +1,14 @@
 ---
-import Layout from "@layouts/MainLayout.astro";
-// import PageHome from "@components/site/PageHome.astro";
-// import { getLocale } from "@utils/locale";
+import MainLayout from "@components/layouts/Main.astro";
+import PageHome from "@components/site/PageHome.astro";
+import { getLocale } from "@lib/locale";
 
-// This page needs to be SSR becuase of the session data for the menu.
-export const prerender = false;
+// Prerender the page for static generation
+export const prerender = true;
 
-// const locale = getLocale(Astro);
+const locale = getLocale(Astro);
 ---
 
-<Layout title="Home">
-  <div>Hello</div>
-</Layout>
+<MainLayout title="Home">
+  <PageHome locale={locale} />
+</MainLayout>

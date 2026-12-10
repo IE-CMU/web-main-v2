@@ -1,0 +1,55 @@
+---
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { type Locale, getUrlListCustom } from "@lib/locale";
+import { type MenuItem, isMenuGroup } from "@components/navbar/menu";
+interface Props {
+  items: MenuItem[];
+  locale: Locale;
+  LocaleUrlList: ReturnType<typeof getUrlListCustom>;
+}
+const { items, locale, LocaleUrlList } = Astro.props;
+---
+
+<ul class="menu menu-horizontal flex-nowrap justify-self-center gap-1 text-base">
+  {items.map((item) =>
+    isMenuGroup(item) ? (
+      <li>
+        <details data-dropdown>
+          <summary
+            class:list={[
+              item.tone === "role" &&
+                "bg-violet-50 text-violet-800 hover:bg-violet-100",
+            ]}
+          >
+            {item.label[locale]}
+          </summary>
+          <ul
+            class:list={[
+              "z-50 w-max min-w-44 rounded-box shadow-md p-2",
+              item.tone === "role"
+                ? "bg-violet-50 border border-violet-200 text-violet-800"
+                : "bg-base-100",
+            ]}
+          >
+            {item.children.map((child) => (
+              <li>
+                <a
+                  href={child.url}
+                  class:list={[item.tone === "role" && "hover:bg-violet-100"]}
+                >
+                  {child.label[locale]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </li>
+    ) : (
+      <li>
+        <a href={item.url}>{item.label[locale]}</a>
+      </li>
+    ),
+  )}
+</ul>
+
+<LanguageSwitcher locale={locale} localeUrlList={LocaleUrlList} />
