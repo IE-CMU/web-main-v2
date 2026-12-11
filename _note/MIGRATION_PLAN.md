@@ -19,6 +19,9 @@ Move from the Next.js site in `_previous/` to Astro. Dynamic content, including 
 | 2026-12-10 | Modern redesign. The **curriculum pages get a visual revamp**; their content format is still open. |
 | 2026-12-11 | **Stay on SQLite.** PostgreSQL was considered (to store files in the DB and to use BullMQ) and rejected: the site accepts no user input, BullMQ is not needed (and would need Redis, not PostgreSQL), and SQLite can store files too. Revisit only if the site ever has to run on more than one machine. |
 | 2026-12-11 | **Files (images, CVs, FB pictures) are stored as BLOBs in SQLite**, in a content-addressed `file` table, not on the filesystem. One transaction updates rows and files together, there are no paths to traverse, GC is a SQL `DELETE`, and one backup covers everything. |
+| 2026-12-11 | **Curriculum is the main "product" and is expanded into several sub-pages per program** (at a glance, credit structure, courses, study plans, facilities, careers, admission, downloads). See §5.4. |
+| 2026-12-11 | **Curriculum structure** (credit structure, course groups, study plans) is transcribed once from the official curriculum PDF into typed `.ts` data per program and revision (`src/data/curriculum/`). This settles the old "`.ts` vs Markdown" question. |
+| 2026-12-11 | **Course details** (titles, descriptions, credits, hours, prerequisites) are **not** typed by hand: a `mis.courses` job pulls them from the CMU MIS TQF API, so changes in the university system show up on the site automatically. See §5.3. |
 
 ---
 
@@ -51,7 +54,8 @@ Move from the Next.js site in `_previous/` to Astro. Dynamic content, including 
 | Scopus | Local script writes JSON into the repo and needs a rebuild | ERPNext stores it and the worker syncs it |
 | CVs | Linked to WordPress media URL | Worker stores the PDF in the DB and the site serves it |
 | Facebook | Called at ISR time; images use expiring FB CDN URLs plus an image proxy | Worker syncs posts and **stores the images in the DB** |
-| Static text (about, curriculum, service) | Markdown in `_contents/` | Plain `.astro` pages with both languages in one file |
+| Static text (about, service) | Markdown in `_contents/` | Plain `.astro` pages with both languages in one file |
+| Curriculum | One Markdown page per program plus linked PDFs | Several sub-pages per program; structure in `.ts` data, course details synced from CMU MIS |
 | Hardcoded data (former faculty, executives, contact) | Inside `.tsx` files | `.ts` data files that pages loop over |
 | URLs | `/people/faculty/[wpDatabaseId]` | `/people/[code]` (e.g. `/people/nr`) plus 301s from old ids |
 
@@ -76,7 +80,8 @@ Move from the Next.js site in `_previous/` to Astro. Dynamic content, including 
  │                                      └───────────────────────────┘          │
  └──────────────────────────────────────────────────────────────────────────────┘
         ▲                         ▲
-   ERPNext API, Facebook API      ERPNext webhook → https://<site>/api/hooks/erpnext
+   ERPNext API, Facebook API,     ERPNext webhook → https://<site>/api/hooks/erpnext
+   CMU MIS TQF API
    (fetched by worker)
 ```
 
@@ -154,12 +159,125 @@ ERPNext will expose a custom whitelisted API (`/api/method/<app>.website_api.<re
 - Token health: when a request fails on the token, mark the run failed and show it on `/admin/status`.
 - Keep the token-exchange helper from `_previous/src/facebook/index.ts` as a CLI script (`pnpm fb:tokens`).
 
-### 5.3 Static content (in git)
+### 5.3 CMU MIS TQF API (course details)
+
+Course details come from the university's course registry, so the website never keeps its own copy of course descriptions.
+
+```
+GET https://mis-api.cmu.ac.th/tqf/v1/course-template?courseid=259103&academicyear=2569&academicterm=1
+```
+
+**What we know (probed 2026-12-11):**
+
+- Public, no auth. Returns a JSON **array** with zero or one course template.
+- All three parameters are required (without them: 404). **There is no bulk or list endpoint**, so it is one request per course.
+- A course has a template row for **every term** (1, 2 and 3), whether or not it is offered that term. The content can differ between years.
+- Unknown course id → `[]` with HTTP 200 (not an error).
+- No documented SLA, rate limit or versioning.
+
+**Fields we keep** (the rest is ignored):
+
+| MIS field | Our column | Notes |
+| --- | --- | --- |
+| `CourseID` | `id` | 6 digits, the join key with curriculum data |
+| `CourseCodeEng` / `CourseCodeTha` | `prefix_en` / `prefix_th` | `ENGR` / `วศ.ท.` |
+| `CourseTitleEng` / `CourseTitleTha` | `title_en` / `title_th` | |
+| `CourseDescriptionEng` / `CourseDescriptionTha` | `description_en` / `description_th` | plain text |
+| `Credit`, `TotalCredit` | `credit_text`, `credits` | `"3(3-0-6)"`, `3` |
+| `LectureHouse` (sic), `LabHour`, `SelfLearning` | `lecture_hours`, `lab_hours`, `self_study_hours` | |
+| `PreText` / `PreTextTh` | `prerequisite_en` / `prerequisite_th` | `"None"` and `""` become `null` |
+| `IsThesisOrISOrGE`, `GroupTypeGeneralEducationID` | `ge_kind`, `ge_group` | |
+| `CourseTemplateCloseTypeID`, `CourseCloseEffectYear/Term`, `TranferToCourseID` (sic) | `closed`, `closed_effective`, `replaced_by` | so the site can mark closed courses and point to the replacement |
+| `AcademicYear`, `AcademicTerm` | `source_year`, `source_term` | which template row we used |
+
+The zod contract trims strings, turns blank strings (`"    "`) into `null`, and keeps MIS's misspelled keys (`LectureHouse`, `TranferToCourseID`) inside the contract only.
+
+**`mis.courses` job:**
+
+1. **Which courses:** the union of every course id referenced in `src/data/curriculum/*.ts` (all programs, all revisions shown on the site). Courses that no curriculum references are not fetched.
+2. **Which term:** the current CMU academic year and term (Buddhist year), computed from the date, with an env override (`MIS_ACADEMIC_YEAR`, `MIS_ACADEMIC_TERM`). If a course returns `[]`, try the previous term, then the previous year, before giving up.
+3. **Fetch** with limited concurrency (4) and a short delay: about 150 to 250 requests per run.
+4. **Partial failure is normal:** one course timing out must not fail the run. Courses that fail or come back empty **keep their last stored row** and get `missing_since` set. The run is recorded as `partial` with the list of ids. If every request fails, the run counts as failed (the API is down).
+5. Compare a hash of the normalised payload with `mis_hash` and write only the rows that changed.
+6. Never delete a course row because it disappeared from MIS. Rows that no curriculum references any more are pruned by the job.
+
+### 5.4 Curriculum (main product)
+
+The curriculum is what prospective students come for, so each program gets several sub-pages instead of one long page. The source of truth is the **official curriculum document (PDF)**, plus the MIS API for course details.
+
+**Where each piece of content comes from:**
+
+| Content | Source | Changes |
+| --- | --- | --- |
+| Program facts (degree names, duration, total credits, language, tuition, PLOs) | PDF → `src/data/curriculum/<program>-<revision>.ts` | Once per curriculum revision |
+| Credit structure (categories, sub-categories, required credits) | PDF → `.ts` | Once per revision |
+| Course groups (required, major electives, ...) as **lists of course ids** | PDF → `.ts` | Once per revision |
+| Study plans (4-year regular and co-op; 2-year plan A/B; PhD) | PDF → `.ts` | Once per revision |
+| Course title, description, credits, hours, prerequisites | **MIS API** (`mis.courses`, §5.3) | Any time, synced |
+| Facilities and labs | `src/data/facilities.ts` (shared; each program picks the ones that apply) | Rarely |
+| Careers, highlights, admission and fees text | `.astro` / `.ts`, both languages | Occasionally |
+| Related faculty and research centers | DB (ERPNext) | Synced |
+| Official PDFs (curriculum document, study plan charts) | `public/files/curriculum/` | Once per revision |
+
+**Data shape (sketch):**
+
+```ts
+// src/data/curriculum/undergrad-2568.ts
+export default {
+  program: 'undergrad',
+  revision: 2568,                          // curriculum year (B.E.)
+  current: true,
+  degree: { th: '…', en: 'Bachelor of Engineering (Industrial Engineering)' },
+  totalCredits: 135,
+  structure: [                             // tree, credits per node
+    { key: 'ge', name: { th: '…', en: 'General Education' }, credits: 24, children: [/* ... */] },
+    { key: 'major', name: { th: '…', en: 'Major' }, credits: 99, children: [
+      { key: 'core', name: { th: '…', en: 'Core' }, credits: 33, courses: ['259103' /* ... */] },
+      { key: 'major-elective', name: { th: '…', en: 'Major electives' }, credits: 15, pick: [/* ids */] },
+    ]},
+    { key: 'free', name: { th: '…', en: 'Free electives' }, credits: 6 },
+  ],
+  plans: [
+    { key: 'regular', name: { th: '…', en: 'Regular' }, years: [
+      { year: 1, terms: [
+        { term: 1, items: [{ course: '259103' }, { slot: 'ge', credits: 3 } /* ... */] },
+      ]},
+    ]},
+    { key: 'coop', /* ... */ },
+  ],
+  facilities: ['ergonomics-lab', 'manufacturing-lab' /* ... */],
+  documents: [{ label: { th: '…', en: 'Curriculum document' }, file: '/files/curriculum/undergrad-2568.pdf' }],
+} satisfies Curriculum
+```
+
+(Numbers above are placeholders, not the real structure.)
+
+- Course ids are the only course information in the `.ts` file. Titles and credits come from the `course` table at render time. If a course has not been synced yet, the page shows the id with a muted "details pending" state, never an error.
+- **Consistency check** (`pnpm check:curriculum`, run in CI): each node's credits add up to its parent's, each plan adds up to `totalCredits`, every course in a plan belongs to a group, and every course id has 6 digits. After each sync, `/admin/status` also lists course ids that MIS doesn't know and courses that MIS marks as closed.
+- **Transcribing the PDF** is a one-off per revision: extract the tables (text extraction plus manual cleanup, or with Claude), write the `.ts` file, then check it against the PDF side by side. The consistency check catches most typos.
+- **Revisions:** students admitted under an older revision still follow it. The site shows the current revision; older ones are kept as `.ts` files (or only as PDFs) and linked from a "previous curricula" section.
+
+**Sub-pages per program.** A sticky sub-nav that looks like tabs, but each tab is a real URL, so it can be shared and indexed:
+
+| Sub-page | Contents |
+| --- | --- |
+| At a glance (`/curriculum/[program]`) | hero, key facts (degree, duration, credits, tuition, language, intake), highlights, PLOs, CTA to admission |
+| Structure | credit structure as a table and a stacked bar; each category links to its course list |
+| Courses | courses grouped by category, with search and filter; each row expands to show the MIS description, hours and prerequisites, and links to `/courses/[id]` |
+| Study plan | year-by-year, term-by-term layout (4-year regular and co-op for the undergraduate program, 2-year plan A/B for master's), credits per term, print-friendly |
+| Facilities | labs and equipment, with photos |
+| Careers | career paths, alumni, partner companies, co-op |
+| Admission | intake rounds, requirements, fees, links to CMU admission |
+| Downloads | official PDFs |
+
+A program leaves out sub-pages it doesn't need (for example, the PhD has no co-op plan). The sub-nav is built from the data.
+
+### 5.5 Static content (in git)
 
 - Pages are **plain `.astro` files** with both languages in the same file (§9).
 - Repeated content (former faculty, executives if hand-curated, contact, program summaries) goes in `.ts` data files under `src/data/`, using `Bilingual` fields.
 - Long prose from `_contents/*.md` is ported into `.astro` with `<Bi>` blocks.
-- **Curriculum is open:** it gets a visual revamp (overview, highlights, careers, fees, study plan, courses), using daisyUI tabs, cards, timelines and stats. Whether the course lists live in `.ts` data or imported Markdown is decided in the design phase.
+- **Curriculum:** see §5.4.
 - If any of this turns out to change often, move it to ERPNext and add a job. Pages read through `lib/repo/*` or `src/data/*`, so the switch is local.
 
 ---
@@ -196,7 +314,7 @@ export interface SyncJob<TRaw = unknown, TParsed = unknown> {
 1. **Lock per job:** a row in `job_lock` with a TTL, so a slow run never overlaps the next one.
 2. Run `fetch` and `parse` **outside** any transaction (never hold the write lock during a network call), then download files (rule 6). Finally run `write` and insert the new file rows **inside one `BEGIN IMMEDIATE` transaction**. Any error rolls back, so the previous data keeps serving.
 3. Upsert by external id/code. Hide or delete rows that are missing from the payload.
-4. Record every run in `sync_runs` (job, trigger, started/finished, status, counts, error, duration).
+4. Record every run in `sync_runs` (job, trigger, started/finished, status, counts, error, duration). Status is `ok`, `partial` (some items failed and kept their old data; used by fan-out jobs like `mis.courses`) or `failed`.
 5. Keep the last N raw payloads in `sync_payloads`, so data can be re-parsed after a transform bug fix without calling the API again.
 6. **File step** (before the write transaction): download the images and CVs from `files()`, skipping any whose source hash hasn't changed. Images go through sharp to WebP. PDFs are stored as-is, with a size limit (e.g. 10 MB) and a MIME check. The bytes are inserted into `file` in the same transaction as the rows that reference them, so a row never points to a missing or half-written file.
 
@@ -219,6 +337,7 @@ Create `src/worker/jobs/<name>.ts`, add a zod contract, add Drizzle tables and a
 | `erp.research` (centers, areas) | hourly | webhook |
 | `erp.scopus` | daily 03:00 | manual |
 | `facebook.feed` | every 30 min | manual |
+| `mis.courses` (course details from CMU MIS) | daily 04:00 | manual; also on worker start if `course` is empty |
 | `media.gc` (delete unreferenced `file` rows, then `PRAGMA incremental_vacuum`) | weekly | |
 
 ---
@@ -244,6 +363,10 @@ announcement       id PK (ERPNext id), title_th/en, body_th/en (sanitised html),
 announcement_type  id, slug, name_th/en
 announcement_announcement_type
 announcement_attachment   announcement_id, file_hash, filename, label_th/en
+course             id PK (6-digit CourseID), prefix_th/en, title_th/en, description_th/en,
+                   credits, credit_text, lecture_hours, lab_hours, self_study_hours,
+                   prerequisite_th/en, ge_kind, ge_group, closed, closed_effective, replaced_by,
+                   source_year, source_term, mis_hash, missing_since, synced_at
 scopus_author      person_code PK, scopus_id, orcid
 scopus_metrics     person_code, period_start, period_end, scholarly_output, citation_count,
                    h_index, fwci, citations_per_pub, fetched_at
@@ -279,7 +402,10 @@ Thai is the default with no prefix; English is under `/en/...` (matches `astro.c
 | `/people/former` | prerender | static data |
 | `/people/[code]` | SSR | DB: profile, education, centers, Scopus metrics and publications, CV link. Lower-case in URL (`/people/nr`); `/people/NR` 301s to lower case. |
 | `/research-centers`, `/research-centers/[slug]` | SSR | DB |
-| `/curriculum/[program]` | prerender | static (`undergrad`, `master-ie`, `master-im`, `master-logistics`, `phd`) |
+| `/curriculum` | SSR | program cards (static data) |
+| `/curriculum/[program]` | SSR | at a glance; programs: `undergrad`, `master-ie`, `master-im`, `master-logistics`, `phd` |
+| `/curriculum/[program]/[section]` | SSR | `structure`, `courses`, `study-plan`, `facilities`, `careers`, `admission`, `downloads`: curriculum data plus the `course` table |
+| `/courses/[id]` | SSR | one course from the `course` table, plus the programs and plans that use it |
 | `/about`, `/service`, `/contact` | prerender | static |
 | `/media/[hash].[ext]` | SSR endpoint | image or attachment from the `file` table, immutable cache |
 | `/people/[code]/cv.pdf` | SSR endpoint | the person's current CV from the `file` table; stable URL, `ETag` = hash |
@@ -295,6 +421,7 @@ Thai is the default with no prefix; English is under `/en/...` (matches `astro.c
 - `/research_centers/[wpId]` → `/research-centers/[slug]`
 - `/announcements/[wpId]` → `/announcements/[newId]` if they can be matched, otherwise `/announcements`
 - `/curriculum/undergrad_th` etc. → new program slugs (static map)
+- old curriculum PDF paths (`/files/undergrad_th/*.pdf`, ...) → the new `/files/curriculum/*` files
 - the same for `/en/...`
 
 ---
@@ -312,8 +439,8 @@ Thai is the default with no prefix; English is under `/en/...` (matches `astro.c
 ### 9.2 Redesign
 
 - Pick a direction before building pages: a moodboard of 2 or 3 reference university or department sites, then a custom daisyUI theme with CMU / Engineering colours, Thai-friendly fonts (IBM Plex Sans Thai, Noto Sans Thai, or Anuphan), and line heights tuned for Thai.
-- **Curriculum pages are a priority for the revamp** (the old ones were called too plain): program hero, key facts (stats), highlights, career paths, a year-by-year study plan (timeline/steps), a course list (tabs or collapse), fees and admission CTA, and the related faculty and research centers pulled from the DB.
-- Component inventory: Navbar (desktop and mobile, started), Footer, Hero/Carousel, NewsCard, FBPostCard, PersonCard, PersonProfile, MetricTiles, PublicationList, ResearchCenterCard, ProgramCard, ProgramHero, StudyPlanTimeline, Breadcrumbs, LanguageSwitcher (exists), Pagination, EmptyState.
+- **Curriculum pages are the priority for the revamp** (the old ones were called too plain). Sub-pages and content are in §5.4. Design pieces: program hero, key-fact stats, credit-structure bar, study-plan grid (years × terms, course chips coloured by category), course list with expandable rows, facility cards, and the related faculty and research centers from the DB.
+- Component inventory: Navbar (desktop and mobile, started), Footer, Hero/Carousel, NewsCard, FBPostCard, PersonCard, PersonProfile, MetricTiles, PublicationList, ResearchCenterCard, ProgramCard, ProgramHero, ProgramSubNav, CreditStructure, CourseList, CourseChip, StudyPlanGrid, FacilityCard, Breadcrumbs, LanguageSwitcher (exists), Pagination, EmptyState.
 - Requirements: mobile first, WCAG AA contrast, `prefers-reduced-motion`, Lighthouse ≥ 90.
 - SEO: `<html lang>` per locale, per-page title and description in both languages, `hreflang` alternates (absolute URLs, so configure `site` in `astro.config.mjs`), OG images, JSON-LD (`CollegeOrUniversity`, `Person`).
 
@@ -328,7 +455,8 @@ src/
     site/                shared page components (PageHome, PageAbout, PageCurriculum, ...)
     locale/              Bi.astro
     layouts/, navbar/, cards/, people/, news/, ...
-  data/                  static bilingual data (.ts): former faculty, contact, programs, ...
+  data/                  static bilingual data (.ts): former faculty, contact, programs, facilities, ...
+    curriculum/          one file per program and revision (structure, groups, plans), plus types
   lib/
     env/                 env parsing (exists)
     locale/              getLocale, useT, pick, Bilingual (exists, extended)
@@ -348,15 +476,17 @@ src/
     sources/
       erpnext.ts         typed client: auth, versioned envelope, file download
       facebook.ts
+      mis.ts             CMU MIS TQF client: course-template, academic year/term helper
     jobs/
       index.ts           registry
       erp-people.ts, erp-announcements.ts, erp-research.ts, erp-scopus.ts,
-      facebook-feed.ts, media-gc.ts
+      facebook-feed.ts, mis-courses.ts, media-gc.ts
     contracts/           zod schemas = ERPNext ↔ website contract
     fixtures/            sample payloads until ERPNext is ready
 scripts/
   fb-tokens.ts
   import-legacy.ts       one-off: WP export + old Scopus JSON → fixtures and legacy_redirect
+  check-curriculum.ts    credit sums, plan totals, course ids (run in CI)
 ```
 
 Pages read data only through `lib/repo/*` or `src/data/*`, never through raw Drizzle calls.
@@ -402,7 +532,10 @@ services:
 | 0 | **Contract**: write zod schemas from the old types; generate fixtures from the legacy data; share with the ERPNext endpoint work | `worker/contracts`, `worker/fixtures` | |
 | 1 | **Foundation**: schema and migrations, DB client (WAL), worker skeleton (registry, runner, lock, sync_runs, files, CLI), Dockerfile and compose | `pnpm sync all` works on fixtures | 0 |
 | 2 | **Design**: moodboard, daisyUI theme, layout, navbar/footer, core cards, bilingual helpers (done: `t()`, `<Bi>`) | Style guide page `/dev/styleguide` | runs alongside 1 |
-| 3 | **Static pages**: about, service, contact, former faculty; **curriculum revamp** | Prerendered pages | 2 |
+| 3 | **Static pages**: about, service, contact, former faculty | Prerendered pages | 2 |
+| 3a | **Curriculum data**: transcribe each program's current PDF into `src/data/curriculum/`, consistency check, facilities data | `.ts` files that pass `check:curriculum` | 0 |
+| 3b | **MIS courses job**: contract, client, `mis.courses`, `course` table | Details for every referenced course in SQLite | 1, 3a |
+| 3c | **Curriculum pages**: all sub-pages and `/courses/[id]` | Full curriculum section on live MIS data | 2, 3a, 3b |
 | 4 | **Dynamic pages**: home, announcements, people lists, `/people/[code]`, executives, research centers; `/media` and CV routes | All SSR pages on fixture data | 1, 2 |
 | 5 | **Facebook job** with media download | Live FB posts on home | 1 |
 | 6 | **ERPNext endpoint live**: switch from fixtures to the API; webhooks via `/api/hooks/erpnext` | Live data | ERPNext endpoint |
@@ -424,6 +557,9 @@ Phase 7 can come after launch. Until it does, profiles show Scopus data from the
 | DB grows from file BLOBs | FB image retention, weekly `media.gc` with `incremental_vacuum`, download size limit |
 | Person code reused in future | Codes are unique now. If a code is ever reused, `legacy_redirect` and a `former` flag handle it. Confirm the policy with the department. |
 | Private CVs exposed | The endpoint returns only CVs marked public; the worker clears `cv_hash` when a CV is no longer returned, so the CV route returns 404 at once and `media.gc` deletes the bytes |
+| MIS API down, slow, or changes shape (no SLA, no versioning) | Per-course failures keep the last stored row; zod fails the run on shape changes; the site never calls MIS during a request |
+| Transcription errors from the PDF | `check:curriculum` in CI; side-by-side review with the program chair before launch |
+| Curriculum `.ts` references a course that MIS doesn't know or has closed | Listed on `/admin/status` after each sync; the page shows the id with "details pending" |
 | SEO loss on URL change | Full 301 map from the WP export, sitemap submitted at cutover |
 | Path traversal on `/media` | Not possible: files are looked up by hash in the DB, and the route rejects anything that isn't a well-formed hash |
 
@@ -437,5 +573,9 @@ Phase 7 can come after launch. Until it does, profiles show Scopus data from the
 4. `/admin` auth: basic auth from env (simplest), or CMU OAuth later?
 5. Executives: derived from admin positions in ERPNext, or a hand-curated data file?
 6. Existing CMU / Engineering brand guideline (colours, logo usage) for the redesign?
-7. Curriculum content format (`.ts` data vs imported Markdown for course lists), to be decided in the design phase.
+7. ~~Curriculum content format~~: decided, `.ts` data transcribed from the PDF (§5.4).
 8. Other future sources to keep in mind: events/calendar, student awards, theses, job postings?
+9. MIS API: can we get a bulk endpoint (by faculty or by curriculum), and is there a rate limit to respect? Does MIS (TQF) also expose the **curriculum structure and study plans** (มคอ.2)? If so, the `.ts` transcription could become a second sync job.
+10. MIS term: use the current term's template, or always term 1 of the current academic year? (Descriptions can differ between years.)
+11. Which curriculum revisions get full pages: the current one only, or the current and the previous?
+12. Who owns the facilities, careers and admission content, and how often does it change (stay in git, or move to ERPNext later)?
