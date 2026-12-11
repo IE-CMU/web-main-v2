@@ -20,7 +20,8 @@ Move from the Next.js site in `_previous/` to Astro. Dynamic content, including 
 | 2026-12-11 | **Stay on SQLite.** PostgreSQL was considered (to store files in the DB and to use BullMQ) and rejected: the site accepts no user input, BullMQ is not needed (and would need Redis, not PostgreSQL), and SQLite can store files too. Revisit only if the site ever has to run on more than one machine. |
 | 2026-12-11 | **Files (images, CVs, FB pictures) are stored as BLOBs in SQLite**, in a content-addressed `file` table, not on the filesystem. One transaction updates rows and files together, there are no paths to traverse, GC is a SQL `DELETE`, and one backup covers everything. |
 | 2026-12-11 | **Curriculum is the main "product" and is expanded into several sub-pages per program** (at a glance, credit structure, courses, study plans, facilities, careers, admission, downloads). See §5.4. |
-| 2026-12-11 | **Curriculum structure** (credit structure, course groups, study plans) is transcribed once from the official curriculum PDF into typed `.ts` data per program and revision (`src/data/curriculum/`). This settles the old "`.ts` vs Markdown" question. |
+| 2026-12-11 | ~~**Curriculum structure** (credit structure, course groups, study plans) is transcribed once from the official curriculum PDF into typed `.ts` data per program and revision (`src/data/curriculum/`).~~ Superseded by the next entry. |
+| 2026-12-11 | **No shared curriculum schema.** Curricula change about every 5 years and each program presents itself differently, so each program owns a folder of plain `.astro` pages with its content written into them. Only three things are shared: a small **program registry**, one **`courses.ts` per program** (course ids in groups the program chooses), and a **component toolkit**. Directors send changes to the site maintainer, who edits the files. See §5.4. |
 | 2026-12-11 | **Course details** (titles, descriptions, credits, hours, prerequisites) are **not** typed by hand: a `mis.courses` job pulls them from the CMU MIS TQF API, so changes in the university system show up on the site automatically. See §5.3. |
 
 ---
@@ -55,7 +56,7 @@ Move from the Next.js site in `_previous/` to Astro. Dynamic content, including 
 | CVs | Linked to WordPress media URL | Worker stores the PDF in the DB and the site serves it |
 | Facebook | Called at ISR time; images use expiring FB CDN URLs plus an image proxy | Worker syncs posts and **stores the images in the DB** |
 | Static text (about, service) | Markdown in `_contents/` | Plain `.astro` pages with both languages in one file |
-| Curriculum | One Markdown page per program plus linked PDFs | Several sub-pages per program; structure in `.ts` data, course details synced from CMU MIS |
+| Curriculum | One Markdown page per program plus linked PDFs | Several sub-pages per program, written per program in `.astro`; course ids in a `courses.ts` per program, course details synced from CMU MIS |
 | Hardcoded data (former faculty, executives, contact) | Inside `.tsx` files | `.ts` data files that pages loop over |
 | URLs | `/people/faculty/[wpDatabaseId]` | `/people/[code]` (e.g. `/people/nr`) plus 301s from old ids |
 
@@ -179,7 +180,7 @@ GET https://mis-api.cmu.ac.th/tqf/v1/course-template?courseid=259103&academicyea
 
 | MIS field | Our column | Notes |
 | --- | --- | --- |
-| `CourseID` | `id` | 6 digits, the join key with curriculum data |
+| `CourseID` | `id` | 6 digits, the join key with each program's `courses.ts` |
 | `CourseCodeEng` / `CourseCodeTha` | `prefix_en` / `prefix_th` | `ENGR` / `วศ.ท.` |
 | `CourseTitleEng` / `CourseTitleTha` | `title_en` / `title_th` | |
 | `CourseDescriptionEng` / `CourseDescriptionTha` | `description_en` / `description_th` | plain text |
@@ -194,7 +195,7 @@ The zod contract trims strings, turns blank strings (`"    "`) into `null`, and 
 
 **`mis.courses` job:**
 
-1. **Which courses:** the union of every course id referenced in `src/data/curriculum/*.ts` (all programs, all revisions shown on the site). Courses that no curriculum references are not fetched.
+1. **Which courses:** the union of every course id in `src/curriculum/*/courses.ts` (all programs, all revisions shown on the site). Courses that no curriculum references are not fetched.
 2. **Which term:** the current CMU academic year and term (Buddhist year), computed from the date, with an env override (`MIS_ACADEMIC_YEAR`, `MIS_ACADEMIC_TERM`). If a course returns `[]`, try the previous term, then the previous year, before giving up.
 3. **Fetch** with limited concurrency (4) and a short delay: about 150 to 250 requests per run.
 4. **Partial failure is normal:** one course timing out must not fail the run. Courses that fail or come back empty **keep their last stored row** and get `missing_since` set. The run is recorded as `partial` with the list of ids. If every request fails, the run counts as failed (the API is down).
@@ -203,74 +204,92 @@ The zod contract trims strings, turns blank strings (`"    "`) into `null`, and 
 
 ### 5.4 Curriculum (main product)
 
-The curriculum is what prospective students come for, so each program gets several sub-pages instead of one long page. The source of truth is the **official curriculum document (PDF)**, plus the MIS API for course details.
+The curriculum is what prospective students come for, so each program gets several sub-pages instead of one long page. The **official curriculum document (PDF)** stays the authority; course details come from the MIS API.
+
+**Why there is no shared schema.** A curriculum changes about every 5 years, and each program wants to show different things (one stresses co-op, another its lab partners, the PhD its research tracks). A shared typed structure would turn every director's request into a change to a type that all five programs depend on. So each program **owns its pages**, and only three small things are shared:
+
+| Shared piece | What it is | Why it must be shared |
+| --- | --- | --- |
+| **Program registry** (`src/curriculum/registry.ts`) | Per program: slug, names, degree, current revision, card image, ordered list of sub-pages (key, label, component), legacy slugs | `/curriculum` cards, the program sub-nav, navbar, sitemap, old-URL redirects |
+| **`courses.ts`** (one per program) | Course ids, in groups the program names itself | The `mis.courses` job needs the id list (MIS has no bulk endpoint); `/courses/[id]` and course search need to know which program and group use a course |
+| **Component toolkit** | `CourseTable`, `CourseChip`, `StudyPlanGrid`, `CreditBar`, `FactTiles`, `FacilityCard`, `ProgramHero`, ... taking their data as props | Visual consistency without structural coupling |
+
+Everything else (key facts, credit structure tables, study plans, PLOs, careers, admission, facilities text) is **written directly in the program's `.astro` pages**, both languages inline (§9.1). A program can add its own one-off sections or components.
 
 **Where each piece of content comes from:**
 
 | Content | Source | Changes |
 | --- | --- | --- |
-| Program facts (degree names, duration, total credits, language, tuition, PLOs) | PDF → `src/data/curriculum/<program>-<revision>.ts` | Once per curriculum revision |
-| Credit structure (categories, sub-categories, required credits) | PDF → `.ts` | Once per revision |
-| Course groups (required, major electives, ...) as **lists of course ids** | PDF → `.ts` | Once per revision |
-| Study plans (4-year regular and co-op; 2-year plan A/B; PhD) | PDF → `.ts` | Once per revision |
+| Program facts, credit structure, study plans, PLOs, careers, admission | Program's `.astro` pages, transcribed from the PDF | Once per revision, or when the director asks |
+| Course ids and groups | Program's `courses.ts` | Once per revision |
 | Course title, description, credits, hours, prerequisites | **MIS API** (`mis.courses`, §5.3) | Any time, synced |
-| Facilities and labs | `src/data/facilities.ts` (shared; each program picks the ones that apply) | Rarely |
-| Careers, highlights, admission and fees text | `.astro` / `.ts`, both languages | Occasionally |
+| Facilities and labs | `src/data/facilities.ts` (shared; a page picks the ones it shows) | Rarely |
 | Related faculty and research centers | DB (ERPNext) | Synced |
 | Official PDFs (curriculum document, study plan charts) | `public/files/curriculum/` | Once per revision |
 
-**Data shape (sketch):**
+**Folder layout:**
 
-```ts
-// src/data/curriculum/undergrad-2568.ts
-export default {
-  program: 'undergrad',
-  revision: 2568,                          // curriculum year (B.E.)
-  current: true,
-  degree: { th: '…', en: 'Bachelor of Engineering (Industrial Engineering)' },
-  totalCredits: 135,
-  structure: [                             // tree, credits per node
-    { key: 'ge', name: { th: '…', en: 'General Education' }, credits: 24, children: [/* ... */] },
-    { key: 'major', name: { th: '…', en: 'Major' }, credits: 99, children: [
-      { key: 'core', name: { th: '…', en: 'Core' }, credits: 33, courses: ['259103' /* ... */] },
-      { key: 'major-elective', name: { th: '…', en: 'Major electives' }, credits: 15, pick: [/* ids */] },
-    ]},
-    { key: 'free', name: { th: '…', en: 'Free electives' }, credits: 6 },
-  ],
-  plans: [
-    { key: 'regular', name: { th: '…', en: 'Regular' }, years: [
-      { year: 1, terms: [
-        { term: 1, items: [{ course: '259103' }, { slot: 'ge', credits: 3 } /* ... */] },
-      ]},
-    ]},
-    { key: 'coop', /* ... */ },
-  ],
-  facilities: ['ergonomics-lab', 'manufacturing-lab' /* ... */],
-  documents: [{ label: { th: '…', en: 'Curriculum document' }, file: '/files/curriculum/undergrad-2568.pdf' }],
-} satisfies Curriculum
+```
+src/curriculum/
+  registry.ts          programs and their sub-pages
+  types.ts             Program, ProgramCourses
+  undergrad/
+    courses.ts         course ids in groups
+    Overview.astro     at a glance
+    Structure.astro
+    StudyPlan.astro
+    Careers.astro      ... only the sub-pages this program wants
+  master-ie/ ...
 ```
 
-(Numbers above are placeholders, not the real structure.)
+**`courses.ts` shape** (the only per-program data with a fixed shape, kept minimal):
 
-- Course ids are the only course information in the `.ts` file. Titles and credits come from the `course` table at render time. If a course has not been synced yet, the page shows the id with a muted "details pending" state, never an error.
-- **Consistency check** (`pnpm check:curriculum`, run in CI): each node's credits add up to its parent's, each plan adds up to `totalCredits`, every course in a plan belongs to a group, and every course id has 6 digits. After each sync, `/admin/status` also lists course ids that MIS doesn't know and courses that MIS marks as closed.
-- **Transcribing the PDF** is a one-off per revision: extract the tables (text extraction plus manual cleanup, or with Claude), write the `.ts` file, then check it against the PDF side by side. The consistency check catches most typos.
-- **Revisions:** students admitted under an older revision still follow it. The site shows the current revision; older ones are kept as `.ts` files (or only as PDFs) and linked from a "previous curricula" section.
+```ts
+// src/curriculum/undergrad/courses.ts
+export default {
+  revision: 2568,
+  groups: [
+    { key: 'core', name: { th: '…', en: 'Core courses' }, ids: ['259103' /* ... */] },
+    { key: 'major-elective', name: { th: '…', en: 'Major electives' }, ids: [/* ... */] },
+  ],
+} satisfies ProgramCourses
+```
 
-**Sub-pages per program.** A sticky sub-nav that looks like tabs, but each tab is a real URL, so it can be shared and indexed:
+Group keys and names are free per program. Pages import the groups (`<CourseTable ids={courses.groups[0].ids} />`) or write ids inline (study plan chips), but **every id used on a page must be in `courses.ts`**, or the job never fetches it.
 
-| Sub-page | Contents |
+**Rendering:** the route `/curriculum/[program]/[...section]` looks up the program and sub-page in the registry and renders its component. Course components read the `course` table by id; a course that isn't synced yet shows its id with a muted "details pending" state, never an error.
+
+**Checks** (`pnpm check:curriculum`, run in CI; light, because the structure is no longer data):
+
+- every id in `courses.ts` has 6 digits, with no duplicates inside a group;
+- every 6-digit course id that appears in a program's `.astro` files is in that program's `courses.ts`;
+- every sub-page in the registry has a component.
+
+Credit sums are not checked automatically; the director's review against the PDF replaces that. After each sync, `/admin/status` lists ids MIS doesn't know and courses MIS marks as closed.
+
+**Editing workflow:** directors send changes (marked-up PDF, document, or message) to the site maintainer, who edits the files (possibly with Claude) and sends back a preview link. No director edits files directly, so plain `.astro` is fine (no MDX).
+
+**Revisions:** students admitted under an older revision still follow it. The site shows the current revision. An older revision is normally kept only as its PDF in a "previous curricula" section; if it needs full pages, its folder is copied (`undergrad-2563/`) and added to the registry as non-current, and its `courses.ts` keeps its courses in the sync.
+
+**Sub-pages** are a menu each program picks from, not a template. A sticky sub-nav that looks like tabs, but each tab is a real URL, so it can be shared and indexed:
+
+| Sub-page | Typical contents |
 | --- | --- |
 | At a glance (`/curriculum/[program]`) | hero, key facts (degree, duration, credits, tuition, language, intake), highlights, PLOs, CTA to admission |
 | Structure | credit structure as a table and a stacked bar; each category links to its course list |
-| Courses | courses grouped by category, with search and filter; each row expands to show the MIS description, hours and prerequisites, and links to `/courses/[id]` |
-| Study plan | year-by-year, term-by-term layout (4-year regular and co-op for the undergraduate program, 2-year plan A/B for master's), credits per term, print-friendly |
+| Courses | the program's course groups, with search and filter; each row expands to show the MIS description, hours and prerequisites, and links to `/courses/[id]` |
+| Study plan | year-by-year, term-by-term layout, credits per term, print-friendly |
 | Facilities | labs and equipment, with photos |
 | Careers | career paths, alumni, partner companies, co-op |
 | Admission | intake rounds, requirements, fees, links to CMU admission |
 | Downloads | official PDFs |
 
-A program leaves out sub-pages it doesn't need (for example, the PhD has no co-op plan). The sub-nav is built from the data.
+A program can leave sub-pages out or add its own (for example a research-tracks page for the PhD). The sub-nav is built from the registry.
+
+**Cross-program course pages:**
+
+- `/courses`: search and filter across all programs (by program, group, prefix, text), from the `course` table joined with every `courses.ts`.
+- `/courses/[id]`: one course from the `course` table, plus the programs and groups that use it.
 
 ### 5.5 Static content (in git)
 
@@ -402,10 +421,10 @@ Thai is the default with no prefix; English is under `/en/...` (matches `astro.c
 | `/people/former` | prerender | static data |
 | `/people/[code]` | SSR | DB: profile, education, centers, Scopus metrics and publications, CV link. Lower-case in URL (`/people/nr`); `/people/NR` 301s to lower case. |
 | `/research-centers`, `/research-centers/[slug]` | SSR | DB |
-| `/curriculum` | SSR | program cards (static data) |
-| `/curriculum/[program]` | SSR | at a glance; programs: `undergrad`, `master-ie`, `master-im`, `master-logistics`, `phd` |
-| `/curriculum/[program]/[section]` | SSR | `structure`, `courses`, `study-plan`, `facilities`, `careers`, `admission`, `downloads`: curriculum data plus the `course` table |
-| `/courses/[id]` | SSR | one course from the `course` table, plus the programs and plans that use it |
+| `/curriculum` | SSR | program cards (registry) |
+| `/curriculum/[program]/[...section]` | SSR | sub-page component from the registry (empty section = at a glance); programs: `undergrad`, `master-ie`, `master-im`, `master-logistics`, `phd`; course components read the `course` table |
+| `/courses` | SSR | course search across all programs (`course` table plus every `courses.ts`) |
+| `/courses/[id]` | SSR | one course from the `course` table, plus the programs and groups that use it |
 | `/about`, `/service`, `/contact` | prerender | static |
 | `/media/[hash].[ext]` | SSR endpoint | image or attachment from the `file` table, immutable cache |
 | `/people/[code]/cv.pdf` | SSR endpoint | the person's current CV from the `file` table; stable URL, `ETag` = hash |
@@ -439,7 +458,7 @@ Thai is the default with no prefix; English is under `/en/...` (matches `astro.c
 ### 9.2 Redesign
 
 - Pick a direction before building pages: a moodboard of 2 or 3 reference university or department sites, then a custom daisyUI theme with CMU / Engineering colours, Thai-friendly fonts (IBM Plex Sans Thai, Noto Sans Thai, or Anuphan), and line heights tuned for Thai.
-- **Curriculum pages are the priority for the revamp** (the old ones were called too plain). Sub-pages and content are in §5.4. Design pieces: program hero, key-fact stats, credit-structure bar, study-plan grid (years × terms, course chips coloured by category), course list with expandable rows, facility cards, and the related faculty and research centers from the DB.
+- **Curriculum pages are the priority for the revamp** (the old ones were called too plain). Sub-pages and content are in §5.4. The design pieces below are a toolkit that each program's pages compose freely, not a fixed template: program hero, key-fact stats, credit-structure bar, study-plan grid (years × terms, course chips coloured by category), course list with expandable rows, facility cards, and the related faculty and research centers from the DB.
 - Component inventory: Navbar (desktop and mobile, started), Footer, Hero/Carousel, NewsCard, FBPostCard, PersonCard, PersonProfile, MetricTiles, PublicationList, ResearchCenterCard, ProgramCard, ProgramHero, ProgramSubNav, CreditStructure, CourseList, CourseChip, StudyPlanGrid, FacilityCard, Breadcrumbs, LanguageSwitcher (exists), Pagination, EmptyState.
 - Requirements: mobile first, WCAG AA contrast, `prefers-reduced-motion`, Lighthouse ≥ 90.
 - SEO: `<html lang>` per locale, per-page title and description in both languages, `hreflang` alternates (absolute URLs, so configure `site` in `astro.config.mjs`), OG images, JSON-LD (`CollegeOrUniversity`, `Person`).
@@ -456,7 +475,7 @@ src/
     locale/              Bi.astro
     layouts/, navbar/, cards/, people/, news/, ...
   data/                  static bilingual data (.ts): former faculty, contact, programs, facilities, ...
-    curriculum/          one file per program and revision (structure, groups, plans), plus types
+  curriculum/            registry.ts, types.ts, and one folder per program: courses.ts + its own .astro sub-pages (§5.4)
   lib/
     env/                 env parsing (exists)
     locale/              getLocale, useT, pick, Bilingual (exists, extended)
@@ -486,7 +505,7 @@ src/
 scripts/
   fb-tokens.ts
   import-legacy.ts       one-off: WP export + old Scopus JSON → fixtures and legacy_redirect
-  check-curriculum.ts    credit sums, plan totals, course ids (run in CI)
+  check-curriculum.ts    course ids in courses.ts, ids used in pages, registry components (run in CI)
 ```
 
 Pages read data only through `lib/repo/*` or `src/data/*`, never through raw Drizzle calls.
@@ -533,9 +552,9 @@ services:
 | 1 | **Foundation**: schema and migrations, DB client (WAL), worker skeleton (registry, runner, lock, sync_runs, files, CLI), Dockerfile and compose | `pnpm sync all` works on fixtures | 0 |
 | 2 | **Design**: moodboard, daisyUI theme, layout, navbar/footer, core cards, bilingual helpers (done: `t()`, `<Bi>`) | Style guide page `/dev/styleguide` | runs alongside 1 |
 | 3 | **Static pages**: about, service, contact, former faculty | Prerendered pages | 2 |
-| 3a | **Curriculum data**: transcribe each program's current PDF into `src/data/curriculum/`, consistency check, facilities data | `.ts` files that pass `check:curriculum` | 0 |
+| 3a | **Curriculum scaffolding**: registry, types, `courses.ts` per program (ids and groups from each PDF), `check:curriculum`, facilities data | Registry and `courses.ts` files that pass `check:curriculum` | 0 |
 | 3b | **MIS courses job**: contract, client, `mis.courses`, `course` table | Details for every referenced course in SQLite | 1, 3a |
-| 3c | **Curriculum pages**: all sub-pages and `/courses/[id]` | Full curriculum section on live MIS data | 2, 3a, 3b |
+| 3c | **Curriculum pages**: toolkit components, then each program's sub-pages (one program at a time, reviewed by its director), `/courses`, `/courses/[id]` | Full curriculum section on live MIS data | 2, 3a, 3b |
 | 4 | **Dynamic pages**: home, announcements, people lists, `/people/[code]`, executives, research centers; `/media` and CV routes | All SSR pages on fixture data | 1, 2 |
 | 5 | **Facebook job** with media download | Live FB posts on home | 1 |
 | 6 | **ERPNext endpoint live**: switch from fixtures to the API; webhooks via `/api/hooks/erpnext` | Live data | ERPNext endpoint |
@@ -558,8 +577,9 @@ Phase 7 can come after launch. Until it does, profiles show Scopus data from the
 | Person code reused in future | Codes are unique now. If a code is ever reused, `legacy_redirect` and a `former` flag handle it. Confirm the policy with the department. |
 | Private CVs exposed | The endpoint returns only CVs marked public; the worker clears `cv_hash` when a CV is no longer returned, so the CV route returns 404 at once and `media.gc` deletes the bytes |
 | MIS API down, slow, or changes shape (no SLA, no versioning) | Per-course failures keep the last stored row; zod fails the run on shape changes; the site never calls MIS during a request |
-| Transcription errors from the PDF | `check:curriculum` in CI; side-by-side review with the program chair before launch |
-| Curriculum `.ts` references a course that MIS doesn't know or has closed | Listed on `/admin/status` after each sync; the page shows the id with "details pending" |
+| Transcription errors from the PDF (credit sums are not checked automatically) | Each director reviews their program's pages against the PDF before launch; `check:curriculum` catches bad or unlisted course ids |
+| A page uses a course id missing from `courses.ts` (never synced) | `check:curriculum` fails in CI; the page shows "details pending" meanwhile |
+| A `courses.ts` references a course that MIS doesn't know or has closed | Listed on `/admin/status` after each sync; the page shows the id with "details pending" |
 | SEO loss on URL change | Full 301 map from the WP export, sitemap submitted at cutover |
 | Path traversal on `/media` | Not possible: files are looked up by hash in the DB, and the route rejects anything that isn't a well-formed hash |
 
@@ -573,9 +593,9 @@ Phase 7 can come after launch. Until it does, profiles show Scopus data from the
 4. `/admin` auth: basic auth from env (simplest), or CMU OAuth later?
 5. Executives: derived from admin positions in ERPNext, or a hand-curated data file?
 6. Existing CMU / Engineering brand guideline (colours, logo usage) for the redesign?
-7. ~~Curriculum content format~~: decided, `.ts` data transcribed from the PDF (§5.4).
+7. ~~Curriculum content format~~: decided, per-program `.astro` pages plus a `courses.ts` per program; no shared schema (§5.4).
 8. Other future sources to keep in mind: events/calendar, student awards, theses, job postings?
-9. MIS API: can we get a bulk endpoint (by faculty or by curriculum), and is there a rate limit to respect? Does MIS (TQF) also expose the **curriculum structure and study plans** (มคอ.2)? If so, the `.ts` transcription could become a second sync job.
+9. MIS API: can we get a bulk endpoint (by faculty or by curriculum), and is there a rate limit to respect? Does MIS (TQF) also expose the **curriculum structure and study plans** (มคอ.2)? If so, the `courses.ts` lists could be generated from it.
 10. MIS term: use the current term's template, or always term 1 of the current academic year? (Descriptions can differ between years.)
 11. Which curriculum revisions get full pages: the current one only, or the current and the previous?
 12. Who owns the facilities, careers and admission content, and how often does it change (stay in git, or move to ERPNext later)?
