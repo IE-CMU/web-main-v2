@@ -39,7 +39,6 @@
   "http://ie.eng.cmu.ac.th/IE2014/fileupload/cv/WR-CV.pdf": "private/files/cv/WR-CV.pdf",
   "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2023/06/16WS2x3.jpg": "files/people/ws.jpg",
   "https://ie.eng.cmu.ac.th/IE2014/fileupload/cv/WS-CV.pdf": "private/files/cv/WS-CV.pdf",
-  "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2023/06/15TY2x3.jpg": "files/people/ty.jpg",
   "http://ie.eng.cmu.ac.th/IE2014/fileupload/cv/TY-CV.pdf": "private/files/cv/TY-CV.pdf",
   "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2023/06/14KR2x3.jpg": "files/people/kr.jpg",
   "http://ie.eng.cmu.ac.th/IE2014/fileupload/cv/KR-CV.pdf": "private/files/cv/KR-CV.pdf",
@@ -70,7 +69,6 @@
   "http://ie.eng.cmu.ac.th/IE2014/fileupload/cv/NR-CV.pdf": "private/files/cv/NR-CV.pdf",
   "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2023/06/112RT2x3.jpg": "files/people/rt.jpg",
   "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2023/06/111SA2x3.jpg": "files/people/sa.jpg",
-  "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2023/06/110TK2x3.jpg": "files/people/ty.jpg",
   "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2023/06/109PS2x3.jpg": "files/people/ps.jpg",
   "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2023/06/108WK2x3.jpg": "files/people/wk.jpg",
   "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2023/06/107NJ2x3.jpg": "files/people/nj.jpg",
@@ -81,5 +79,6 @@
   "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2023/06/101WN2x3.jpg": "files/people/wn.jpg",
   "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2023/06/102SY2x3.jpg": "files/people/sy.jpg",
   "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2026/10/ประกาศภาควิชาฯ-แนวปฏิบัติการเข้าสอบสำหรั_-724x1024.jpg": "files/announcements/wp-333-1.jpg",
-  "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2026/10/ประกาศภาควิชาฯ-แนวปฏิบัติการเข้าสอบสำหรั-724x1024.jpg": "files/announcements/wp-333-2.jpg"
+  "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2026/10/ประกาศภาควิชาฯ-แนวปฏิบัติการเข้าสอบสำหรั-724x1024.jpg": "files/announcements/wp-333-2.jpg",
+  "https://ieadmin.eng.cmu.ac.th/wp-content/uploads/2023/06/110TK2x3.jpg": "files/people/tys.jpg"
 }

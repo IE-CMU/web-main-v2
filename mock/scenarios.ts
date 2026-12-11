@@ -32,16 +32,14 @@ export function erpTransform(resource: string, body: Json, mode: Mode): Json {
   const env = out.message
   switch (mode) {
     case 'empty':
-      env.data = resource === 'taxonomies' ? { research_areas: [], announcement_types: [] } : []
+      env.data = []
       return out
     case 'bad-shape':
       // A contract violation the worker must refuse (and keep serving the old data).
-      if (resource === 'taxonomies') delete env.data.research_areas
-      else if (Array.isArray(env.data) && env.data.length) {
+      if (Array.isArray(env.data) && env.data.length) {
         const first = env.data[0]
         if ('code' in first) first.code = 42
         else if ('title' in first) delete first.title
-        else if ('slug' in first) first.slug = 'Not A Key!'
       }
       return out
     case 'v2':
@@ -68,6 +66,14 @@ function erpV2(resource: string, out: Json): Json {
       a.photo = { ...b.photo }
       a.modified = now
     }
+    // One research area is renamed in ERPNext: every person tagged with it carries the new name.
+    const renamed = env.data.find((p: Json) => p.research_areas?.length)?.research_areas[0]?.key
+    for (const p of env.data)
+      for (const t of p.research_areas ?? [])
+        if (t.key === renamed) {
+          t.name = { th: `${t.name.th} (ใหม่)`, en: `${t.name.en ?? t.name.th} (renamed)` }
+          p.modified = now
+        }
     // One phone number changes.
     if (env.data[0]?.phones?.[0]) {
       env.data[0].phones[0].number = '053-944-000'

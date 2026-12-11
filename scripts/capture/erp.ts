@@ -21,7 +21,7 @@ import {
   type ErpResource,
   type Person,
   type ScopusProfile,
-  type Taxonomies,
+  type Tag,
   erpResponses,
 } from '../../src/worker/contracts/erp.ts'
 import type { FileRef } from '../../src/worker/contracts/common.ts'
@@ -168,12 +168,10 @@ async function fetchFile(src: string, relNoExt: string): Promise<FileRef | null>
   return null
 }
 
-// ---------------------------------------------------------------- taxonomies
+// ---------------------------------------------------------------- tags (sent inside people and announcements)
 
 const researchAreas = wp.researchAreas.nodes
   .map((n) => ({ key: slug(n.slug), name: { th: n.name.trim(), en: n.name.trim() } }))
-  .sort((a, b) => a.name.en.localeCompare(b.name.en))
-  .map((t, order) => ({ ...t, order }))
 
 const TYPE_TH: Record<string, string> = {
   undergraduate: 'ปริญญาตรี',
@@ -185,9 +183,18 @@ const announcementTypes = [
   { key: 'general', name: { th: 'ทั่วไป', en: 'General' } },
   ...wp.announcementTypes.nodes.map((n) => ({ key: slug(n.slug), name: { th: TYPE_TH[n.slug] ?? n.name, en: n.name } })),
   { key: 'policy', name: { th: 'ระเบียบและแนวปฏิบัติ', en: 'Policies and Regulations' } },
-].map((t, order) => ({ ...t, order }))
+]
 
-const taxonomies: Taxonomies = { research_areas: researchAreas, announcement_types: announcementTypes }
+const tagLookup = (tags: Tag[]) => {
+  const byKey = new Map(tags.map((t) => [t.key, t]))
+  return (key: string): Tag => {
+    const t = byKey.get(key)
+    if (!t) throw new Error(`unknown tag ${key}`)
+    return t
+  }
+}
+const researchArea = tagLookup(researchAreas)
+const announcementType = tagLookup(announcementTypes)
 
 // ---------------------------------------------------------------- people
 
@@ -228,12 +235,26 @@ const orcidOf = (s: string | undefined) => s?.match(/\d{4}-\d{4}-\d{4}-\d{3}[\dX
 const POST_NOMINAL: Record<string, string> = { 'Ph.D.': 'Ph.D.', 'D.Eng': 'D.Eng.', 'M.Eng': 'M.Eng.' }
 
 const people: Person[] = []
+
+// WordPress has codes used twice (TY: a lecturer and a staff member). Codes are unique in ERPNext,
+// so a repeated code gets a placeholder suffix here until the real one is assigned there.
+const usedCodes = new Set<string>()
+function uniqueCode(raw: unknown, who: string) {
+  let code = String(raw).trim().toUpperCase()
+  if (usedCodes.has(code)) {
+    const alt = `${code.slice(0, 3)}S`
+    console.warn(`  code ${code} is used twice in WordPress; ${who} gets placeholder ${alt}`)
+    code = alt
+  }
+  usedCodes.add(code)
+  return code
+}
 const legacyPeople: Record<number, string> = {}
 
 for (const node of wp.faculties.nodes) {
   const f = node.faculty_fields
   if (!f.displayWebsite) continue
-  const code = String(f.ieCode).trim().toUpperCase()
+  const code = uniqueCode(f.ieCode, `${f.firstnameEn} ${f.lastnameEn}`)
   legacyPeople[node.databaseId] = code
   const phonesTh = jsonArray(f.phoneThJson)
   const scopus = oldScopus(code)
@@ -270,7 +291,7 @@ for (const node of wp.faculties.nodes) {
       homepage: url(f.linkPersonalHomepage),
       orcid: orcidOf(scopus?.author?.orcid),
     },
-    research_areas: node.researchAreas.nodes.map((n) => slug(n.slug)),
+    research_areas: node.researchAreas.nodes.map((n) => researchArea(slug(n.slug))),
     photo: f.profileImage ? await fetchFile(f.profileImage.sourceUrl, `files/people/${code.toLowerCase()}`) : null,
     // CVs are private files in ERPNext: downloaded with the API token.
     cv: f.linkCv ? await fetchFile(f.linkCv, `private/files/cv/${code}-CV`) : null,
@@ -282,7 +303,7 @@ for (const node of wp.faculties.nodes) {
 for (const node of wp.staffs.nodes) {
   const s = node.staff_fields
   if (!s.displayWebsite) continue
-  const code = String(s.ieCode).trim().toUpperCase()
+  const code = uniqueCode(s.ieCode, `${s.firstnameEn} ${s.lastnameEn}`)
   legacyPeople[node.databaseId] = code
   const posTh = jsonArray(s.positionThJson)
   const posEn = jsonArray(s.positionEnJson)
@@ -377,7 +398,7 @@ for (const a of wp.announcements.nodes) {
     body: { th: body.trim(), en: null },
     summary: null,
     cover: a.announcement_fields.coverPhoto ? await fetchFile(a.announcement_fields.coverPhoto.sourceUrl, `files/announcements/${id}-cover`) : null,
-    types: ['policy', ...a.announcementTypes.nodes.map((n) => slug(n.slug))],
+    types: ['policy', ...a.announcementTypes.nodes.map((n) => slug(n.slug))].map(announcementType),
     published_at: bkk(a.date),
     expires_at: null,
     pinned: false,
@@ -433,7 +454,7 @@ for (const [i, { page, post }] of news.entries()) {
     body: { th: paragraphs.join('\n'), en: null },
     summary: i === 1 ? { th: title, en: null } : null,
     cover: { url: `${BASE}/${rel}`, hash: md5(bytes), size: bytes.length, mime: picture.endsWith('png') ? 'image/png' : 'image/jpeg' },
-    types: PAGE_TYPES[page.key] ?? ['general'],
+    types: (PAGE_TYPES[page.key] ?? ['general']).map(announcementType),
     published_at: published,
     // One item expires in the future, so the field is exercised; expired items are never returned.
     expires_at: i === 2 ? '2027-06-30T23:59:59+07:00' : null,
@@ -448,7 +469,6 @@ for (const [i, { page, post }] of news.entries()) {
 
 const out: Record<ErpResource, unknown> = {
   people,
-  taxonomies,
   announcements,
   scopus,
 }

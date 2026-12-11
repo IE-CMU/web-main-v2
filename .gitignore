@@ -24,7 +24,7 @@ pnpm-debug.log*
 .idea/
 
 # local development data
-data/
+/data/
 
 # Previous version of the project
 _previous/

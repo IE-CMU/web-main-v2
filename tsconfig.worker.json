@@ -1,0 +1,17 @@
+{
+  // Code that plain Node runs (worker, mock, capture scripts): relative .ts imports, no aliases.
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["src/worker", "src/db", "src/curriculum", "src/data", "src/lib/media", "mock", "scripts"],
+  "exclude": ["src/db/client.ts"]
+}

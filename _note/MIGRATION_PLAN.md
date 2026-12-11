@@ -32,6 +32,8 @@ Move from the Next.js site in `_previous/` to Astro. Dynamic content, including 
 | 2026-12-11 | **Build against a mock upstream first.** A mock HTTP server serves the new ERPNext endpoints, the Graph API and MIS from fixtures, with failure scenarios. Fixtures are captured once from the old WordPress site, the old Scopus JSON, the real Facebook pages and the real MIS API, and are committed (photos and CVs included). See §5.6. |
 | 2026-12-11 | **Worker first cut: the real runner, triggered from the CLI** (`pnpm sync <job\|all>`). Cron, the internal HTTP and the admin API come later. |
 | 2026-12-11 | **Research centers are static pages in git**, like the curriculum (rarely change, each wants its own presentation). They are not in the ERPNext API; members are listed by person code in the website's research-center registry. |
+| 2026-12-11 | **Phase 1 built** (2026-12-11): schema, worker runner, jobs, `pnpm sync`. `FB_GRAPH_URL` and `MIS_URL` have no defaults, so a development `.env` can't reach the real services by accident. Person codes must be unique: the contract rejects a repeated code. |
+| 2026-12-11 | **No taxonomies resource.** Research areas come inside each person, announcement types inside each announcement, as `{key, name}` tags. The website rebuilds its `research_area` and `announcement_type` tables from them, and sorts tags by English name. |
 | 2026-12-11 | **Facebook de-duplication** by share root (`parent_id ?? id`) plus an image perceptual hash; the copy from the **highest-priority page** is shown. Priority is the order of `FB_PAGES` in env. See §5.2. |
 
 ---
@@ -136,7 +138,7 @@ The same person owns ERPNext and this website, so the API is **designed for this
 In short:
 
 - One whitelisted method per resource, versioned in the path: `/api/method/ie_web.api.v1.<resource>`, read-only API user, `{ version, generated_at, data }` envelope.
-- Resources: `people` (faculty and staff), `taxonomies` (research areas, announcement types), `announcements` (`news` and `permanent`), `scopus`.
+- Resources: `people` (faculty and staff, with their research areas), `announcements` (`news` and `permanent`, with their types), `scopus`. Tags travel inside the records that use them; there is no lookup resource.
 - **Full snapshot** on every call: ERPNext leaves out what shouldn't be shown (hidden people, private CVs, drafts, expired or too-old news), and the worker removes whatever is missing. With about 100 people and a few hundred announcements there is no need for incremental sync.
 - Bilingual values are `{ th, en | null }`; files are `{ url, hash, size, mime }` with Frappe's `content_hash`, so files are downloaded only when they change.
 - **No webhooks.** After editing in ERPNext, the admin presses "Sync website" in ERPNext, which calls the website's admin API (§6). A slow cron is the safety net.
@@ -406,8 +408,8 @@ export interface SyncJob<TRaw = unknown, TParsed = unknown> {
 1. **Lock per job:** a row in `job_lock` with a TTL, so a slow run never overlaps the next one.
 2. Run `fetch` and `parse` **outside** any transaction (never hold the write lock during a network call), then download files (rule 7). Finally run `write` and insert the new file rows **inside one `BEGIN IMMEDIATE` transaction**. Any error rolls back, so the previous data keeps serving.
 3. Upsert by external id/code. Hide or delete rows that are missing from the payload.
-4. Record every run in `sync_runs` (job, trigger, started/finished, status, counts, error, duration). Status is `ok`, `partial` (some items failed and kept their old data; used by fan-out jobs like `mis.courses`) or `failed`.
-5. Keep the last N raw payloads in `sync_payloads`, so data can be re-parsed after a transform bug fix without calling the API again.
+4. Record every run in `sync_run` (job, trigger, started/finished, status, counts, error, duration). Status is `ok`, `partial` (some items failed and kept their old data; used by fan-out jobs like `mis.courses`), `failed`, or `skipped` (the job was already running). Runs left `running` by a worker that died are marked failed at the next start.
+5. Keep the last N raw payloads in `sync_payload`, so data can be re-parsed after a transform bug fix without calling the API again.
 6. **Empty payload = upstream problem:** a list that comes back empty keeps the current data and fails the run, unless the contract says the resource may be empty (announcements).
 7. **File step** (before the write transaction): download the images and CVs from `files()`, skipping any whose source hash hasn't changed. Images go through sharp to WebP. PDFs are stored as-is, with a size limit (e.g. 10 MB) and a MIME check. The bytes are inserted into `file` in the same transaction as the rows that reference them, so a row never points to a missing or half-written file.
 
@@ -418,7 +420,7 @@ export interface SyncJob<TRaw = unknown, TParsed = unknown> {
 
   ```
   POST /api/admin/sync/<job>      job name, or "erp" (all ERPNext jobs) or "all"  → 202 { run_id }
-  GET  /api/admin/runs            recent sync_runs (status, counts, errors)
+  GET  /api/admin/runs            recent sync_run rows (status, counts, errors)
   GET  /api/admin/runs/<run_id>   one run
   Authorization: Bearer <ADMIN_TOKEN>
   ```
@@ -449,9 +451,8 @@ Create `src/worker/jobs/<name>.ts`, add a zod contract, add Drizzle tables and a
 
 | Job | Schedule | Also triggered by |
 | --- | --- | --- |
-| `erp.announcements` | every 6 h | ERPNext button, admin API |
-| `erp.people` (faculty and staff, photos, CVs) | every 6 h | ERPNext button, admin API |
-| `erp.taxonomies` (research areas, announcement types) | every 6 h | ERPNext button, admin API |
+| `erp.announcements` (with announcement types) | every 6 h | ERPNext button, admin API |
+| `erp.people` (faculty and staff, research areas, photos, CVs) | every 6 h | ERPNext button, admin API |
 | `erp.scopus` | daily 03:00 | ERPNext button, admin API |
 | `facebook.feed` | every 30 min | admin API |
 | `mis.courses` (course details from CMU MIS) | daily 04:00 | manual; also on worker start if `course` is empty |
@@ -459,52 +460,55 @@ Create `src/worker/jobs/<name>.ts`, add a zod contract, add Drizzle tables and a
 
 ---
 
-## 7. Database schema (first pass)
+## 7. Database schema
+
+As built in phase 1: [`src/db/schema.ts`](../src/db/schema.ts), migration `src/db/migration/*_init`. Times are ISO 8601 UTC strings.
 
 Bilingual content uses `_th` / `_en` column pairs. If `_en` is empty, display falls back to `_th` (the `t()` helper does this).
 
 ```
 person             code PK (e.g. "NR", stored upper-case), type ('faculty'|'staff'),
-                   rank, has_phd, honorific_th/en, first_name_th/en, last_name_th/en,
+                   rank, has_doctorate, post_nominal, honorific_th/en, first_name_th/en, last_name_th/en,
                    full_name_th/en (computed in worker), emails (json), phones (json),
                    education (json), links (json), photo_hash, cv_hash,
                    display_order, erp_modified, synced_at
 person_position    person_code, kind ('admin'|'job'), key, title_th/en, display_order
-research_area      key PK, name_th/en, display_order
+research_area      key PK, name_th/en          -- rebuilt by erp.people from the tags it receives
 person_research_area      person_code, research_area_key
 announcement       id PK (ERPNext id), kind ('news'|'permanent'), title_th/en,
                    body_th/en (sanitised html, ERPNext image links rewritten to /media),
                    summary_th/en, cover_hash, published_at, expires_at, pinned,
                    display_order, legacy_wp_id, erp_modified
-announcement_type  key PK, name_th/en, display_order
-announcement_announcement_type
-announcement_attachment   announcement_id, file_hash, filename, label_th/en
+announcement_type  key PK, name_th/en          -- rebuilt by erp.announcements
+announcement_type_link    announcement_id, type_key
+announcement_attachment   announcement_id, position, file_hash, filename, label_th/en
 course             id PK (6-digit CourseID), prefix_th/en, title_th/en, description_th/en,
                    credits, credit_text, lecture_hours, lab_hours, self_study_hours,
                    prerequisite_th/en, ge_kind, ge_group, closed, closed_effective, replaced_by,
                    source_year, source_term, mis_hash, missing_since, synced_at
-scopus_author      person_code PK, scopus_id, orcid
-scopus_metrics     person_code, period_start, period_end, scholarly_output, citation_count,
-                   h_index, fwci, citations_per_pub, fetched_at
+scopus_author      person_code PK, scopus_id, orcid, fetched_at
+scopus_metrics     person_code PK, from_year, to_year, scholarly_output, citations,
+                   h_index, fwci, citations_per_pub
 publication        id PK, source ('scopus'|'manual'), type, title, authors, venue, year, date,
                    doi, url, scopus_eid, cited_by, extra (json)   -- common core; Scopus fields optional
 person_publication person_code, publication_id, display_order
 
 facebook_post      id PK (Graph id), page_key, created_time, message, permalink_url,
                    status_type, root_id (post-id part of parent_id ?? id), image_key,
-                   image_phash, image_hash, canonical_id (recomputed each run), fetched_at
+                   image_hash, canonical_id (recomputed each run), fetched_at
 
 legacy_redirect    from_path PK, to_path               -- old WP ids/paths → new URLs (301)
-sync_runs          id, job, trigger, status, started_at, finished_at, stats (json), error
-sync_payloads      job, fetched_at, payload (json)
-job_lock           job PK, locked_until, holder
+sync_run           id, job, trigger, status, started_at, finished_at, duration_ms, stats (json), error
+sync_payload       id, job, run_id, fetched_at, payload (json)   -- last 5 per job
+job_lock           job PK, holder, run_id, locked_until
 file               hash PK (sha256 of the stored bytes), kind ('img'|'cv'|'fb'|'attachment'),
-                   mime, size, width, height, data BLOB, source_url, source_hash, created_at
+                   mime, size, width, height, phash (Facebook dHash), data BLOB, created_at
+file_source        (kind, source_key) PK, hash, source_url, created_at
 ```
 
-Columns ending in `_hash` reference `file.hash`, so identical files are stored once. `source_hash` (ERPNext's `content_hash`, or the Facebook image key) lets the worker skip re-downloading unchanged files. Never select `data` in list queries: only the media and CV routes read it.
+Columns ending in `_hash` reference `file.hash`, so identical files are stored once. `file_source` maps a source key (ERPNext's `content_hash`, the Facebook image key, or the URL for images inside announcement bodies) to the stored file, so the worker skips re-downloading unchanged files; several sources can share one file. Images are stored as WebP at a maximum width (portraits 800, covers and body images 1600, Facebook 1200); CVs and attachments as they are. `media.gc` deletes files nothing references, 7 days after they were stored, then runs `PRAGMA incremental_vacuum`. Never select `data` in list queries: only the media and CV routes read it.
 
-The existing `users_table` placeholder migration is dropped and replaced by the real schema.
+The web opens the database read-only (`query_only`); only the worker migrates and writes. Each run writes in one `BEGIN IMMEDIATE` transaction.
 
 ---
 
@@ -600,7 +604,7 @@ src/
       mis.ts             CMU MIS TQF client: course-template, academic year/term helper
     jobs/
       index.ts           registry
-      erp-people.ts, erp-announcements.ts, erp-taxonomies.ts, erp-scopus.ts,
+      erp-people.ts, erp-announcements.ts, erp-scopus.ts,
       facebook-feed.ts, mis-courses.ts, media-gc.ts
     contracts/           zod schemas = ERPNext ↔ website contract
 scripts/
@@ -654,7 +658,7 @@ services:
 | # | Phase | Output | Depends on |
 | --- | --- | --- | --- |
 | 0 | **Contract and mock**: zod schemas from [`erpnext_api.md`](erpnext_api.md), Graph and MIS contracts; capture scripts; mock server with scenarios | `worker/contracts`, `mock/` serving all sources from committed fixtures | |
-| 1 | **Foundation**: schema and migrations, DB client (WAL), worker runner (registry, lock, sync_runs, files) and CLI (`pnpm sync`); cron and internal HTTP later | `pnpm sync all` works against the mock, every scenario behaves as §6 says | 0 |
+| 1 ✅ | **Foundation**: schema and migrations, DB client (WAL), worker runner (registry, lock, sync_run, files) and CLI (`pnpm sync`); cron and internal HTTP later | `pnpm sync all` works against the mock, every scenario behaves as §6 says | 0 |
 | 2 | **Design**: moodboard, daisyUI theme, layout, navbar/footer, core cards, bilingual helpers (done: `t()`, `<Bi>`) | Style guide page `/dev/styleguide` | runs alongside 1 |
 | 3 | **Static pages**: about, service, contact, former faculty | Prerendered pages | 2 |
 | 3a | **Curriculum scaffolding**: registry, types, `courses.ts` per program (ids and groups from each PDF), `check:curriculum`, facilities data | Registry and `courses.ts` files that pass `check:curriculum` | 0 |
@@ -676,7 +680,7 @@ Phase 7 can come after launch. Until it does, profiles show Scopus data from the
 | Risk | Mitigation |
 | --- | --- |
 | ERPNext endpoint slips or changes shape | Mock server on the agreed contract; versioned envelope; zod fails the run and old data keeps serving |
-| FB token expires or app review changes | Token health in `sync_runs`; home page degrades to announcements only |
+| FB token expires or app review changes | Token health in `sync_run`; home page degrades to announcements only |
 | SQLite write contention | Single writer (worker), WAL, `busy_timeout`, `BEGIN IMMEDIATE`, no network calls inside a transaction |
 | DB grows from file BLOBs | FB image retention, weekly `media.gc` with `incremental_vacuum`, download size limit |
 | Person code reused in future | Codes are unique now. If a code is ever reused, `legacy_redirect` and a `former` flag handle it. Confirm the policy with the department. |
@@ -704,3 +708,5 @@ Phase 7 can come after launch. Until it does, profiles show Scopus data from the
 10. MIS term: use the current term's template, or always term 1 of the current academic year? (Descriptions can differ between years.)
 11. ~~Which curriculum versions get full pages~~: decided, all of them, permanently (§5.4). Still needed: the version years of each program.
 12. Who owns the facilities, careers and admission content, and how often does it change (stay in git, or move to ERPNext later)?
+13. **Code `TY` is used twice in WordPress**: lecturer Tanyanuparb Anantana and staff member Thunyaluk Kitiviriyachai. Codes must be unique in ERPNext; the fixtures give the staff member the placeholder `TYS` until the real code is chosen. The lecturer's fixture photo was lost (both were saved as `ty.jpg`) and comes back on the next `capture:erp` (WordPress was down, HTTP 502, on 2026-12-11).
+14. Facebook token expiry warnings (`debug_token`) arrive with the Telegram alerts in phase 6; until then an expired token shows as a failed `facebook.feed` run.

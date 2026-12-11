@@ -18,10 +18,34 @@
         "summary": null,
         "cover": null,
         "types": [
-          "policy",
-          "doctoral",
-          "master",
-          "undergraduate"
+          {
+            "key": "policy",
+            "name": {
+              "th": "ระเบียบและแนวปฏิบัติ",
+              "en": "Policies and Regulations"
+            }
+          },
+          {
+            "key": "doctoral",
+            "name": {
+              "th": "ปริญญาเอก",
+              "en": "Doctoral"
+            }
+          },
+          {
+            "key": "master",
+            "name": {
+              "th": "ปริญญาโท",
+              "en": "Master"
+            }
+          },
+          {
+            "key": "undergraduate",
+            "name": {
+              "th": "ปริญญาตรี",
+              "en": "Undergraduate"
+            }
+          }
         ],
         "published_at": "2026-10-09T07:05:32+07:00",
         "expires_at": null,
@@ -63,7 +87,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "master"
+          {
+            "key": "master",
+            "name": {
+              "th": "ปริญญาโท",
+              "en": "Master"
+            }
+          }
         ],
         "published_at": "2026-12-09T10:30:03+00:00",
         "expires_at": null,
@@ -95,7 +125,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "general"
+          {
+            "key": "general",
+            "name": {
+              "th": "ทั่วไป",
+              "en": "General"
+            }
+          }
         ],
         "published_at": "2026-12-09T07:18:21+00:00",
         "expires_at": null,
@@ -124,7 +160,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "general"
+          {
+            "key": "general",
+            "name": {
+              "th": "ทั่วไป",
+              "en": "General"
+            }
+          }
         ],
         "published_at": "2026-12-08T07:02:19+00:00",
         "expires_at": "2027-06-30T23:59:59+07:00",
@@ -153,8 +195,20 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "master",
-          "doctoral"
+          {
+            "key": "master",
+            "name": {
+              "th": "ปริญญาโท",
+              "en": "Master"
+            }
+          },
+          {
+            "key": "doctoral",
+            "name": {
+              "th": "ปริญญาเอก",
+              "en": "Doctoral"
+            }
+          }
         ],
         "published_at": "2026-12-08T03:00:00+00:00",
         "expires_at": null,
@@ -183,7 +237,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "master"
+          {
+            "key": "master",
+            "name": {
+              "th": "ปริญญาโท",
+              "en": "Master"
+            }
+          }
         ],
         "published_at": "2026-12-07T23:00:02+00:00",
         "expires_at": null,
@@ -212,7 +272,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "general"
+          {
+            "key": "general",
+            "name": {
+              "th": "ทั่วไป",
+              "en": "General"
+            }
+          }
         ],
         "published_at": "2026-12-04T11:44:46+00:00",
         "expires_at": null,
@@ -241,7 +307,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "master"
+          {
+            "key": "master",
+            "name": {
+              "th": "ปริญญาโท",
+              "en": "Master"
+            }
+          }
         ],
         "published_at": "2026-12-04T10:00:04+00:00",
         "expires_at": null,
@@ -270,8 +342,20 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "master",
-          "doctoral"
+          {
+            "key": "master",
+            "name": {
+              "th": "ปริญญาโท",
+              "en": "Master"
+            }
+          },
+          {
+            "key": "doctoral",
+            "name": {
+              "th": "ปริญญาเอก",
+              "en": "Doctoral"
+            }
+          }
         ],
         "published_at": "2026-12-04T02:02:39+00:00",
         "expires_at": null,
@@ -300,7 +384,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "undergraduate"
+          {
+            "key": "undergraduate",
+            "name": {
+              "th": "ปริญญาตรี",
+              "en": "Undergraduate"
+            }
+          }
         ],
         "published_at": "2026-12-01T06:42:41+00:00",
         "expires_at": null,
@@ -329,7 +419,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "undergraduate"
+          {
+            "key": "undergraduate",
+            "name": {
+              "th": "ปริญญาตรี",
+              "en": "Undergraduate"
+            }
+          }
         ],
         "published_at": "2026-12-01T02:21:52+00:00",
         "expires_at": null,
@@ -358,7 +454,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "undergraduate"
+          {
+            "key": "undergraduate",
+            "name": {
+              "th": "ปริญญาตรี",
+              "en": "Undergraduate"
+            }
+          }
         ],
         "published_at": "2026-11-30T07:48:29+00:00",
         "expires_at": null,
@@ -387,7 +489,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "master"
+          {
+            "key": "master",
+            "name": {
+              "th": "ปริญญาโท",
+              "en": "Master"
+            }
+          }
         ],
         "published_at": "2026-11-30T07:33:59+00:00",
         "expires_at": null,
@@ -416,7 +524,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "master"
+          {
+            "key": "master",
+            "name": {
+              "th": "ปริญญาโท",
+              "en": "Master"
+            }
+          }
         ],
         "published_at": "2026-11-30T07:33:09+00:00",
         "expires_at": null,
@@ -445,7 +559,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "undergraduate"
+          {
+            "key": "undergraduate",
+            "name": {
+              "th": "ปริญญาตรี",
+              "en": "Undergraduate"
+            }
+          }
         ],
         "published_at": "2026-11-27T01:34:57+00:00",
         "expires_at": null,
@@ -474,7 +594,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "general"
+          {
+            "key": "general",
+            "name": {
+              "th": "ทั่วไป",
+              "en": "General"
+            }
+          }
         ],
         "published_at": "2026-11-26T10:28:53+00:00",
         "expires_at": null,
@@ -503,7 +629,13 @@
           "mime": "image/jpeg"
         },
         "types": [
-          "master"
+          {
+            "key": "master",
+            "name": {
+              "th": "ปริญญาโท",
+              "en": "Master"
+            }
+          }
         ],
         "published_at": "2026-11-26T05:00:05+00:00",
         "expires_at": null,

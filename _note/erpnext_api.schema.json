@@ -424,8 +424,36 @@
                   "research_areas": {
                     "type": "array",
                     "items": {
-                      "type": "string",
-                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                        },
+                        "name": {
+                          "type": "object",
+                          "properties": {
+                            "th": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "en": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "th",
+                            "en"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "name"
+                      ]
                     }
                   },
                   "photo": {
@@ -525,125 +553,6 @@
                   "modified"
                 ]
               }
-            }
-          },
-          "required": [
-            "version",
-            "generated_at",
-            "data"
-          ]
-        }
-      },
-      "required": [
-        "message"
-      ]
-    },
-    "taxonomies": {
-      "$schema": "https://json-schema.org/draft/2020-12/schema",
-      "type": "object",
-      "properties": {
-        "message": {
-          "type": "object",
-          "properties": {
-            "version": {
-              "type": "number",
-              "const": 1
-            },
-            "generated_at": {
-              "type": "string",
-              "format": "date-time",
-              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-            },
-            "data": {
-              "type": "object",
-              "properties": {
-                "research_areas": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "key": {
-                        "type": "string",
-                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-                      },
-                      "name": {
-                        "type": "object",
-                        "properties": {
-                          "th": {
-                            "type": "string",
-                            "minLength": 1
-                          },
-                          "en": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          }
-                        },
-                        "required": [
-                          "th",
-                          "en"
-                        ]
-                      },
-                      "order": {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      }
-                    },
-                    "required": [
-                      "key",
-                      "name",
-                      "order"
-                    ]
-                  }
-                },
-                "announcement_types": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "key": {
-                        "type": "string",
-                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-                      },
-                      "name": {
-                        "type": "object",
-                        "properties": {
-                          "th": {
-                            "type": "string",
-                            "minLength": 1
-                          },
-                          "en": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          }
-                        },
-                        "required": [
-                          "th",
-                          "en"
-                        ]
-                      },
-                      "order": {
-                        "type": "integer",
-                        "minimum": -9007199254740991,
-                        "maximum": 9007199254740991
-                      }
-                    },
-                    "required": [
-                      "key",
-                      "name",
-                      "order"
-                    ]
-                  }
-                }
-              },
-              "required": [
-                "research_areas",
-                "announcement_types"
-              ]
             }
           },
           "required": [
@@ -803,8 +712,36 @@
                   "types": {
                     "type": "array",
                     "items": {
-                      "type": "string",
-                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                        },
+                        "name": {
+                          "type": "object",
+                          "properties": {
+                            "th": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "en": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "th",
+                            "en"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "name"
+                      ]
                     }
                   },
                   "published_at": {

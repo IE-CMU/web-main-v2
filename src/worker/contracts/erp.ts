@@ -43,6 +43,38 @@ const position = z
       ctx.addIssue({ code: 'custom', path: ['title'], message: 'a job position needs a title' })
   })
 
+// ---------------------------------------------------------------- tags (§2)
+
+/**
+ * A tag (research area, announcement type) travels inside the record that uses it.
+ * A key always has the same name: ERPNext stores tags in their own doctype and links to them.
+ */
+export const tag = z.object({ key, name: bilingual })
+export type Tag = z.infer<typeof tag>
+
+const uniqueTagKeys = (tags: Tag[], ctx: z.RefinementCtx) => {
+  const seen = new Set<string>()
+  for (const [i, t] of tags.entries()) {
+    if (seen.has(t.key)) ctx.addIssue({ code: 'custom', path: [i, 'key'], message: `tag ${t.key} is listed twice` })
+    seen.add(t.key)
+  }
+}
+
+/** Across a whole payload, one key must have one name. */
+function consistentTags<T>(tagsOf: (item: T) => Tag[], what: string) {
+  return (items: T[], ctx: z.RefinementCtx) => {
+    const names = new Map<string, string>()
+    for (const [i, item] of items.entries())
+      for (const t of tagsOf(item)) {
+        const name = JSON.stringify(t.name)
+        const first = names.get(t.key)
+        if (first == null) names.set(t.key, name)
+        else if (first !== name)
+          ctx.addIssue({ code: 'custom', path: [i], message: `${what} ${t.key} has two different names in this payload` })
+      }
+  }
+}
+
 // ---------------------------------------------------------------- people (§3)
 
 export const person = z.object({
@@ -77,22 +109,12 @@ export const person = z.object({
       .regex(/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/, 'expected a bare ORCID id')
       .nullable(),
   }),
-  research_areas: z.array(key),
+  research_areas: z.array(tag).superRefine(uniqueTagKeys),
   photo: fileRef.nullable(),
   cv: fileRef.nullable(),
   modified: datetime,
 })
 export type Person = z.infer<typeof person>
-
-// ---------------------------------------------------------------- taxonomies (§5)
-
-const term = z.object({ key, name: bilingual, order: z.number().int() })
-
-export const taxonomies = z.object({
-  research_areas: z.array(term),
-  announcement_types: z.array(term),
-})
-export type Taxonomies = z.infer<typeof taxonomies>
 
 // ---------------------------------------------------------------- announcements (§6)
 
@@ -105,7 +127,7 @@ export const announcement = z
     body: bilingualHtml,
     summary: bilingual.nullable(),
     cover: fileRef.nullable(),
-    types: z.array(key),
+    types: z.array(tag).superRefine(uniqueTagKeys),
     published_at: datetime,
     expires_at: datetime.nullable(),
     pinned: z.boolean(),
@@ -161,9 +183,21 @@ export type ScopusProfile = z.infer<typeof scopusProfile>
 // ---------------------------------------------------------------- responses
 
 export const erpResponses = {
-  people: frappe(envelope(z.array(person))),
-  taxonomies: frappe(envelope(taxonomies)),
-  announcements: frappe(envelope(z.array(announcement))),
+  people: frappe(
+    envelope(
+      z
+        .array(person)
+        .superRefine((people, ctx) => {
+          const seen = new Set<string>()
+          for (const [i, p] of people.entries()) {
+            if (seen.has(p.code)) ctx.addIssue({ code: 'custom', path: [i, 'code'], message: `code ${p.code} is used twice` })
+            seen.add(p.code)
+          }
+        })
+        .superRefine(consistentTags((p: Person) => p.research_areas, 'research area')),
+    ),
+  ),
+  announcements: frappe(envelope(z.array(announcement).superRefine(consistentTags((a: Announcement) => a.types, 'announcement type')))),
   scopus: frappe(envelope(z.array(scopusProfile))),
 } as const
 export type ErpResource = keyof typeof erpResponses

@@ -19,7 +19,7 @@ MIS_URL=http://localhost:4500/mis
 
 | Upstream | Path | Notes |
 | --- | --- | --- |
-| ERPNext | `GET /erp/api/method/ie_web.api.v1.<resource>` | `people`, `taxonomies`, `announcements` (needs `news_since=YYYY-MM-DD`), `scopus`. Needs `Authorization: token <key>:<secret>` (any value). |
+| ERPNext | `GET /erp/api/method/ie_web.api.v1.<resource>` | `people`, `announcements` (needs `news_since=YYYY-MM-DD`), `scopus`. Needs `Authorization: token <key>:<secret>` (any value). |
 | | `GET /erp/files/...` | Public files (photos, announcement images). |
 | | `GET /erp/private/files/...` | CVs; needs the token header, like ERPNext private files. |
 | Facebook | `GET /graph/v25.0/<pageId>/feed` | Needs `access_token` (any value). Picture URLs get a new query string on every request, like the real CDN. |

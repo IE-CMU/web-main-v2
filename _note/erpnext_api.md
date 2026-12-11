@@ -17,7 +17,7 @@ GET {ERP_URL}/api/method/ie_web.api.v1.<resource>
 Authorization: token <api_key>:<api_secret>
 ```
 
-- One whitelisted method per resource (§3–§7).
+- One whitelisted method per resource (§3, §6, §7): `people`, `announcements`, `scopus`.
 - A dedicated **read-only API user**. The same header is used to download private files (CVs).
 - The version is in the module path (`v1`). A breaking change ships as `v2` next to `v1`; the website moves over, then `v1` is removed. Adding an optional field is not breaking.
 
@@ -164,7 +164,10 @@ Faculty and staff in one list, about 100 records. Only people shown on the websi
     "homepage": null,
     "orcid": "0000-0001-6101-3217"
   },
-  "research_areas": ["optimization", "data-analytics"],
+  "research_areas": [
+    { "key": "optimization", "name": { "th": "การหาค่าที่เหมาะสมที่สุด", "en": "Optimization" } },
+    { "key": "data-analytics", "name": { "th": "การวิเคราะห์ข้อมูล", "en": "Data Analytics" } }
+  ],
   "photo": { "url": "…", "hash": "…", "size": 183422, "mime": "image/jpeg" },
   "cv": null,
   "modified": "2026-12-01T10:00:00+07:00"
@@ -186,7 +189,7 @@ Faculty and staff in one list, about 100 records. Only people shown on the websi
 | `positions` | `{ kind, key, title: bilingual \| null, order }[]` | `admin`: `key` from the fixed list in §2, `title` optional. `job`: `key` is a free stable slug, `title` required. |
 | `education` | `{ degree: bilingual; degree_short: bilingual \| null; field: bilingual \| null; institution: bilingual; year: int \| null }[]` | Highest degree first. `degree` is the full name ("Doctor of Philosophy"), `degree_short` the abbreviation ("Ph.D."). `year` is **CE**: some old WordPress entries hold Buddhist years in this field (e.g. 2548) and must be converted on import. |
 | `links` | object, every key present, each `string \| null` | `orcid` is the bare id, no brackets or URL. |
-| `research_areas` | string[] | Keys from `taxonomies.research_areas`. |
+| `research_areas` | tag[] (§5) | The person's research areas. Order doesn't matter: the website sorts by English name. |
 | `photo` | file \| null | Portrait, ideally 4:5, at least 800 px wide. |
 | `cv` | file \| null | **Only when the person has marked it public.** |
 | `modified` | datetime | |
@@ -199,28 +202,18 @@ Research centers change rarely and each wants its own presentation, so they are 
 
 ---
 
-## 5. `taxonomies`
+## 5. Tags (research areas, announcement types)
 
-`GET .../ie_web.api.v1.taxonomies`
-
-Small lookup lists in one call. `data` is an **object**, not a list:
+There is no separate lookup resource. A tag travels **inside the record that uses it**: research areas in each person (`research_areas`), announcement types in each announcement (`types`).
 
 ```json
-{
-  "version": 1,
-  "generated_at": "…",
-  "data": {
-    "research_areas": [
-      { "key": "optimization", "name": { "th": "…", "en": "Optimization" }, "order": 1 }
-    ],
-    "announcement_types": [
-      { "key": "admission", "name": { "th": "รับสมัคร", "en": "Admission" }, "order": 1 }
-    ]
-  }
-}
+{ "key": "optimization", "name": { "th": "…", "en": "Optimization" } }
 ```
 
-Keys are stable slugs. Renaming a key is a breaking change for any URL or filter that uses it; change the `name` instead.
+- In ERPNext each tag list is its own doctype (e.g. *IE Research Area*, *IE Announcement Type*), linked from the person or announcement, so one key always has one name. The website rejects a payload where the same key comes with two different names, or a record lists a key twice.
+- The website builds its lists from what it receives: a tag nobody uses doesn't appear.
+- No `order` field: the website sorts tags by English name (Thai if there is no English name).
+- Keys are stable slugs. Renaming a key is a breaking change for any URL or filter that uses it; change the `name` instead.
 
 ---
 
@@ -250,7 +243,7 @@ There are two kinds:
   "body": { "th": "<p>…</p>", "en": null },
   "summary": { "th": "…", "en": null },
   "cover": { "url": "…", "hash": "…", "size": 0, "mime": "image/jpeg" },
-  "types": ["admission"],
+  "types": [{ "key": "undergraduate", "name": { "th": "ปริญญาตรี", "en": "Undergraduate" } }],
   "published_at": "2026-12-01T09:00:00+07:00",
   "expires_at": "2027-01-15T23:59:59+07:00",
   "pinned": false,
@@ -274,7 +267,7 @@ There are two kinds:
 | `body` | bilingual HTML | Images inside the body may point to ERPNext files; the website downloads them and rewrites the links. |
 | `summary` | bilingual \| null | Plain text for cards. If `null`, the website makes one from the body. |
 | `cover` | file \| null | Ideally 16:9, at least 1200 px wide. |
-| `types` | string[] | Keys from `taxonomies.announcement_types`. |
+| `types` | tag[] (§5) | Order doesn't matter: the website sorts by English name. |
 | `published_at` | datetime | |
 | `expires_at` | datetime \| null | `news` only; always `null` for `permanent`. |
 | `pinned` | boolean | `news` only: kept at the top of lists until unpinned or expired. |
@@ -367,7 +360,7 @@ GET  {website_url}/api/admin/runs/<run_id>    → { "run_id", "job", "status": "
 Authorization: Bearer <admin token>
 ```
 
-`<job>` is `erp` (all ERPNext resources, the usual choice), or one of `erp.people`, `erp.announcements`, `erp.research`, `erp.scopus`. A run already in progress returns its `run_id` instead of starting another.
+`<job>` is `erp` (all ERPNext resources, the usual choice), or one of `erp.people`, `erp.announcements`, `erp.scopus`. A run already in progress returns its `run_id` instead of starting another.
 
 **ERPNext side** (to build in `ie_web`):
 

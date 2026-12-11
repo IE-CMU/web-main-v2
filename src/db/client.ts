@@ -1,13 +1,8 @@
-import { drizzle } from "drizzle-orm/libsql/node";
-import {  DB_FILE_NAME } from "@lib/env"; 
+// The web's database handle: read-only. Only the worker writes (src/worker).
 
-// const db = drizzle({
-//   connection: {
-//     url: DATABASE_URL,
-//     authToken: DATABASE_AUTH_TOKEN,
-//   },
-// });
-// You can specify any property from the libsql connection options
-const db = drizzle({ connection: { url: DB_FILE_NAME! } });
+import { DB_FILE_NAME } from '@lib/env'
+import { openDb } from './open.ts'
 
-export { db };
+const { db } = await openDb(DB_FILE_NAME, { readonly: true })
+
+export { db }

@@ -104,9 +104,27 @@
           "orcid": "0000-0001-6877-1598"
         },
         "research_areas": [
-          "micro-electro-mechanical-systems",
-          "optimization",
-          "plasma-technology"
+          {
+            "key": "micro-electro-mechanical-systems",
+            "name": {
+              "th": "Micro-Electro-Mechanical Systems",
+              "en": "Micro-Electro-Mechanical Systems"
+            }
+          },
+          {
+            "key": "optimization",
+            "name": {
+              "th": "Optimization",
+              "en": "Optimization"
+            }
+          },
+          {
+            "key": "plasma-technology",
+            "name": {
+              "th": "Plasma Technology",
+              "en": "Plasma Technology"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/kg.jpg",
@@ -223,9 +241,27 @@
           "orcid": "0000-0003-2407-4779"
         },
         "research_areas": [
-          "lean-manufacturing",
-          "logistics-and-supply-chain-management",
-          "sme-4-0-management"
+          {
+            "key": "lean-manufacturing",
+            "name": {
+              "th": "Lean Manufacturing",
+              "en": "Lean Manufacturing"
+            }
+          },
+          {
+            "key": "logistics-and-supply-chain-management",
+            "name": {
+              "th": "Logistics and Supply Chain Management",
+              "en": "Logistics and Supply Chain Management"
+            }
+          },
+          {
+            "key": "sme-4-0-management",
+            "name": {
+              "th": "SME 4.0+ Management",
+              "en": "SME 4.0+ Management"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/as.jpg",
@@ -334,9 +370,27 @@
           "orcid": "0000-0003-4167-416X"
         },
         "research_areas": [
-          "carbon-water-footprints",
-          "life-cycle-assessment",
-          "sustainable-development"
+          {
+            "key": "carbon-water-footprints",
+            "name": {
+              "th": "Carbon/Water footprints",
+              "en": "Carbon/Water footprints"
+            }
+          },
+          {
+            "key": "life-cycle-assessment",
+            "name": {
+              "th": "Life cycle assessment",
+              "en": "Life cycle assessment"
+            }
+          },
+          {
+            "key": "sustainable-development",
+            "name": {
+              "th": "Sustainable development",
+              "en": "Sustainable development"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/st.jpg",
@@ -453,9 +507,27 @@
           "orcid": null
         },
         "research_areas": [
-          "ergonomics",
-          "safety-engineering",
-          "smes-productivity-improvement"
+          {
+            "key": "ergonomics",
+            "name": {
+              "th": "Ergonomics",
+              "en": "Ergonomics"
+            }
+          },
+          {
+            "key": "safety-engineering",
+            "name": {
+              "th": "Safety Engineering",
+              "en": "Safety Engineering"
+            }
+          },
+          {
+            "key": "smes-productivity-improvement",
+            "name": {
+              "th": "SMEs Productivity Improvement",
+              "en": "SMEs Productivity Improvement"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/nv.jpg",
@@ -591,9 +663,27 @@
           "orcid": null
         },
         "research_areas": [
-          "lean-manufacturing",
-          "optimization",
-          "statistics-for-quality-improvement"
+          {
+            "key": "lean-manufacturing",
+            "name": {
+              "th": "Lean Manufacturing",
+              "en": "Lean Manufacturing"
+            }
+          },
+          {
+            "key": "optimization",
+            "name": {
+              "th": "Optimization",
+              "en": "Optimization"
+            }
+          },
+          {
+            "key": "statistics-for-quality-improvement",
+            "name": {
+              "th": "Statistics for Quality Improvement",
+              "en": "Statistics for Quality Improvement"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/wi.jpg",
@@ -710,9 +800,27 @@
           "orcid": "0000-0003-0571-5809"
         },
         "research_areas": [
-          "3d-printing-technology",
-          "material-processing-technology",
-          "product-design"
+          {
+            "key": "3d-printing-technology",
+            "name": {
+              "th": "3D Printing Technology",
+              "en": "3D Printing Technology"
+            }
+          },
+          {
+            "key": "material-processing-technology",
+            "name": {
+              "th": "Material Processing Technology",
+              "en": "Material Processing Technology"
+            }
+          },
+          {
+            "key": "product-design",
+            "name": {
+              "th": "Product Design",
+              "en": "Product Design"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/ww.jpg",
@@ -829,9 +937,27 @@
           "orcid": null
         },
         "research_areas": [
-          "ai-machine-learning",
-          "data-mining",
-          "engineering-economics"
+          {
+            "key": "ai-machine-learning",
+            "name": {
+              "th": "AI/Machine Learning",
+              "en": "AI/Machine Learning"
+            }
+          },
+          {
+            "key": "data-mining",
+            "name": {
+              "th": "Data Mining",
+              "en": "Data Mining"
+            }
+          },
+          {
+            "key": "engineering-economics",
+            "name": {
+              "th": "Engineering Economics",
+              "en": "Engineering Economics"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/wl.jpg",
@@ -929,9 +1055,27 @@
           "orcid": null
         },
         "research_areas": [
-          "logistics-and-supply-chain-management",
-          "logistics-modeling",
-          "sustainable-supply-chain"
+          {
+            "key": "logistics-and-supply-chain-management",
+            "name": {
+              "th": "Logistics and Supply Chain Management",
+              "en": "Logistics and Supply Chain Management"
+            }
+          },
+          {
+            "key": "logistics-modeling",
+            "name": {
+              "th": "Logistics Modeling",
+              "en": "Logistics Modeling"
+            }
+          },
+          {
+            "key": "sustainable-supply-chain",
+            "name": {
+              "th": "Sustainable Supply Chain",
+              "en": "Sustainable Supply Chain"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/sr.jpg",
@@ -1058,9 +1202,27 @@
           "orcid": "0000-0001-9819-9641"
         },
         "research_areas": [
-          "lean-and-six-sigma",
-          "production-quality-control",
-          "statistical-process-control"
+          {
+            "key": "lean-and-six-sigma",
+            "name": {
+              "th": "Lean and Six Sigma",
+              "en": "Lean and Six Sigma"
+            }
+          },
+          {
+            "key": "production-quality-control",
+            "name": {
+              "th": "Production Quality Control",
+              "en": "Production Quality Control"
+            }
+          },
+          {
+            "key": "statistical-process-control",
+            "name": {
+              "th": "Statistical Process Control",
+              "en": "Statistical Process Control"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/rc.jpg",
@@ -1187,9 +1349,27 @@
           "orcid": "0000-0001-7978-5338"
         },
         "research_areas": [
-          "logistics-and-supply-chain-management",
-          "optimization",
-          "production-planning-and-scheduling"
+          {
+            "key": "logistics-and-supply-chain-management",
+            "name": {
+              "th": "Logistics and Supply Chain Management",
+              "en": "Logistics and Supply Chain Management"
+            }
+          },
+          {
+            "key": "optimization",
+            "name": {
+              "th": "Optimization",
+              "en": "Optimization"
+            }
+          },
+          {
+            "key": "production-planning-and-scheduling",
+            "name": {
+              "th": "Production Planning and Scheduling",
+              "en": "Production Planning and Scheduling"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/cn.jpg",
@@ -1316,9 +1496,27 @@
           "orcid": "0000-0003-4515-3273"
         },
         "research_areas": [
-          "logistics-optimization",
-          "metaheuristics",
-          "production-planning-and-scheduling"
+          {
+            "key": "logistics-optimization",
+            "name": {
+              "th": "Logistics Optimization",
+              "en": "Logistics Optimization"
+            }
+          },
+          {
+            "key": "metaheuristics",
+            "name": {
+              "th": "Metaheuristics",
+              "en": "Metaheuristics"
+            }
+          },
+          {
+            "key": "production-planning-and-scheduling",
+            "name": {
+              "th": "Production Planning and Scheduling",
+              "en": "Production Planning and Scheduling"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/wr.jpg",
@@ -1441,11 +1639,41 @@
           "orcid": "0000-0002-3656-513X"
         },
         "research_areas": [
-          "disaster-management",
-          "healthcare-management",
-          "humanitarian-logistics-management",
-          "optimization",
-          "simulation"
+          {
+            "key": "disaster-management",
+            "name": {
+              "th": "Disaster Management",
+              "en": "Disaster Management"
+            }
+          },
+          {
+            "key": "healthcare-management",
+            "name": {
+              "th": "Healthcare management",
+              "en": "Healthcare management"
+            }
+          },
+          {
+            "key": "humanitarian-logistics-management",
+            "name": {
+              "th": "Humanitarian logistics management",
+              "en": "Humanitarian logistics management"
+            }
+          },
+          {
+            "key": "optimization",
+            "name": {
+              "th": "Optimization",
+              "en": "Optimization"
+            }
+          },
+          {
+            "key": "simulation",
+            "name": {
+              "th": "Simulation",
+              "en": "Simulation"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/cb.jpg",
@@ -1562,9 +1790,27 @@
           "orcid": "0000-0001-6364-7395"
         },
         "research_areas": [
-          "entrepreneur",
-          "logistics-and-supply-chain-management",
-          "performance-measurement"
+          {
+            "key": "entrepreneur",
+            "name": {
+              "th": "Entrepreneur",
+              "en": "Entrepreneur"
+            }
+          },
+          {
+            "key": "logistics-and-supply-chain-management",
+            "name": {
+              "th": "Logistics and Supply Chain Management",
+              "en": "Logistics and Supply Chain Management"
+            }
+          },
+          {
+            "key": "performance-measurement",
+            "name": {
+              "th": "Performance Measurement",
+              "en": "Performance Measurement"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/pc.jpg",
@@ -1793,9 +2039,27 @@
           "orcid": "0000-0003-0299-4494"
         },
         "research_areas": [
-          "3d-printing-technology",
-          "material-processing-technology",
-          "plasma-technology"
+          {
+            "key": "3d-printing-technology",
+            "name": {
+              "th": "3D Printing Technology",
+              "en": "3D Printing Technology"
+            }
+          },
+          {
+            "key": "material-processing-technology",
+            "name": {
+              "th": "Material Processing Technology",
+              "en": "Material Processing Technology"
+            }
+          },
+          {
+            "key": "plasma-technology",
+            "name": {
+              "th": "Plasma Technology",
+              "en": "Plasma Technology"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/cs.jpg",
@@ -1916,9 +2180,27 @@
           "orcid": null
         },
         "research_areas": [
-          "industrial-robotics",
-          "it-and-data-analysis",
-          "production-system-simulation"
+          {
+            "key": "industrial-robotics",
+            "name": {
+              "th": "Industrial Robotics",
+              "en": "Industrial Robotics"
+            }
+          },
+          {
+            "key": "it-and-data-analysis",
+            "name": {
+              "th": "IT and Data Analysis",
+              "en": "IT and Data Analysis"
+            }
+          },
+          {
+            "key": "production-system-simulation",
+            "name": {
+              "th": "Production System Simulation",
+              "en": "Production System Simulation"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/us.jpg",
@@ -2035,9 +2317,27 @@
           "orcid": null
         },
         "research_areas": [
-          "financial-engineering",
-          "logistics-and-supply-chain-management",
-          "performance-measurement"
+          {
+            "key": "financial-engineering",
+            "name": {
+              "th": "Financial Engineering",
+              "en": "Financial Engineering"
+            }
+          },
+          {
+            "key": "logistics-and-supply-chain-management",
+            "name": {
+              "th": "Logistics and Supply Chain Management",
+              "en": "Logistics and Supply Chain Management"
+            }
+          },
+          {
+            "key": "performance-measurement",
+            "name": {
+              "th": "Performance Measurement",
+              "en": "Performance Measurement"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/kr.jpg",
@@ -2154,16 +2454,29 @@
           "orcid": null
         },
         "research_areas": [
-          "entrepreneur",
-          "innovation-management",
-          "technology-management"
+          {
+            "key": "entrepreneur",
+            "name": {
+              "th": "Entrepreneur",
+              "en": "Entrepreneur"
+            }
+          },
+          {
+            "key": "innovation-management",
+            "name": {
+              "th": "Innovation Management",
+              "en": "Innovation Management"
+            }
+          },
+          {
+            "key": "technology-management",
+            "name": {
+              "th": "Technology Management",
+              "en": "Technology Management"
+            }
+          }
         ],
-        "photo": {
-          "url": "{{BASE}}/files/people/ty.jpg",
-          "hash": "44ffda7ed876e152b668384fec0cd047",
-          "size": 112577,
-          "mime": "image/jpeg"
-        },
+        "photo": null,
         "cv": {
           "url": "{{BASE}}/private/files/cv/TY-CV.pdf",
           "hash": "83cb4f40f056dd4bcef6835b999951c2",
@@ -2273,9 +2586,27 @@
           "orcid": null
         },
         "research_areas": [
-          "automation",
-          "information-technology",
-          "production-planning"
+          {
+            "key": "automation",
+            "name": {
+              "th": "Automation",
+              "en": "Automation"
+            }
+          },
+          {
+            "key": "information-technology",
+            "name": {
+              "th": "Information Technology",
+              "en": "Information Technology"
+            }
+          },
+          {
+            "key": "production-planning",
+            "name": {
+              "th": "Production Planning",
+              "en": "Production Planning"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/wp.jpg",
@@ -2397,9 +2728,27 @@
           "orcid": null
         },
         "research_areas": [
-          "material-processing-simulations",
-          "residual-stresses-measurement",
-          "welding-processes"
+          {
+            "key": "material-processing-simulations",
+            "name": {
+              "th": "Material Processing Simulations",
+              "en": "Material Processing Simulations"
+            }
+          },
+          {
+            "key": "residual-stresses-measurement",
+            "name": {
+              "th": "Residual Stresses Measurement",
+              "en": "Residual Stresses Measurement"
+            }
+          },
+          {
+            "key": "welding-processes",
+            "name": {
+              "th": "Welding Processes",
+              "en": "Welding Processes"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/ws.jpg",
@@ -2503,9 +2852,27 @@
           "orcid": "0000-0001-5546-5639"
         },
         "research_areas": [
-          "fluid-and-thermodynamics",
-          "material-analysis",
-          "production-planning"
+          {
+            "key": "fluid-and-thermodynamics",
+            "name": {
+              "th": "Fluid and Thermodynamics",
+              "en": "Fluid and Thermodynamics"
+            }
+          },
+          {
+            "key": "material-analysis",
+            "name": {
+              "th": "Material Analysis",
+              "en": "Material Analysis"
+            }
+          },
+          {
+            "key": "production-planning",
+            "name": {
+              "th": "Production Planning",
+              "en": "Production Planning"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/ac.jpg",
@@ -2618,9 +2985,27 @@
           "orcid": "0000-0002-8624-5118"
         },
         "research_areas": [
-          "logistics-and-supply-chain-management",
-          "micro-electro-mechanical-systems",
-          "optimization"
+          {
+            "key": "logistics-and-supply-chain-management",
+            "name": {
+              "th": "Logistics and Supply Chain Management",
+              "en": "Logistics and Supply Chain Management"
+            }
+          },
+          {
+            "key": "micro-electro-mechanical-systems",
+            "name": {
+              "th": "Micro-Electro-Mechanical Systems",
+              "en": "Micro-Electro-Mechanical Systems"
+            }
+          },
+          {
+            "key": "optimization",
+            "name": {
+              "th": "Optimization",
+              "en": "Optimization"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/al.jpg",
@@ -2725,9 +3110,27 @@
           "orcid": "0000-0001-6101-3217"
         },
         "research_areas": [
-          "it-and-data-analysis",
-          "machine-learning-ai",
-          "material-modeling"
+          {
+            "key": "it-and-data-analysis",
+            "name": {
+              "th": "IT and Data Analysis",
+              "en": "IT and Data Analysis"
+            }
+          },
+          {
+            "key": "machine-learning-ai",
+            "name": {
+              "th": "Machine Learning/AI",
+              "en": "Machine Learning/AI"
+            }
+          },
+          {
+            "key": "material-modeling",
+            "name": {
+              "th": "Material Modeling",
+              "en": "Material Modeling"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/nr.jpg",
@@ -2850,9 +3253,27 @@
           "orcid": "0000-0001-5374-6701"
         },
         "research_areas": [
-          "innovation-management-and-entrepreneurship",
-          "motion-and-time-study",
-          "productivity-improvement"
+          {
+            "key": "innovation-management-and-entrepreneurship",
+            "name": {
+              "th": "Innovation Management and Entrepreneurship",
+              "en": "Innovation Management and Entrepreneurship"
+            }
+          },
+          {
+            "key": "motion-and-time-study",
+            "name": {
+              "th": "Motion and Time Study",
+              "en": "Motion and Time Study"
+            }
+          },
+          {
+            "key": "productivity-improvement",
+            "name": {
+              "th": "Productivity Improvement",
+              "en": "Productivity Improvement"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/tp.jpg",
@@ -2989,9 +3410,27 @@
           "orcid": "0000-0002-6552-8880"
         },
         "research_areas": [
-          "lean-manufacturing",
-          "logistics-and-supply-chain-management",
-          "performance-measurement"
+          {
+            "key": "lean-manufacturing",
+            "name": {
+              "th": "Lean Manufacturing",
+              "en": "Lean Manufacturing"
+            }
+          },
+          {
+            "key": "logistics-and-supply-chain-management",
+            "name": {
+              "th": "Logistics and Supply Chain Management",
+              "en": "Logistics and Supply Chain Management"
+            }
+          },
+          {
+            "key": "performance-measurement",
+            "name": {
+              "th": "Performance Measurement",
+              "en": "Performance Measurement"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/sn.jpg",
@@ -3108,9 +3547,27 @@
           "orcid": null
         },
         "research_areas": [
-          "disaster-management",
-          "logistics-and-supply-chain-management",
-          "optimization"
+          {
+            "key": "disaster-management",
+            "name": {
+              "th": "Disaster Management",
+              "en": "Disaster Management"
+            }
+          },
+          {
+            "key": "logistics-and-supply-chain-management",
+            "name": {
+              "th": "Logistics and Supply Chain Management",
+              "en": "Logistics and Supply Chain Management"
+            }
+          },
+          {
+            "key": "optimization",
+            "name": {
+              "th": "Optimization",
+              "en": "Optimization"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/wm.jpg",
@@ -3233,9 +3690,27 @@
           "orcid": "0000-0001-9010-6762"
         },
         "research_areas": [
-          "advanced-material-synthesis",
-          "biomedical-engineering",
-          "manufacturing-technology"
+          {
+            "key": "advanced-material-synthesis",
+            "name": {
+              "th": "Advanced Material Synthesis",
+              "en": "Advanced Material Synthesis"
+            }
+          },
+          {
+            "key": "biomedical-engineering",
+            "name": {
+              "th": "Biomedical Engineering",
+              "en": "Biomedical Engineering"
+            }
+          },
+          {
+            "key": "manufacturing-technology",
+            "name": {
+              "th": "Manufacturing Technology",
+              "en": "Manufacturing Technology"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/rp.jpg",
@@ -3363,10 +3838,34 @@
           "orcid": null
         },
         "research_areas": [
-          "design-of-experiments",
-          "innovation-management",
-          "quality-assurance",
-          "university-industry-collaboration"
+          {
+            "key": "design-of-experiments",
+            "name": {
+              "th": "Design of Experiments",
+              "en": "Design of Experiments"
+            }
+          },
+          {
+            "key": "innovation-management",
+            "name": {
+              "th": "Innovation Management",
+              "en": "Innovation Management"
+            }
+          },
+          {
+            "key": "quality-assurance",
+            "name": {
+              "th": "Quality Assurance",
+              "en": "Quality Assurance"
+            }
+          },
+          {
+            "key": "university-industry-collaboration",
+            "name": {
+              "th": "University-Industry Collaboration",
+              "en": "University-Industry Collaboration"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/to.jpg",
@@ -3479,9 +3978,27 @@
           "orcid": "0000-0001-9313-2958"
         },
         "research_areas": [
-          "industrial-automation",
-          "industrial-robotics",
-          "material-processing-technology"
+          {
+            "key": "industrial-automation",
+            "name": {
+              "th": "Industrial Automation",
+              "en": "Industrial Automation"
+            }
+          },
+          {
+            "key": "industrial-robotics",
+            "name": {
+              "th": "Industrial Robotics",
+              "en": "Industrial Robotics"
+            }
+          },
+          {
+            "key": "material-processing-technology",
+            "name": {
+              "th": "Material Processing Technology",
+              "en": "Material Processing Technology"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/ab.jpg",
@@ -3590,9 +4107,27 @@
           "orcid": "0009-0008-4792-6675"
         },
         "research_areas": [
-          "logistics-and-supply-chain-management",
-          "plasma-technology",
-          "thin-film-coating"
+          {
+            "key": "logistics-and-supply-chain-management",
+            "name": {
+              "th": "Logistics and Supply Chain Management",
+              "en": "Logistics and Supply Chain Management"
+            }
+          },
+          {
+            "key": "plasma-technology",
+            "name": {
+              "th": "Plasma Technology",
+              "en": "Plasma Technology"
+            }
+          },
+          {
+            "key": "thin-film-coating",
+            "name": {
+              "th": "Thin Film Coating",
+              "en": "Thin Film Coating"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/po.jpg",
@@ -3705,9 +4240,27 @@
           "orcid": null
         },
         "research_areas": [
-          "entrepreneur",
-          "innovation-management",
-          "it-and-data-analysis"
+          {
+            "key": "entrepreneur",
+            "name": {
+              "th": "Entrepreneur",
+              "en": "Entrepreneur"
+            }
+          },
+          {
+            "key": "innovation-management",
+            "name": {
+              "th": "Innovation Management",
+              "en": "Innovation Management"
+            }
+          },
+          {
+            "key": "it-and-data-analysis",
+            "name": {
+              "th": "IT and Data Analysis",
+              "en": "IT and Data Analysis"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/pm.jpg",
@@ -4212,9 +4765,27 @@
           "orcid": null
         },
         "research_areas": [
-          "cost-and-budget",
-          "maintenance",
-          "material-analysis"
+          {
+            "key": "cost-and-budget",
+            "name": {
+              "th": "Cost and Budget",
+              "en": "Cost and Budget"
+            }
+          },
+          {
+            "key": "maintenance",
+            "name": {
+              "th": "Maintenance",
+              "en": "Maintenance"
+            }
+          },
+          {
+            "key": "material-analysis",
+            "name": {
+              "th": "Material Analysis",
+              "en": "Material Analysis"
+            }
+          }
         ],
         "photo": {
           "url": "{{BASE}}/files/people/np.jpg",
@@ -4753,7 +5324,7 @@
         "modified": "2023-09-11T09:57:51+07:00"
       },
       {
-        "code": "TY",
+        "code": "TYS",
         "type": "staff",
         "order": 10,
         "rank": null,
@@ -4801,7 +5372,7 @@
         },
         "research_areas": [],
         "photo": {
-          "url": "{{BASE}}/files/people/ty.jpg",
+          "url": "{{BASE}}/files/people/tys.jpg",
           "hash": "44ffda7ed876e152b668384fec0cd047",
           "size": 112577,
           "mime": "image/jpeg"
