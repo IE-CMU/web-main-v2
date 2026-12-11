@@ -1,6 +1,6 @@
 # ERPNext → Website API contract
 
-Status: draft v1. Last updated 2026-12-11.
+Status: draft v1. Last updated 2026-12-11 (field changes after checking the real WordPress data: `has_doctorate`, `post_nominal`, `degree_short`; research centers removed: they are static pages in the website).
 
 This is the data the IE website reads from ERPNext. It is written for whoever implements the endpoints in the Frappe app (`ie_web`). The website validates every response against zod schemas in `src/worker/contracts/`; those schemas are the executable form of this document, and can be exported as JSON Schema for tests on the Frappe side. If the two disagree, fix one of them in the same change.
 
@@ -115,8 +115,6 @@ So the endpoints only need to answer `GET` requests. They should respond in a fe
 - `chair-<program>` keys use the curriculum program codes, so each program's page can show its director automatically.
 - A new program adds a `chair-<program>` key here and in the website's label table.
 
-**Research center role** (`research_centers[].role`): `head`, `member`.
-
 **Announcement kind**: see §6.
 
 ---
@@ -133,7 +131,8 @@ Faculty and staff in one list, about 100 records. Only people shown on the websi
   "type": "faculty",
   "order": 12,
   "rank": "assistant_professor",
-  "has_phd": true,
+  "has_doctorate": true,
+  "post_nominal": "Ph.D.",
   "honorific": null,
   "first_name": { "th": "นิรันดร์", "en": "Nirand" },
   "last_name": { "th": "พิสุทธอานนท์", "en": "Pisutha-Arnond" },
@@ -151,10 +150,11 @@ Faculty and staff in one list, about 100 records. Only people shown on the websi
   ],
   "education": [
     {
-      "degree": { "th": "ปร.ด.", "en": "Ph.D." },
+      "degree": { "th": "ปรัชญาดุษฎีบัณฑิต", "en": "Doctor of Philosophy" },
+      "degree_short": { "th": "ปร.ด.", "en": "Ph.D." },
       "field": { "th": "…", "en": "Materials Science and Engineering" },
       "institution": { "th": "…", "en": "University of Michigan" },
-      "year": 2012
+      "year": 2013
     }
   ],
   "links": {
@@ -165,7 +165,6 @@ Faculty and staff in one list, about 100 records. Only people shown on the websi
     "orcid": "0000-0001-6101-3217"
   },
   "research_areas": ["optimization", "data-analytics"],
-  "research_centers": [{ "slug": "lsc", "role": "member" }],
   "photo": { "url": "…", "hash": "…", "size": 183422, "mime": "image/jpeg" },
   "cv": null,
   "modified": "2026-12-01T10:00:00+07:00"
@@ -178,52 +177,25 @@ Faculty and staff in one list, about 100 records. Only people shown on the websi
 | `type` | `"faculty"` \| `"staff"` | |
 | `order` | integer | Display order within its type. |
 | `rank` | rank key \| null | Faculty only. |
-| `has_phd` | boolean | Thai name prefix "ดร." and English "Dr." are derived from it. |
+| `has_doctorate` | boolean | Any doctorate (Ph.D., D.Eng., ...). The Thai prefix "ดร." is derived from it. |
+| `post_nominal` | string \| null | Shown after the English name: `"Ph.D."`, `"D.Eng."`, `"M.Eng."`. With a trailing dot. |
 | `honorific` | bilingual \| null | Staff: นาย / นาง / นางสาว, Mr / Mrs / Ms. Faculty: `null` (rank is used). |
 | `first_name`, `last_name` | bilingual | English required in practice; `null` only if truly unknown. |
 | `emails` | string[] | |
 | `phones` | `{ number, label: bilingual \| null }[]` | |
 | `positions` | `{ kind, key, title: bilingual \| null, order }[]` | `admin`: `key` from the fixed list in §2, `title` optional. `job`: `key` is a free stable slug, `title` required. |
-| `education` | `{ degree, field, institution: bilingual; year: int }[]` | Highest degree first. |
+| `education` | `{ degree: bilingual; degree_short: bilingual \| null; field: bilingual \| null; institution: bilingual; year: int \| null }[]` | Highest degree first. `degree` is the full name ("Doctor of Philosophy"), `degree_short` the abbreviation ("Ph.D."). `year` is **CE**: some old WordPress entries hold Buddhist years in this field (e.g. 2548) and must be converted on import. |
 | `links` | object, every key present, each `string \| null` | `orcid` is the bare id, no brackets or URL. |
 | `research_areas` | string[] | Keys from `taxonomies.research_areas`. |
-| `research_centers` | `{ slug, role }[]` | Slugs from `research_centers`. Membership lives **only** here. |
 | `photo` | file \| null | Portrait, ideally 4:5, at least 800 px wide. |
 | `cv` | file \| null | **Only when the person has marked it public.** |
 | `modified` | datetime | |
 
 ---
 
-## 4. `research_centers`
+## 4. Research centers (not in this API)
 
-`GET .../ie_web.api.v1.research_centers`
-
-```json
-{
-  "slug": "lsc",
-  "order": 1,
-  "abbreviation": "LSC",
-  "name": { "th": "…", "en": "Logistics and Supply Chain Research Center" },
-  "description": { "th": "<p>…</p>", "en": "<p>…</p>" },
-  "logo": { "url": "…", "hash": "…", "size": 0, "mime": "image/png" },
-  "cover": null,
-  "website": null,
-  "legacy_wp_id": 412,
-  "modified": "…"
-}
-```
-
-| Field | Type | Notes |
-| --- | --- | --- |
-| `slug` | string, lower-case, `a-z0-9-` | Used in URLs; stable. |
-| `abbreviation` | string \| null | |
-| `name` | bilingual | |
-| `description` | bilingual HTML | |
-| `logo`, `cover` | file \| null | |
-| `website` | string \| null | External site, if any. |
-| `legacy_wp_id` | integer \| null | WordPress id from the initial import, for old-URL redirects. |
-
-Members come from `people[].research_centers`.
+Research centers change rarely and each wants its own presentation, so they are **static pages in the website's git repository**, like the curriculum. Their members are listed there by person `code`; nothing about research centers is read from ERPNext.
 
 ---
 
@@ -378,7 +350,7 @@ The website builds the Scopus link from `eid`.
 
 - **Facebook posts**: fetched by the website directly from the Graph API.
 - **Course details**: fetched by the website from the CMU MIS TQF API.
-- **Curriculum, former faculty, contact, static pages**: in the website's git repository.
+- **Curriculum, research centers, former faculty, contact, static pages**: in the website's git repository.
 
 ---
 
@@ -408,7 +380,9 @@ Authorization: Bearer <admin token>
 
 Until the endpoints exist, the website runs against a mock server (`pnpm mock`) that serves these exact paths from fixture files in `mock/fixtures/erp/`. The fixtures are generated once from the old WordPress site and the old Scopus JSON, converted into this shape. The same JSON can serve as the **initial import into ERPNext**.
 
-Mock scenarios (`POST /_mock/scenario`): `ok`, `empty`, `error500`, `timeout`, `bad-shape`, `v2` (one person removed, one photo replaced, one announcement edited).
+Mock scenarios (`POST /_mock/scenario`): `ok`, `empty`, `error500`, `timeout`, `bad-shape`, `v2` (one person removed, one photo replaced, one announcement edited and one withdrawn). See `mock/README.md`.
+
+The schema for testing on the Frappe side is generated from the zod contract: `pnpm contracts:schema` → [`erpnext_api.schema.json`](erpnext_api.schema.json).
 
 ---
 

@@ -1,0 +1,4928 @@
+{
+  "message": {
+    "version": 1,
+    "generated_at": "2026-12-11T04:43:55+00:00",
+    "data": [
+      {
+        "code": "KG",
+        "type": "faculty",
+        "order": 1,
+        "rank": "professor",
+        "has_doctorate": true,
+        "post_nominal": "D.Eng.",
+        "honorific": null,
+        "first_name": {
+          "th": "คมกฤต",
+          "en": "Komgrit"
+        },
+        "last_name": {
+          "th": "เล็กสกุล",
+          "en": "Leksakul"
+        },
+        "emails": [
+          "komgrit@eng.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 306",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรดุษฎีบัณฑิต",
+              "en": "Doctor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ด.",
+              "en": "DEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "Asian Institute of Technology",
+              "en": "Asian Institute of Technology"
+            },
+            "year": 2005
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "Asian Institute of Technology",
+              "en": "Asian Institute of Technology"
+            },
+            "year": 1998
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 1996
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=komgrit+leksakul&oq=Komgrit+",
+          "researchgate": "https://www.researchgate.net/profile/Komgrit_Leksakul",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0001-6877-1598"
+        },
+        "research_areas": [
+          "micro-electro-mechanical-systems",
+          "optimization",
+          "plasma-technology"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/kg.jpg",
+          "hash": "8be1ba893d9fac7b724da1a3eebf8ca3",
+          "size": 106230,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/KG-CV.pdf",
+          "hash": "ff60f5dc161705788ab1bcb842878c64",
+          "size": 292257,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-07-24T03:24:56+07:00"
+      },
+      {
+        "code": "AS",
+        "type": "faculty",
+        "order": 2,
+        "rank": "professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "อภิชาต",
+          "en": "Apichat"
+        },
+        "last_name": {
+          "th": "โสภาแดง",
+          "en": "Sopadang"
+        },
+        "emails": [
+          "apichat@eng.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 308",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "Clemson University, USA",
+              "en": "Clemson University, USA"
+            },
+            "year": 2001
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "Management of Technology",
+              "en": "Management of Technology"
+            },
+            "institution": {
+              "th": "Vanderbilt University, USA",
+              "en": "Vanderbilt University, USA"
+            },
+            "year": 1997
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 1991
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=apichat+sopadang&oq=apichat+s",
+          "researchgate": "https://www.researchgate.net/profile/Apichat_Sopadang",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0003-2407-4779"
+        },
+        "research_areas": [
+          "lean-manufacturing",
+          "logistics-and-supply-chain-management",
+          "sme-4-0-management"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/as.jpg",
+          "hash": "b9d0248bf240b00f9ec7452999a5f3fd",
+          "size": 82649,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/AS-CV.pdf",
+          "hash": "5c3e78fd63443c1623c8c941f9ada503",
+          "size": 175020,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-12-22T07:05:16+07:00"
+      },
+      {
+        "code": "ST",
+        "type": "faculty",
+        "order": 3,
+        "rank": "professor_practice",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "เศรษฐ์",
+          "en": "Sate"
+        },
+        "last_name": {
+          "th": "สัมภัตตะกุล",
+          "en": "Sampattagul"
+        },
+        "emails": [
+          "sate@eng.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-942086",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรดุษฎีบัณฑิต",
+              "en": "Doctor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ด.",
+              "en": "DEng"
+            },
+            "field": {
+              "th": "วิศวกรรมเครื่องกล",
+              "en": "Mechanical Engineering"
+            },
+            "institution": {
+              "th": "Mie University, Japan",
+              "en": "Mie University, Japan"
+            },
+            "year": 2005
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "วิศวกรรมพลังงาน",
+              "en": "Energy Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2002
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 1996
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=sate+sampattagul&oq=sate+sampatt",
+          "researchgate": "https://www.researchgate.net/profile/Sate_Sampattagul",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0003-4167-416X"
+        },
+        "research_areas": [
+          "carbon-water-footprints",
+          "life-cycle-assessment",
+          "sustainable-development"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/st.jpg",
+          "hash": "b6250ac76a818854ec59fe94cab5a0e6",
+          "size": 91555,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/ST-CV.pdf",
+          "hash": "38cff995f4caccb3b633d34a3d24792d",
+          "size": 234619,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-12-22T07:05:42+07:00"
+      },
+      {
+        "code": "NV",
+        "type": "faculty",
+        "order": 5,
+        "rank": "associate_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "นิวิท",
+          "en": "Nivit"
+        },
+        "last_name": {
+          "th": "เจริญใจ",
+          "en": "Charoenchai"
+        },
+        "emails": [
+          "xnivit@gmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 301",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Mechanical and Manufacturing Engineering",
+              "en": "Mechanical and Manufacturing Engineering"
+            },
+            "institution": {
+              "th": "The University of New South Wales, Australia",
+              "en": "The University of New South Wales, Australia"
+            },
+            "year": 2001
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "จุฬาลงกรณ์มหาวิทยาลัย",
+              "en": "Chulalongkorn University, Thailand"
+            },
+            "year": 1991
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยขอนแก่น",
+              "en": "Khon Kaen University"
+            },
+            "year": 1986
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=nivit+charoenchai&oq=Nivit+c",
+          "researchgate": "https://www.researchgate.net/scientific-contributions/N-Charoenchai-2075485846",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [
+          "ergonomics",
+          "safety-engineering",
+          "smes-productivity-improvement"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/nv.jpg",
+          "hash": "4de5da8fd081b46d6dbaec9b474d209a",
+          "size": 111026,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/NV-CV.pdf",
+          "hash": "d3454cecec179018afb1fa4b7e2c4083",
+          "size": 232990,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:17:07+07:00"
+      },
+      {
+        "code": "WI",
+        "type": "faculty",
+        "order": 6,
+        "rank": "associate_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "วิชัย",
+          "en": "Wichai"
+        },
+        "last_name": {
+          "th": "ฉัตรทินวัฒน์",
+          "en": "Chattinnawat"
+        },
+        "emails": [
+          "chattinw@gmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 311",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "Oregon State University, USA",
+              "en": "Oregon State University, USA"
+            },
+            "year": 2003
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "Oregon State University, USA",
+              "en": "Oregon State University, USA"
+            },
+            "year": 2001
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "สถิติศาสตร์",
+              "en": "Statistics"
+            },
+            "institution": {
+              "th": "Oregon State University, USA",
+              "en": "Oregon State University, USA"
+            },
+            "year": 2003
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 1993
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=wichai+chattinnawat&oq=wichai+chat",
+          "researchgate": "https://www.researchgate.net/profile/Wichai_Chattinnawat",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [
+          "lean-manufacturing",
+          "optimization",
+          "statistics-for-quality-improvement"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/wi.jpg",
+          "hash": "97c9a36f3020000950e363f900434fd8",
+          "size": 114812,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/WI-CV.pdf",
+          "hash": "e6d466f7e08476a220d7432f7150017b",
+          "size": 184205,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:17:18+07:00"
+      },
+      {
+        "code": "WW",
+        "type": "faculty",
+        "order": 7,
+        "rank": "associate_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "วัสสนัย",
+          "en": "Wassanai"
+        },
+        "last_name": {
+          "th": "วรรธนัจฉริยา",
+          "en": "Wattanutchariya"
+        },
+        "emails": [
+          "wattanwa@gmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 305",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "Oregon State University, USA",
+              "en": "Oregon State University, USA"
+            },
+            "year": 2002
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "Oregon State University, USA",
+              "en": "Oregon State University, USA"
+            },
+            "year": 1998
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 1994
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0,5&q=wassanai+wattanutchariya",
+          "researchgate": "https://www.researchgate.net/profile/Wassanai_Wattanutchariya",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0003-0571-5809"
+        },
+        "research_areas": [
+          "3d-printing-technology",
+          "material-processing-technology",
+          "product-design"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/ww.jpg",
+          "hash": "650eb3c662d103c473ed319f93fdf501",
+          "size": 110833,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/WW-CV.pdf",
+          "hash": "f7ddd7775298a27476f4ac5e6fbd8d66",
+          "size": 481164,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:17:31+07:00"
+      },
+      {
+        "code": "WL",
+        "type": "faculty",
+        "order": 8,
+        "rank": "associate_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "วิมลิน",
+          "en": "Wimalin"
+        },
+        "last_name": {
+          "th": "เหล่าศิริถาวร",
+          "en": "Laosiritaworn"
+        },
+        "emails": [
+          "wimalin@hotmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 313",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Manufacturing Engineering and Operations Management",
+              "en": "Manufacturing Engineering and Operations Management"
+            },
+            "institution": {
+              "th": "University of Nottingham, UK",
+              "en": "University of Nottingham, UK"
+            },
+            "year": 2004
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "Engineering Business Management",
+              "en": "Engineering Business Management"
+            },
+            "institution": {
+              "th": "University of Warwick, UK",
+              "en": "University of Warwick, UK"
+            },
+            "year": 2001
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยมหิดล",
+              "en": "Mahidol University, Thailand"
+            },
+            "year": 1996
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=wimalin+laosiritaworn&oq=wimalin+laos",
+          "researchgate": "https://www.researchgate.net/scientific-contributions/Wimalin-Laosiritaworn-74997877",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [
+          "ai-machine-learning",
+          "data-mining",
+          "engineering-economics"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/wl.jpg",
+          "hash": "8dc0e085023975fcc931ed72bd448845",
+          "size": 109592,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/WL-CV.pdf",
+          "hash": "a4ea02b025068e695574efec635726bd",
+          "size": 522420,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:17:43+07:00"
+      },
+      {
+        "code": "SR",
+        "type": "faculty",
+        "order": 10,
+        "rank": "associate_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "ศักดิ์เกษม",
+          "en": "Sakgasem"
+        },
+        "last_name": {
+          "th": "ระมิงค์วงศ์",
+          "en": "Ramingwong"
+        },
+        "emails": [
+          "sakgasem@gmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 317",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Advanced Manufacturing System Engineering",
+              "en": "Advanced Manufacturing System Engineering"
+            },
+            "institution": {
+              "th": "Royal Melbourne Institute of Technology University, Australia",
+              "en": "Royal Melbourne Institute of Technology University, Australia"
+            },
+            "year": 2005
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมเครื่องกล",
+              "en": "Mechanical Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2000
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=Sakgasem+Ramingwong&btnG=",
+          "researchgate": "https://www.researchgate.net/scientific-contributions/Sakgasem-Ramingwong-2021014563",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [
+          "logistics-and-supply-chain-management",
+          "logistics-modeling",
+          "sustainable-supply-chain"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/sr.jpg",
+          "hash": "6d632804eb4f17135a0f68ce29a0cde1",
+          "size": 68462,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/SR-CV.pdf",
+          "hash": "7d0c16c203172008ee4a1250344fcd49",
+          "size": 252672,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:18:11+07:00"
+      },
+      {
+        "code": "RC",
+        "type": "faculty",
+        "order": 11,
+        "rank": "associate_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "รุ่งฉัตร",
+          "en": "Rungchat"
+        },
+        "last_name": {
+          "th": "ชมภูอินไหว",
+          "en": "Chompu-inwai"
+        },
+        "emails": [
+          "rungchatc@hotmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 310",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "admin",
+            "key": "chair-master-ie",
+            "title": {
+              "th": "ประธานกรรมการบริหารหลักสูตร ป.โท IE",
+              "en": "Director of the Master's Program (IE)"
+            },
+            "order": 1
+          }
+        ],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Industrial and Manufacturing Engineering",
+              "en": "Industrial and Manufacturing Engineering"
+            },
+            "institution": {
+              "th": "Oregon State University, USA",
+              "en": "Oregon State University, USA"
+            },
+            "year": 2006
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิตสาขาวิศวกรรม",
+              "en": "Master of Science in Engineering"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MScEng"
+            },
+            "field": {
+              "th": "Manufacturing Engineering",
+              "en": "Manufacturing Engineering"
+            },
+            "institution": {
+              "th": "The University of New South Wales, Australia",
+              "en": "The University of New South Wales, Australia"
+            },
+            "year": 2000
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 1997
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=rungchat+chompu-inwai&oq=Rungchat+c",
+          "researchgate": "https://www.researchgate.net/profile/Chompu_Inwai_Rungchat",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0001-9819-9641"
+        },
+        "research_areas": [
+          "lean-and-six-sigma",
+          "production-quality-control",
+          "statistical-process-control"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/rc.jpg",
+          "hash": "ff7d45f3d381de6a6537e29954125b69",
+          "size": 113974,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/RC-CV.pdf",
+          "hash": "56b3532bc026b954a266cda2108d4dc1",
+          "size": 207671,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:18:21+07:00"
+      },
+      {
+        "code": "CN",
+        "type": "faculty",
+        "order": 12,
+        "rank": "associate_professor",
+        "has_doctorate": true,
+        "post_nominal": "D.Eng.",
+        "honorific": null,
+        "first_name": {
+          "th": "ชมพูนุท",
+          "en": "Chompoonoot"
+        },
+        "last_name": {
+          "th": "เกษมเศรษฐ์",
+          "en": "Kasemset"
+        },
+        "emails": [
+          "chompoonoot.kasemset@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 112",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "admin",
+            "key": "dept-head",
+            "title": {
+              "th": "หัวหน้าภาควิชาฯ",
+              "en": "Head of Department"
+            },
+            "order": 1
+          }
+        ],
+        "education": [
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรดุษฎีบัณฑิต",
+              "en": "Doctor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ด.",
+              "en": "DEng"
+            },
+            "field": {
+              "th": "Industrial Engineering and Management",
+              "en": "Industrial Engineering and Management"
+            },
+            "institution": {
+              "th": "Asian Institute of Technology",
+              "en": "Asian Institute of Technology"
+            },
+            "year": 2009
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "Industrial Engineering and Management",
+              "en": "Industrial Engineering and Management"
+            },
+            "institution": {
+              "th": "Asian Institute of Technology",
+              "en": "Asian Institute of Technology"
+            },
+            "year": 2005
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2002
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=Chompoonoot+Kasemset&btnG=",
+          "researchgate": "https://www.researchgate.net/profile/Chompoonoot_Kasemset",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0001-7978-5338"
+        },
+        "research_areas": [
+          "logistics-and-supply-chain-management",
+          "optimization",
+          "production-planning-and-scheduling"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/cn.jpg",
+          "hash": "290a5bb681f3b92665b48f050400f3df",
+          "size": 96846,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/CN-CV.pdf",
+          "hash": "2048bf08c5b9151e255c22d0f55c5387",
+          "size": 163101,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:18:33+07:00"
+      },
+      {
+        "code": "WR",
+        "type": "faculty",
+        "order": 13,
+        "rank": "associate_professor",
+        "has_doctorate": true,
+        "post_nominal": "D.Eng.",
+        "honorific": null,
+        "first_name": {
+          "th": "วริษา",
+          "en": "Warisa"
+        },
+        "last_name": {
+          "th": "นาคเขียว",
+          "en": "Nakkiew"
+        },
+        "emails": [
+          "warisa.o@gmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 118",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "admin",
+            "key": "chair-master-logistics",
+            "title": {
+              "th": "ประธานกรรมการบริหารหลักสูตร ป.โท Logistics",
+              "en": "Director of the Master's Program (Logistics)"
+            },
+            "order": 1
+          }
+        ],
+        "education": [
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรดุษฎีบัณฑิต",
+              "en": "Doctor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ด.",
+              "en": "DEng"
+            },
+            "field": {
+              "th": "Industrial and Manufacturing Engineering",
+              "en": "Industrial and Manufacturing Engineering"
+            },
+            "institution": {
+              "th": "Asian Institute of Technology",
+              "en": "Asian Institute of Technology"
+            },
+            "year": 2012
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "Systems Engineering",
+              "en": "Systems Engineering"
+            },
+            "institution": {
+              "th": "George Mason University, USA",
+              "en": "George Mason University, USA"
+            },
+            "year": 2006
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2001
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=warisa+wisittipanich&oq=warisa+w",
+          "researchgate": "https://www.researchgate.net/profile/Warisa_Wisittipanich",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0003-4515-3273"
+        },
+        "research_areas": [
+          "logistics-optimization",
+          "metaheuristics",
+          "production-planning-and-scheduling"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/wr.jpg",
+          "hash": "6bb2711b4c7b8597b23181d0298e2561",
+          "size": 100489,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/WR-CV.pdf",
+          "hash": "49ae925b8621a99e202dff16e911b12f",
+          "size": 377685,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:19:05+07:00"
+      },
+      {
+        "code": "CB",
+        "type": "faculty",
+        "order": 14,
+        "rank": "associate_professor",
+        "has_doctorate": true,
+        "post_nominal": "D.Eng.",
+        "honorific": null,
+        "first_name": {
+          "th": "ชวิศ",
+          "en": "Chawis"
+        },
+        "last_name": {
+          "th": "บุญมี",
+          "en": "Boonmee"
+        },
+        "emails": [
+          "chawis.boonmee@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "admin",
+            "key": "chair-master-im",
+            "title": {
+              "th": "ประธานกรรมการบริหารหลักสูตร ป.โท IM",
+              "en": "Director of the Master's Program (IM)"
+            },
+            "order": 1
+          }
+        ],
+        "education": [
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรดุษฎีบัณฑิต",
+              "en": "Doctor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ด.",
+              "en": "DEng"
+            },
+            "field": {
+              "th": "Sustainable and Environmental Engineering",
+              "en": "Sustainable and Environmental Engineering"
+            },
+            "institution": {
+              "th": "Muroran Institute of Technology, Japan",
+              "en": "Muroran Institute of Technology, Japan"
+            },
+            "year": 2018
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2015
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2013
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=chawis+boonmee&oq=chawis+b",
+          "researchgate": "https://www.researchgate.net/profile/Chawis_Boonmee2",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0002-3656-513X"
+        },
+        "research_areas": [
+          "disaster-management",
+          "healthcare-management",
+          "humanitarian-logistics-management",
+          "optimization",
+          "simulation"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/cb.jpg",
+          "hash": "bd3355049dff861a2085cf1d9509d9db",
+          "size": 105229,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/CB-CV.pdf",
+          "hash": "125e208be7b14c6932081c76f86df43c",
+          "size": 160468,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-09-17T05:40:58+07:00"
+      },
+      {
+        "code": "PC",
+        "type": "faculty",
+        "order": 15,
+        "rank": "associate_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "โพธิ",
+          "en": "Poti"
+        },
+        "last_name": {
+          "th": "จ้าวไพศาล",
+          "en": "Chaopaisarn"
+        },
+        "emails": [
+          "poti@eng.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 117",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Logistics Operations Management",
+              "en": "Logistics Operations Management"
+            },
+            "institution": {
+              "th": "Cardiff University, UK",
+              "en": "Cardiff University, UK"
+            },
+            "year": 2011
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "International Transport",
+              "en": "International Transport"
+            },
+            "institution": {
+              "th": "Cardiff University, UK",
+              "en": "Cardiff University, UK"
+            },
+            "year": 2008
+          },
+          {
+            "degree": {
+              "th": "บริหารธุรกิจบัณฑิต",
+              "en": "Bachelor of Business Administration"
+            },
+            "degree_short": {
+              "th": "บธ.บ.",
+              "en": "BBA"
+            },
+            "field": {
+              "th": "การตลาด",
+              "en": "Marketing"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยธรรมศาสตร์",
+              "en": "Thammasat University, Thailand"
+            },
+            "year": 2005
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=poti+chaopaisarn&btnG=",
+          "researchgate": "https://www.researchgate.net/profile/Poti_Chaopaisarn",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0001-6364-7395"
+        },
+        "research_areas": [
+          "entrepreneur",
+          "logistics-and-supply-chain-management",
+          "performance-measurement"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/pc.jpg",
+          "hash": "8a7b957c60953bae435fa6506645dde9",
+          "size": 112622,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/PC-CV.pdf",
+          "hash": "f19da54c2a0449e6454bbe030e7e2222",
+          "size": 174348,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:19:30+07:00"
+      },
+      {
+        "code": "PJ",
+        "type": "faculty",
+        "order": 16,
+        "rank": "associate_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "ปริดา",
+          "en": "Parida"
+        },
+        "last_name": {
+          "th": "จิ๋วปัญญา",
+          "en": "Jewpanya"
+        },
+        "emails": [
+          "parida.jewpanya@gmail.com",
+          "parida.jewpanya@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Industrial Management",
+              "en": "Industrial Management"
+            },
+            "institution": {
+              "th": "National Taiwan university of Science and Technology",
+              "en": "National Taiwan university of Science and Technology"
+            },
+            "year": 2016
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "Industrial and Manufacturing Engineering",
+              "en": "Industrial and Manufacturing Engineering"
+            },
+            "institution": {
+              "th": "Asian Institute of Technology",
+              "en": "Asian Institute of Technology"
+            },
+            "year": 2012
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา ตาก",
+              "en": "Rajamangala University of Technology Lanna, Tak"
+            },
+            "year": 2010
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=Parida+Jewpanya&btnG=",
+          "researchgate": "https://www.researchgate.net/profile/Parida-Jewpanya",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/pj.jpg",
+          "hash": "403758e68a5c05ab77e4d4216e58291c",
+          "size": 66782,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/PJ-CV.pdf",
+          "hash": "d26022edfc4a6b8e4c52f44d49c59980",
+          "size": 312439,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-09-16T10:00:24+07:00"
+      },
+      {
+        "code": "CS",
+        "type": "faculty",
+        "order": 17,
+        "rank": "associate_professor",
+        "has_doctorate": true,
+        "post_nominal": "D.Eng.",
+        "honorific": null,
+        "first_name": {
+          "th": "ชนม์เจริญ",
+          "en": "Choncharoen"
+        },
+        "last_name": {
+          "th": "แสวงรัตน์",
+          "en": "Sawangrat"
+        },
+        "emails": [
+          "choncharoen@step.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 207",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรดุษฎีบัณฑิต",
+              "en": "Doctor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ด.",
+              "en": "DEng"
+            },
+            "field": {
+              "th": "Integrated Science and Engineering",
+              "en": "Integrated Science and Engineering"
+            },
+            "institution": {
+              "th": "Ritsumeikan University, Japan",
+              "en": "Ritsumeikan University, Japan"
+            },
+            "year": 2014
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2007
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2004
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=sawangrat+choncharoen&oq=sawangrat",
+          "researchgate": "https://www.researchgate.net/profile/Choncharoen_Sawangrat",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0003-0299-4494"
+        },
+        "research_areas": [
+          "3d-printing-technology",
+          "material-processing-technology",
+          "plasma-technology"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/cs.jpg",
+          "hash": "ce6269b678a16920e8419e68944aed1a",
+          "size": 97110,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/CS-CV.pdf",
+          "hash": "0faf1ef811428256888c1192340f7ee0",
+          "size": 538781,
+          "mime": "application/pdf"
+        },
+        "modified": "2026-08-24T16:30:36+07:00"
+      },
+      {
+        "code": "US",
+        "type": "faculty",
+        "order": 20,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "อรรถพล",
+          "en": "Uttapol"
+        },
+        "last_name": {
+          "th": "สมุทคุปติ์",
+          "en": "Smutkupt"
+        },
+        "emails": [
+          "uttapol@eng.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 108",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 303",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Management of Technology",
+              "en": "Management of Technology"
+            },
+            "institution": {
+              "th": "Vanderbilt University, USA",
+              "en": "Vanderbilt University, USA"
+            },
+            "year": 2003
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "Management of Technology",
+              "en": "Management of Technology"
+            },
+            "institution": {
+              "th": "Vanderbilt University, USA",
+              "en": "Vanderbilt University, USA"
+            },
+            "year": 1998
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 1993
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=uttapol+smutkupt&oq=uttapol+s",
+          "researchgate": "https://www.researchgate.net/profile/Uttapol_Smutkupt",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [
+          "industrial-robotics",
+          "it-and-data-analysis",
+          "production-system-simulation"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/us.jpg",
+          "hash": "76bdc967e6894f1afc51db8a06ac2c32",
+          "size": 106065,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/US-CV.pdf",
+          "hash": "eed98cb1d9c74a21fc74f2882ef5582f",
+          "size": 184821,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:20:17+07:00"
+      },
+      {
+        "code": "KR",
+        "type": "faculty",
+        "order": 21,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "D.Eng.",
+        "honorific": null,
+        "first_name": {
+          "th": "กรกฎ",
+          "en": "Korrakot"
+        },
+        "last_name": {
+          "th": "ใยบัวเทศ ทิพยาวงศ์",
+          "en": "Yaibuathet Tippayawong"
+        },
+        "emails": [
+          "korrakot@eng.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 318",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Industrial Engineering and Management",
+              "en": "Industrial Engineering and Management"
+            },
+            "institution": {
+              "th": "Tokyo Institute of Technology, Japan",
+              "en": "Tokyo Institute of Technology, Japan"
+            },
+            "year": 2008
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "Swinburne University of Technology, Australia",
+              "en": "Swinburne University of Technology, Australia"
+            },
+            "year": 2003
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 1998
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=ky+tippayawong&btnG=",
+          "researchgate": "https://www.researchgate.net/profile/Ky_Tippayawong",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [
+          "financial-engineering",
+          "logistics-and-supply-chain-management",
+          "performance-measurement"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/kr.jpg",
+          "hash": "f8933d4e8691eab8c04f6e574b681991",
+          "size": 117670,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/KR-CV.pdf",
+          "hash": "d41f6ad0b10fcf128b765cf0782b375a",
+          "size": 263822,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:20:30+07:00"
+      },
+      {
+        "code": "TY",
+        "type": "faculty",
+        "order": 22,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "D.Eng.",
+        "honorific": null,
+        "first_name": {
+          "th": "ธัญญานุภาพ",
+          "en": "Tanyanuparb"
+        },
+        "last_name": {
+          "th": "อานันทนะ",
+          "en": "Anantana"
+        },
+        "emails": [
+          "tanyanuparb@step.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 320",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Industrial Engineering and Management",
+              "en": "Industrial Engineering and Management"
+            },
+            "institution": {
+              "th": "Tokyo Institute of Technology, Japan",
+              "en": "Tokyo Institute of Technology, Japan"
+            },
+            "year": 2010
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2005
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2000
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=tanyanuparb+anantana&oq=tanyanup",
+          "researchgate": "https://www.researchgate.net/scientific-contributions/Tanyanuparb-Anantana-81542479",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [
+          "entrepreneur",
+          "innovation-management",
+          "technology-management"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/ty.jpg",
+          "hash": "44ffda7ed876e152b668384fec0cd047",
+          "size": 112577,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/TY-CV.pdf",
+          "hash": "83cb4f40f056dd4bcef6835b999951c2",
+          "size": 465127,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:20:40+07:00"
+      },
+      {
+        "code": "WP",
+        "type": "faculty",
+        "order": 23,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "D.Eng.",
+        "honorific": null,
+        "first_name": {
+          "th": "วรพจน์",
+          "en": "Worapod"
+        },
+        "last_name": {
+          "th": "เสรีรัฐ",
+          "en": "Sereerat"
+        },
+        "emails": [
+          "worapod.s@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 302",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรดุษฎีบัณฑิต",
+              "en": "Doctor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ด.",
+              "en": "DEng"
+            },
+            "field": {
+              "th": "Manufacturing Engineering",
+              "en": "Manufacturing Engineering"
+            },
+            "institution": {
+              "th": "Musashi Institute of Technology, Japan",
+              "en": "Musashi Institute of Technology, Japan"
+            },
+            "year": 2004
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "Manufacturing Engineering",
+              "en": "Manufacturing Engineering"
+            },
+            "institution": {
+              "th": "Musashi Institute of Technology, Japan",
+              "en": "Musashi Institute of Technology, Japan"
+            },
+            "year": 1998
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 1990
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=worapod+sereerat&btnG=",
+          "researchgate": "https://www.researchgate.net/scientific-contributions/Worapod-Sereerat-2062188612",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [
+          "automation",
+          "information-technology",
+          "production-planning"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/wp.jpg",
+          "hash": "c6c71c5834ad8382b2b508e635590d9e",
+          "size": 90114,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2025-08-05T08:21:02+07:00"
+      },
+      {
+        "code": "WS",
+        "type": "faculty",
+        "order": 24,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "วสวัชร",
+          "en": "Wasawat"
+        },
+        "last_name": {
+          "th": "นาคเขียว",
+          "en": "Nakkiew"
+        },
+        "emails": [
+          "wasawat@eng.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 0",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "admin",
+            "key": "chair-phd-ie",
+            "title": {
+              "th": "ประธานกรรมการบริหารหลักสูตร ป.เอก",
+              "en": "Director of the Ph.D. Program"
+            },
+            "order": 1
+          }
+        ],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "Purdue University, USA",
+              "en": "Purdue University, USA"
+            },
+            "year": 2010
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "Purdue University, USA",
+              "en": "Purdue University, USA"
+            },
+            "year": 2002
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรบัณฑิต",
+              "en": "Bachlor of Science"
+            },
+            "degree_short": {
+              "th": "วท.บ.",
+              "en": "BSc"
+            },
+            "field": {
+              "th": "Industrial Engineering and Management",
+              "en": "Industrial Engineering and Management"
+            },
+            "institution": {
+              "th": "Rensselaer Polytechnic Institute, USA",
+              "en": "Rensselaer Polytechnic Institute, USA"
+            },
+            "year": 2000
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=Wasawat+Nakkiew&btnG=",
+          "researchgate": "https://www.researchgate.net/profile/Wasawat_Nakkiew",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [
+          "material-processing-simulations",
+          "residual-stresses-measurement",
+          "welding-processes"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/ws.jpg",
+          "hash": "3545893f96ec5a8ff70061305030f427",
+          "size": 106057,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/WS-CV.pdf",
+          "hash": "1f3bae2ae9154921172fc61e6d184e3a",
+          "size": 205070,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:21:12+07:00"
+      },
+      {
+        "code": "AC",
+        "type": "faculty",
+        "order": 25,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "อนิรุท",
+          "en": "Anirut"
+        },
+        "last_name": {
+          "th": "ไชยจารุวณิช",
+          "en": "Chaijaruwanich"
+        },
+        "emails": [
+          "anirut@eng.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "admin",
+            "key": "chair-bachelor-ie",
+            "title": {
+              "th": "ประธานกรรมการบริหารหลักสูตร ป.ตรี (ไทย)",
+              "en": "Director of the Bachelor's Program (IE)"
+            },
+            "order": 1
+          }
+        ],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Materials Science and Engineering",
+              "en": "Materials Science and Engineering"
+            },
+            "institution": {
+              "th": "Imperial College London, UK",
+              "en": "Imperial College London, UK"
+            },
+            "year": 2005
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "Materials Science and Engineering",
+              "en": "Materials Science and Engineering"
+            },
+            "institution": {
+              "th": "Imperial College London, UK",
+              "en": "Imperial College London, UK"
+            },
+            "year": 2000
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=anirut+chaijaruwanich&oq=anirut+cha",
+          "researchgate": "https://www.researchgate.net/profile/Anirut_Chaijaruwanich",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0001-5546-5639"
+        },
+        "research_areas": [
+          "fluid-and-thermodynamics",
+          "material-analysis",
+          "production-planning"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/ac.jpg",
+          "hash": "a2d829acc9b73966eda5bbb0d8fde2c4",
+          "size": 113963,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/AC-CV.pdf",
+          "hash": "64306fa9bd1ecadda6c0dbbb2bae1082",
+          "size": 105594,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:21:26+07:00"
+      },
+      {
+        "code": "AL",
+        "type": "faculty",
+        "order": 27,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "D.Eng.",
+        "honorific": null,
+        "first_name": {
+          "th": "อลงกต",
+          "en": "Alonggot"
+        },
+        "last_name": {
+          "th": "แก้วโชติช่วงกูล",
+          "en": "Limcharoen"
+        },
+        "emails": [
+          "limcharoena@gmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "ฟิสิกส์",
+              "en": "physics"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี",
+              "en": "King Mongkut's University of Technology Thonburi, Thailand"
+            },
+            "year": 2012
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2009
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2006
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=alonggot+limcharoen&oq=alonggo",
+          "researchgate": "https://www.researchgate.net/scientific-contributions/Alonggot-Limcharoen-82037467",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0002-8624-5118"
+        },
+        "research_areas": [
+          "logistics-and-supply-chain-management",
+          "micro-electro-mechanical-systems",
+          "optimization"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/al.jpg",
+          "hash": "43220a261a200b125fc164bb4ae9c560",
+          "size": 112621,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/AL-CV.pdf",
+          "hash": "83e51031c48e7df2e45d7738cf858c98",
+          "size": 183822,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:21:47+07:00"
+      },
+      {
+        "code": "NR",
+        "type": "faculty",
+        "order": 28,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "นิรันดร์",
+          "en": "Nirand"
+        },
+        "last_name": {
+          "th": "พิสุทธอานนท์",
+          "en": "Pisutha-Arnond"
+        },
+        "emails": [
+          "nirand.p@cmu.ac.th",
+          "panirand@gmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "admin",
+            "key": "chair-bachelor-iel",
+            "title": {
+              "th": "ประธานกรรมการบริหารหลักสูตร ป.ตรี (นานาชาติ)",
+              "en": "Director of the Bachelor's Program (IEL)"
+            },
+            "order": 1
+          }
+        ],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Materials Science and Engineering",
+              "en": "Materials Science and Engineering"
+            },
+            "institution": {
+              "th": "University of Michigan, USA",
+              "en": "University of Michigan, USA"
+            },
+            "year": 2013
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรบัณฑิต",
+              "en": "Bachlor of Science"
+            },
+            "degree_short": {
+              "th": "วท.บ.",
+              "en": "BS"
+            },
+            "field": {
+              "th": "Materials Science and Engineering",
+              "en": "Materials Science and Engineering"
+            },
+            "institution": {
+              "th": "Northwestern University, USA",
+              "en": "Northwestern University, USA"
+            },
+            "year": 2005
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=nirand+pisutha+arnond&oq=nirand+p",
+          "researchgate": "https://www.researchgate.net/profile/Nirand_Pisutha-Arnond",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0001-6101-3217"
+        },
+        "research_areas": [
+          "it-and-data-analysis",
+          "machine-learning-ai",
+          "material-modeling"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/nr.jpg",
+          "hash": "9e3e9afbe3ba43f7717ce815af9faeaa",
+          "size": 78100,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/NR-CV.pdf",
+          "hash": "68c7f535b7eb0e96b4862f68ae1b87b5",
+          "size": 312881,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:21:56+07:00"
+      },
+      {
+        "code": "TP",
+        "type": "faculty",
+        "order": 29,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "ทินกร",
+          "en": "Tinnakorn"
+        },
+        "last_name": {
+          "th": "ปงธิยา",
+          "en": "Phongthiya"
+        },
+        "emails": [
+          "tinnakorn@step.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "admin",
+            "key": "chair-bachelor-ie",
+            "title": {
+              "th": "ประธานกรรมการบริหารหลักสูตร ป.ตรี (ไทย)",
+              "en": "Director of the Bachelor's Program (IE)"
+            },
+            "order": 1
+          }
+        ],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Innovation Management and Entrepreneurship",
+              "en": "Innovation Management and Entrepreneurship"
+            },
+            "institution": {
+              "th": "University of Manchester, UK",
+              "en": "University of Manchester, UK"
+            },
+            "year": 2020
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "Innovation Management and Entrepreneurship",
+              "en": "Innovation Management and Entrepreneurship"
+            },
+            "institution": {
+              "th": "University of Manchester, UK",
+              "en": "University of Manchester, UK"
+            },
+            "year": 2016
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2012
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/citations?user=G0oYO6gAAAAJ&hl=th&oi=ao",
+          "researchgate": "https://www.researchgate.net/profile/Tinnakorn-Phongthiya",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0001-5374-6701"
+        },
+        "research_areas": [
+          "innovation-management-and-entrepreneurship",
+          "motion-and-time-study",
+          "productivity-improvement"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/tp.jpg",
+          "hash": "70634b99fc0a45db59aedfa9d6fc5624",
+          "size": 95846,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/TP-CV.pdf",
+          "hash": "b25ce7420408e0b02278f16c1d4f97ba",
+          "size": 96424,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:22:31+07:00"
+      },
+      {
+        "code": "SN",
+        "type": "faculty",
+        "order": 30,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "สาลินี",
+          "en": "Salinee"
+        },
+        "last_name": {
+          "th": "สันติธีรากุล",
+          "en": "Santiteerakul"
+        },
+        "emails": [
+          "salinee.s@cmu.ac.th",
+          "s.santiteerakul@gmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 319",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2021
+          },
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Informatique",
+              "en": "Informatique"
+            },
+            "institution": {
+              "th": "Université Lyon 2, France",
+              "en": "Université Lyon 2, France"
+            },
+            "year": 2014
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "จุฬาลงกรณ์มหาวิทยาลัย",
+              "en": "Chulalongkorn University, Thailand"
+            },
+            "year": 2004
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2002
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0,5&q=salinee+santiteerakul",
+          "researchgate": "https://www.researchgate.net/profile/Salinee_Santiteerakul2",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0002-6552-8880"
+        },
+        "research_areas": [
+          "lean-manufacturing",
+          "logistics-and-supply-chain-management",
+          "performance-measurement"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/sn.jpg",
+          "hash": "e93ac5c9039a0dc2c95b4cdbdbc7d469",
+          "size": 94482,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/SN-CV.pdf",
+          "hash": "b636808d6b54002a4789b0c30e4c8bf9",
+          "size": 183471,
+          "mime": "application/pdf"
+        },
+        "modified": "2026-10-06T04:25:18+07:00"
+      },
+      {
+        "code": "WM",
+        "type": "faculty",
+        "order": 31,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "วาปี",
+          "en": "Wapee"
+        },
+        "last_name": {
+          "th": "มโนภินิเวศ",
+          "en": "Manopiniwes"
+        },
+        "emails": [
+          "wapee.m@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 326",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Green Science and Engineering",
+              "en": "Green Science and Engineering"
+            },
+            "institution": {
+              "th": "Sophia University, Japan",
+              "en": "Sophia University, Japan"
+            },
+            "year": 2016
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "จุฬาลงกรณ์มหาวิทยาลัย",
+              "en": "Chulalongkorn University, Thailand"
+            },
+            "year": 2009
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2007
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=wapee+manopiniwes&oq=wapee+ma",
+          "researchgate": "https://www.researchgate.net/profile/Wapee_Manopiniwes2",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [
+          "disaster-management",
+          "logistics-and-supply-chain-management",
+          "optimization"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/wm.jpg",
+          "hash": "acc8013a21e9ee77071ed0c186d3886f",
+          "size": 101621,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/WM-CV.pdf",
+          "hash": "ee327ec70e40f2cf6b1138a90f620767",
+          "size": 160875,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:23:11+07:00"
+      },
+      {
+        "code": "RP",
+        "type": "faculty",
+        "order": 32,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "รัฐพล",
+          "en": "Rattapol"
+        },
+        "last_name": {
+          "th": "ปิ่นนราทิพย์",
+          "en": "Pinnaratip"
+        },
+        "emails": [
+          "rattapol.pinn@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "admin",
+            "key": "dept-vice-head",
+            "title": {
+              "th": "รองหัวหน้าภาควิชาฯ",
+              "en": "Vice Head of Department"
+            },
+            "order": 1
+          }
+        ],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "วิศวกรรมชีวการแพทย์",
+              "en": "Biomedical Engineering"
+            },
+            "institution": {
+              "th": "Michigan Technological University, USA",
+              "en": "Michigan Technological University, USA"
+            },
+            "year": 2020
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "วิศวกรรมชีวการแพทย์",
+              "en": "Biomedical Engineering"
+            },
+            "institution": {
+              "th": "Michigan Technological University, USA",
+              "en": "Michigan Technological University, USA"
+            },
+            "year": 2017
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมชีวการแพทย์",
+              "en": "Biomedical Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยมหิดล",
+              "en": "Mahidol University, Thailand"
+            },
+            "year": 2011
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/citations?user=JeOuf_MAAAAJ&hl=en&oi=ao",
+          "researchgate": "https://www.researchgate.net/profile/Rattapol-Pinnaratip",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0001-9010-6762"
+        },
+        "research_areas": [
+          "advanced-material-synthesis",
+          "biomedical-engineering",
+          "manufacturing-technology"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/rp.jpg",
+          "hash": "58bf13027e9f6592b9356e355b655201",
+          "size": 111830,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2026-08-13T08:15:59+07:00"
+      },
+      {
+        "code": "TO",
+        "type": "faculty",
+        "order": 33,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "ฐากร",
+          "en": "Takron"
+        },
+        "last_name": {
+          "th": "โอภาสสุวรรณ",
+          "en": "Opassuwan"
+        },
+        "emails": [
+          "takron.op@cmu.ac.th",
+          "takron.op@step.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Management",
+              "en": "Management"
+            },
+            "institution": {
+              "th": "University of Southampton, UK",
+              "en": "University of Southampton, UK"
+            },
+            "year": 2022
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "Technology and Innovation Management",
+              "en": "Technology and Innovation Management"
+            },
+            "institution": {
+              "th": "University of Sussex, UK",
+              "en": "University of Sussex, UK"
+            },
+            "year": 2016
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "Industrial and Manufacturing Engineering",
+              "en": "Industrial and Manufacturing Engineering"
+            },
+            "institution": {
+              "th": "Asian Institute of Technology, Thailand",
+              "en": "Asian Institute of Technology"
+            },
+            "year": 2015
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2012
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=Takron+Opassuwan&btnG=",
+          "researchgate": "https://www.researchgate.net/profile/Takron-Opassuwan",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [
+          "design-of-experiments",
+          "innovation-management",
+          "quality-assurance",
+          "university-industry-collaboration"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/to.jpg",
+          "hash": "886aaef46771f942fcb3a8772b050004",
+          "size": 108504,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/TO-CV.pdf",
+          "hash": "af2044583338a1282268f0a024d70afa",
+          "size": 134597,
+          "mime": "application/pdf"
+        },
+        "modified": "2026-09-03T02:37:22+07:00"
+      },
+      {
+        "code": "AB",
+        "type": "faculty",
+        "order": 34,
+        "rank": "assistant_professor",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "อดิเรก",
+          "en": "Adirek"
+        },
+        "last_name": {
+          "th": "ใบสุขันธ์",
+          "en": "Baisukhan"
+        },
+        "emails": [
+          "adirek.b@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2020
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2015
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2004
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=adirek+baisukhan&btnG=&oq=adirek+bai",
+          "researchgate": "https://www.researchgate.net/profile/Adirek-Baisukhan",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0001-9313-2958"
+        },
+        "research_areas": [
+          "industrial-automation",
+          "industrial-robotics",
+          "material-processing-technology"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/ab.jpg",
+          "hash": "91ff3d27ec1f5568e9d29f5f2ba95bc5",
+          "size": 120869,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2026-11-20T06:53:33+07:00"
+      },
+      {
+        "code": "PO",
+        "type": "faculty",
+        "order": 34,
+        "rank": "lecturer",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "พงษ์สวัสดิ์",
+          "en": "Pongsawat"
+        },
+        "last_name": {
+          "th": "เปรมเพ็ชร",
+          "en": "Premphet"
+        },
+        "emails": [
+          "pongsawat.p@cmu.ac.th",
+          "ppremphet@gmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2019
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรดุษฎีบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2012
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2005
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/citations?user=FTK29uAAAAAJ&hl=en",
+          "researchgate": "https://www.researchgate.net/profile/Pongsawat-Premphet",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0009-0008-4792-6675"
+        },
+        "research_areas": [
+          "logistics-and-supply-chain-management",
+          "plasma-technology",
+          "thin-film-coating"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/po.jpg",
+          "hash": "2c9f40f4f77cf525539a8e8259bf4740",
+          "size": 84383,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/PO-CV.pdf",
+          "hash": "778f206734b4bf4330111d94552d76e4",
+          "size": 148337,
+          "mime": "application/pdf"
+        },
+        "modified": "2026-09-08T02:05:51+07:00"
+      },
+      {
+        "code": "PM",
+        "type": "faculty",
+        "order": 36,
+        "rank": "lecturer",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "ภวิกา",
+          "en": "Phavika"
+        },
+        "last_name": {
+          "th": "มงคลกิจทวีผล",
+          "en": "Mongkolkittaveepol"
+        },
+        "emails": [
+          "phavika@step.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Innovation and Entrepreneurship",
+              "en": "Innovation and Entrepreneurship"
+            },
+            "institution": {
+              "th": "University of Warwick, UK",
+              "en": "University of Warwick, UK"
+            },
+            "year": 2022
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "Innovation and Entrepreneurship",
+              "en": "Innovation and Entrepreneurship"
+            },
+            "institution": {
+              "th": "University of Warwick, UK",
+              "en": "University of Warwick, UK"
+            },
+            "year": 2017
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "Electronics and Communication Engineering",
+              "en": "Electronics and Communication Engineering"
+            },
+            "institution": {
+              "th": "SIIT, Thammasat University",
+              "en": "SIIT, Thammasat University"
+            },
+            "year": 2013
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=Phavika+Mongkolkittaveepol&btnG=",
+          "researchgate": "https://www.researchgate.net/profile/Phavika-Mongkolkittaveepol",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [
+          "entrepreneur",
+          "innovation-management",
+          "it-and-data-analysis"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/pm.jpg",
+          "hash": "7fb569615a64b69a09061cc13846f6ba",
+          "size": 122084,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/PM-CV.pdf",
+          "hash": "fa938ff023d7b25e01cd62facc4ee9dd",
+          "size": 152388,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-08-05T08:24:08+07:00"
+      },
+      {
+        "code": "ND",
+        "type": "faculty",
+        "order": 38,
+        "rank": "lecturer",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "ณัฐธิดา",
+          "en": "Nattida"
+        },
+        "last_name": {
+          "th": "เตชะบุญ",
+          "en": "Tachaboon"
+        },
+        "emails": [
+          "nattida.t@step.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "admin",
+            "key": "dept-assistant-head",
+            "title": {
+              "th": "ผู้ช่วยหัวหน้าภาควิชาฯ",
+              "en": "Assistant Head of Department"
+            },
+            "order": 1
+          }
+        ],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Mechanical Engineering",
+              "en": "Mechanical Engineering"
+            },
+            "institution": {
+              "th": "University of Leeds, United Kingdom",
+              "en": "University of Leeds, United Kingdom"
+            },
+            "year": 2024
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "Entrepreneurship, Innovation and Management",
+              "en": "Entrepreneurship, Innovation and Management"
+            },
+            "institution": {
+              "th": "University of Nottingham, United Kingdom",
+              "en": "University of Nottingham, United Kingdom"
+            },
+            "year": 2018
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2015
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=NATTIDA+TACHABOON&btnG=",
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/nd.jpg",
+          "hash": "e1a283cf12cbcdac1bf8b9178e0f2c4e",
+          "size": 59319,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/ND-CV.pdf",
+          "hash": "31f0647e8e47cf5099173a4b373c2adf",
+          "size": 1286143,
+          "mime": "application/pdf"
+        },
+        "modified": "2026-02-17T04:24:54+07:00"
+      },
+      {
+        "code": "KP",
+        "type": "faculty",
+        "order": 39,
+        "rank": "lecturer",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "กรพินธุ์",
+          "en": "Korapin"
+        },
+        "last_name": {
+          "th": "จิระพงษ์",
+          "en": "Jirapong"
+        },
+        "emails": [
+          "korapin.j@cmu.ac.th",
+          "korapin@step.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Economic Sciences"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Chair of Entrepreneurship and Innovation Management",
+              "en": "Chair of Entrepreneurship and Innovation Management"
+            },
+            "institution": {
+              "th": "Technical University of Berlin, Germany",
+              "en": "Technical University of Berlin, Germany"
+            },
+            "year": 2024
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "Management and Engineering in Technology,Innovation, Marketing and Entrepreneurship",
+              "en": "Management and Engineering in Technology,Innovation, Marketing and Entrepreneurship"
+            },
+            "institution": {
+              "th": "RWTH Aachen University, Germany",
+              "en": "RWTH Aachen University, Germany"
+            },
+            "year": 2019
+          },
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "Industrial and Organizational Psychology",
+              "en": "Industrial and Organizational Psychology"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2007
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 2003
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=Korapin+Jirapong&btnG=",
+          "researchgate": "https://www.researchgate.net/profile/Korapin-Jirapong",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/kp.jpg",
+          "hash": "76b1806a0b0777b75e0dbfdec376c005",
+          "size": 42436,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/KP-CV.pdf",
+          "hash": "7884527e4035b55850836edbb1c7e0f7",
+          "size": 495989,
+          "mime": "application/pdf"
+        },
+        "modified": "2026-02-04T08:15:10+07:00"
+      },
+      {
+        "code": "SS",
+        "type": "faculty",
+        "order": 40,
+        "rank": "lecturer",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "สุวิน",
+          "en": "Suwin"
+        },
+        "last_name": {
+          "th": "ซันดู",
+          "en": "Sandhu"
+        },
+        "emails": [
+          "suwin.sandhu@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125-6",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "ปรัชญาดุษฎีบัณฑิต",
+              "en": "Doctor of Philosophy"
+            },
+            "degree_short": {
+              "th": "ปร.ด.",
+              "en": "PhD"
+            },
+            "field": {
+              "th": "Energy Planning and Policy",
+              "en": "Energy Planning and Policy"
+            },
+            "institution": {
+              "th": "University of Technology Sydney",
+              "en": "University of Technology Sydney"
+            },
+            "year": 2008
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรมหาบัณฑิต",
+              "en": "Master of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.ม.",
+              "en": "MEng"
+            },
+            "field": {
+              "th": "Energy Planning and Policy",
+              "en": "Energy Planning and Policy"
+            },
+            "institution": {
+              "th": "University of Technology Sydney",
+              "en": "University of Technology Sydney"
+            },
+            "year": 2002
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 1999
+          }
+        ],
+        "links": {
+          "scholar": "https://scholar.google.com/scholar?hl=th&as_sdt=0%2C5&q=Suwin+Sandhu&btnG=",
+          "researchgate": "https://www.researchgate.net/profile/Suwin-Sandhu",
+          "linkedin": null,
+          "homepage": null,
+          "orcid": "0000-0003-3609-5008"
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/ss.jpg",
+          "hash": "6cde5a5d9b54cfa1aadda5d18d5796a4",
+          "size": 60594,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/SS-CV.pdf",
+          "hash": "90bc423b9bbd7ed6b7b5e4fb02c762b9",
+          "size": 384928,
+          "mime": "application/pdf"
+        },
+        "modified": "2025-09-16T10:00:14+07:00"
+      },
+      {
+        "code": "PN",
+        "type": "faculty",
+        "order": 41,
+        "rank": "lecturer",
+        "has_doctorate": true,
+        "post_nominal": "Ph.D.",
+        "honorific": null,
+        "first_name": {
+          "th": "ภาณุมาศ",
+          "en": "Phanumas"
+        },
+        "last_name": {
+          "th": "โศจิธรรมพร",
+          "en": "Sojithamporn"
+        },
+        "emails": [
+          "phanumas.sojit@cmu.ac.th"
+        ],
+        "phones": [],
+        "positions": [],
+        "education": [],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/pn.png",
+          "hash": "508b80b30b484ca35cc419267cd95f6a",
+          "size": 63909,
+          "mime": "image/png"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/PN-CV.pdf",
+          "hash": "ca38a8b53af0f0c2295c61d52c0d1612",
+          "size": 88662,
+          "mime": "application/pdf"
+        },
+        "modified": "2026-02-17T04:13:35+07:00"
+      },
+      {
+        "code": "NP",
+        "type": "faculty",
+        "order": 42,
+        "rank": "lecturer",
+        "has_doctorate": false,
+        "post_nominal": "M.Eng.",
+        "honorific": null,
+        "first_name": {
+          "th": "ณรงค์",
+          "en": "Narong"
+        },
+        "last_name": {
+          "th": "เพชรชารี",
+          "en": "Petcharee"
+        },
+        "emails": [
+          "narongp@eng.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          },
+          {
+            "number": "053-944183",
+            "label": null
+          },
+          {
+            "number": "053-944126 ต่อ 309",
+            "label": null
+          }
+        ],
+        "positions": [],
+        "education": [
+          {
+            "degree": {
+              "th": "วิทยาศาสตรมหาบัณฑิต",
+              "en": "Master of Science"
+            },
+            "degree_short": {
+              "th": "วท.ม.",
+              "en": "MSc"
+            },
+            "field": {
+              "th": "Non-Ferrous Metal Metallurgy",
+              "en": "Non-Ferrous Metal Metallurgy"
+            },
+            "institution": {
+              "th": "Central South University of Technology, China",
+              "en": "Central South University of Technology, China"
+            },
+            "year": 1998
+          },
+          {
+            "degree": {
+              "th": "วิศวกรรมศาสตรบัณฑิต",
+              "en": "Bachlor of Engineering"
+            },
+            "degree_short": {
+              "th": "วศ.บ.",
+              "en": "BEng"
+            },
+            "field": {
+              "th": "วิศวกรรมอุตสาหการ",
+              "en": "Industrial Engineering"
+            },
+            "institution": {
+              "th": "มหาวิทยาลัยเชียงใหม่",
+              "en": "Chiang Mai University, Thailand"
+            },
+            "year": 1995
+          }
+        ],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [
+          "cost-and-budget",
+          "maintenance",
+          "material-analysis"
+        ],
+        "photo": {
+          "url": "{{BASE}}/files/people/np.jpg",
+          "hash": "f080ffd980d73ae7907dc8d589e01c07",
+          "size": 105109,
+          "mime": "image/jpeg"
+        },
+        "cv": {
+          "url": "{{BASE}}/private/files/cv/NP-CV.pdf",
+          "hash": "0522389c7e728ea7168ba09cd3c03f60",
+          "size": 80512,
+          "mime": "application/pdf"
+        },
+        "modified": "2026-08-25T03:25:24+07:00"
+      },
+      {
+        "code": "WN",
+        "type": "staff",
+        "order": 1,
+        "rank": null,
+        "has_doctorate": false,
+        "post_nominal": null,
+        "honorific": {
+          "th": "นาย",
+          "en": "Mr."
+        },
+        "first_name": {
+          "th": "วุฒินันท์",
+          "en": "Wuttinun"
+        },
+        "last_name": {
+          "th": "อินทยศ",
+          "en": "Inthayot"
+        },
+        "emails": [
+          "pump.cmu@gmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "job",
+            "key": "teaching-assistant",
+            "title": {
+              "th": "ครูผู้ช่วยสอน",
+              "en": "Teaching Assistant"
+            },
+            "order": 1
+          }
+        ],
+        "education": [],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/wn.jpg",
+          "hash": "7c3a482d9eee7c5d6e35235bcb5e224d",
+          "size": 107367,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2026-07-10T03:29:14+07:00"
+      },
+      {
+        "code": "SY",
+        "type": "staff",
+        "order": 2,
+        "rank": null,
+        "has_doctorate": false,
+        "post_nominal": null,
+        "honorific": {
+          "th": "นาย",
+          "en": "Mr."
+        },
+        "first_name": {
+          "th": "สนธยา",
+          "en": "Sonthaya"
+        },
+        "last_name": {
+          "th": "สุขสามัคคี",
+          "en": "Suksamakee"
+        },
+        "emails": [
+          "sonthaya-s@hotmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "job",
+            "key": "warehouse-and-material-supervisor",
+            "title": {
+              "th": "เจ้าหน้าที่ดูแลคลังและผัสดุ",
+              "en": "Warehouse and Material Supervisor"
+            },
+            "order": 1
+          }
+        ],
+        "education": [],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/sy.jpg",
+          "hash": "db83d6dcd1415678bc6bc1cb90e8571e",
+          "size": 101554,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2023-09-11T09:56:15+07:00"
+      },
+      {
+        "code": "PP",
+        "type": "staff",
+        "order": 3,
+        "rank": null,
+        "has_doctorate": false,
+        "post_nominal": null,
+        "honorific": {
+          "th": "นางสาว",
+          "en": "Ms."
+        },
+        "first_name": {
+          "th": "พรพรรณ",
+          "en": "Ponpun"
+        },
+        "last_name": {
+          "th": "คำมั่น",
+          "en": "Khamman"
+        },
+        "emails": [
+          "yimjamsai@gmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "job",
+            "key": "course-supervisor-im-master-s-degree",
+            "title": {
+              "th": "เจ้าหน้าที่ดูแลหลักสูตร IM ป.โท",
+              "en": "Course Supervisor IM Master's Degree"
+            },
+            "order": 1
+          },
+          {
+            "kind": "job",
+            "key": "ie-ph-d",
+            "title": {
+              "th": "IE ป.เอก",
+              "en": "IE Ph.D."
+            },
+            "order": 2
+          }
+        ],
+        "education": [],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/pp.jpg",
+          "hash": "fd80a385b344116768d6fffa93778b02",
+          "size": 114794,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2023-09-11T09:56:35+07:00"
+      },
+      {
+        "code": "NN",
+        "type": "staff",
+        "order": 4,
+        "rank": null,
+        "has_doctorate": false,
+        "post_nominal": null,
+        "honorific": {
+          "th": "นางสาว",
+          "en": "Ms."
+        },
+        "first_name": {
+          "th": "นัยนา",
+          "en": "Naiyana"
+        },
+        "last_name": {
+          "th": "ยะสิงห์สาร",
+          "en": "Yasingsarn"
+        },
+        "emails": [
+          "naiyana.y@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "job",
+            "key": "course-supervisor-ie-bachelor-s-degree",
+            "title": {
+              "th": "เจ้าหน้าที่ดูแลหลักสูตร IE ป.ตรี",
+              "en": "Course Supervisor IE Bachelor's Degree"
+            },
+            "order": 1
+          }
+        ],
+        "education": [],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/nn.jpg",
+          "hash": "fb0684fd19f66b0b678a7cdbe36124d7",
+          "size": 112917,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2023-09-11T09:57:24+07:00"
+      },
+      {
+        "code": "WT",
+        "type": "staff",
+        "order": 5,
+        "rank": null,
+        "has_doctorate": false,
+        "post_nominal": null,
+        "honorific": {
+          "th": "นางสาว",
+          "en": "Ms."
+        },
+        "first_name": {
+          "th": "วิมุทิตา",
+          "en": "Wimutita"
+        },
+        "last_name": {
+          "th": "ปัญโญใหญ่",
+          "en": "Punyoyai"
+        },
+        "emails": [
+          "wimutita@eng.cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "job",
+            "key": "staff",
+            "title": {
+              "th": "พนักงานปฏิบัติงาน",
+              "en": "Staff"
+            },
+            "order": 1
+          }
+        ],
+        "education": [],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/wt.jpg",
+          "hash": "d3a5b5b4c6fab5aff0996b8c3cea6c86",
+          "size": 116910,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2023-09-11T09:56:58+07:00"
+      },
+      {
+        "code": "NW",
+        "type": "staff",
+        "order": 6,
+        "rank": null,
+        "has_doctorate": false,
+        "post_nominal": null,
+        "honorific": {
+          "th": "นาย",
+          "en": "Mr."
+        },
+        "first_name": {
+          "th": "ณัฐวุฒิ",
+          "en": "Nuttawut"
+        },
+        "last_name": {
+          "th": "รินโน",
+          "en": "Rinno"
+        },
+        "emails": [
+          "nattawootguitar@gmail.com"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "job",
+            "key": "teaching-assistant",
+            "title": {
+              "th": "ครูผู้ช่วยสอน",
+              "en": "Teaching Assistant"
+            },
+            "order": 1
+          }
+        ],
+        "education": [],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/nw.jpg",
+          "hash": "d001effb3a2e79d144e63af3332d67b3",
+          "size": 102962,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2023-09-11T09:57:07+07:00"
+      },
+      {
+        "code": "NJ",
+        "type": "staff",
+        "order": 7,
+        "rank": null,
+        "has_doctorate": false,
+        "post_nominal": null,
+        "honorific": {
+          "th": "นาย",
+          "en": "Mr."
+        },
+        "first_name": {
+          "th": "นรินทร์",
+          "en": "Narin"
+        },
+        "last_name": {
+          "th": "จักร์ปั๋น",
+          "en": "Jakpun"
+        },
+        "emails": [
+          "narin.c@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "job",
+            "key": "teaching-assistant",
+            "title": {
+              "th": "ครูผู้ช่วยสอน",
+              "en": "Teaching Assistant"
+            },
+            "order": 1
+          }
+        ],
+        "education": [],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/nj.jpg",
+          "hash": "4cd3d87570635f59720252287f0e8fbe",
+          "size": 94361,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2026-07-10T03:28:50+07:00"
+      },
+      {
+        "code": "WK",
+        "type": "staff",
+        "order": 8,
+        "rank": null,
+        "has_doctorate": false,
+        "post_nominal": null,
+        "honorific": {
+          "th": "นาย",
+          "en": "Mr."
+        },
+        "first_name": {
+          "th": "วุฒิพงศ์",
+          "en": "Wutipong"
+        },
+        "last_name": {
+          "th": "คำวงค์",
+          "en": "Kumwong"
+        },
+        "emails": [
+          "wutipong.k@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944125",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "job",
+            "key": "it-support",
+            "title": {
+              "th": "ฝ่ายสนับสนุนด้านไอที",
+              "en": "IT Support"
+            },
+            "order": 1
+          }
+        ],
+        "education": [],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/wk.jpg",
+          "hash": "aa984094c4f8031063ebf747f1765226",
+          "size": 111755,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2023-09-11T09:57:42+07:00"
+      },
+      {
+        "code": "PS",
+        "type": "staff",
+        "order": 9,
+        "rank": null,
+        "has_doctorate": false,
+        "post_nominal": null,
+        "honorific": {
+          "th": "นางสาว",
+          "en": "Ms."
+        },
+        "first_name": {
+          "th": "พรสุดา",
+          "en": "Pornsuda"
+        },
+        "last_name": {
+          "th": "เสาร์สิงห์",
+          "en": "Saosing"
+        },
+        "emails": [
+          "pornsuda.s@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944126",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "job",
+            "key": "secretary",
+            "title": {
+              "th": "เลขาหัวหน้าภาควิชาฯ",
+              "en": "Secretary"
+            },
+            "order": 1
+          }
+        ],
+        "education": [],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/ps.jpg",
+          "hash": "b023447dd3279dadb10e84d5cd9f418c",
+          "size": 99982,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2023-09-11T09:57:51+07:00"
+      },
+      {
+        "code": "TY",
+        "type": "staff",
+        "order": 10,
+        "rank": null,
+        "has_doctorate": false,
+        "post_nominal": null,
+        "honorific": {
+          "th": "นางสาว",
+          "en": "Ms."
+        },
+        "first_name": {
+          "th": "ธัญญาลักษณ์",
+          "en": "Thunyaluk"
+        },
+        "last_name": {
+          "th": "กิติวิริยะชัย",
+          "en": "Kitiviriyachai"
+        },
+        "emails": [
+          "thunyaluk.kiti@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944126",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "job",
+            "key": "course-supervisor-logistics-master-s-degree",
+            "title": {
+              "th": "เจ้าหน้าที่ดูแลหลักสูตร Logistics ป.โท",
+              "en": "Course Supervisor Logistics, Master's Degree"
+            },
+            "order": 1
+          }
+        ],
+        "education": [],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/ty.jpg",
+          "hash": "44ffda7ed876e152b668384fec0cd047",
+          "size": 112577,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2023-09-11T09:58:04+07:00"
+      },
+      {
+        "code": "SA",
+        "type": "staff",
+        "order": 11,
+        "rank": null,
+        "has_doctorate": false,
+        "post_nominal": null,
+        "honorific": {
+          "th": "นาย",
+          "en": "Mr."
+        },
+        "first_name": {
+          "th": "ศักดินนท์",
+          "en": "Sakdinon"
+        },
+        "last_name": {
+          "th": "นันทนา",
+          "en": "Nantana"
+        },
+        "emails": [
+          "sakdinon.nantana@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944126",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "job",
+            "key": "teaching-assistant",
+            "title": {
+              "th": "ครูผู้ช่วยสอน",
+              "en": "Teaching Assistant"
+            },
+            "order": 1
+          }
+        ],
+        "education": [],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/sa.jpg",
+          "hash": "50bb41553f0025ddc3325adfd01ef70e",
+          "size": 94690,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2023-09-11T09:58:11+07:00"
+      },
+      {
+        "code": "RT",
+        "type": "staff",
+        "order": 12,
+        "rank": null,
+        "has_doctorate": false,
+        "post_nominal": null,
+        "honorific": {
+          "th": "นางสาว",
+          "en": "Ms."
+        },
+        "first_name": {
+          "th": "รัตติยากร",
+          "en": "Rattiyakorn"
+        },
+        "last_name": {
+          "th": "ชาตตนนท์",
+          "en": "Chattanon"
+        },
+        "emails": [
+          "rattiyakorn.c@cmu.ac.th"
+        ],
+        "phones": [
+          {
+            "number": "053-944126",
+            "label": null
+          }
+        ],
+        "positions": [
+          {
+            "kind": "job",
+            "key": "course-supervisor-ie-master-s-degree",
+            "title": {
+              "th": "เจ้าหน้าที่ดูแลหลักสูตร IE ป.โท",
+              "en": "Course Supervisor IE, Master's Degree"
+            },
+            "order": 1
+          }
+        ],
+        "education": [],
+        "links": {
+          "scholar": null,
+          "researchgate": null,
+          "linkedin": null,
+          "homepage": null,
+          "orcid": null
+        },
+        "research_areas": [],
+        "photo": {
+          "url": "{{BASE}}/files/people/rt.jpg",
+          "hash": "3a5b63dc1de4caa16ca998c428e3ecba",
+          "size": 105132,
+          "mime": "image/jpeg"
+        },
+        "cv": null,
+        "modified": "2023-09-11T09:58:19+07:00"
+      }
+    ]
+  }
+}

@@ -31,6 +31,7 @@ Move from the Next.js site in `_previous/` to Astro. Dynamic content, including 
 | 2026-12-11 | **Announcements have two kinds:** `news` (aged out after `ANNOUNCEMENT_NEWS_MAX_AGE_MONTHS`) and `permanent` (policies, regulations, standing forms). |
 | 2026-12-11 | **Build against a mock upstream first.** A mock HTTP server serves the new ERPNext endpoints, the Graph API and MIS from fixtures, with failure scenarios. Fixtures are captured once from the old WordPress site, the old Scopus JSON, the real Facebook pages and the real MIS API, and are committed (photos and CVs included). See §5.6. |
 | 2026-12-11 | **Worker first cut: the real runner, triggered from the CLI** (`pnpm sync <job\|all>`). Cron, the internal HTTP and the admin API come later. |
+| 2026-12-11 | **Research centers are static pages in git**, like the curriculum (rarely change, each wants its own presentation). They are not in the ERPNext API; members are listed by person code in the website's research-center registry. |
 | 2026-12-11 | **Facebook de-duplication** by share root (`parent_id ?? id`) plus an image perceptual hash; the copy from the **highest-priority page** is shown. Priority is the order of `FB_PAGES` in env. See §5.2. |
 
 ---
@@ -117,7 +118,7 @@ Move from the Next.js site in `_previous/` to Astro. Dynamic content, including 
 | Scheduling | `croner` behind our own `scheduler.ts` | See §6 |
 | HTTP | Native `fetch` with a small retry/timeout helper | Drops `axios` |
 | Images | `sharp` | Resize and convert to WebP on download |
-| HTML sanitising | `sanitize-html` | Rich-text fields from ERPNext (announcement bodies, research center descriptions) |
+| HTML sanitising | `sanitize-html` | Rich-text fields from ERPNext (announcement bodies) |
 | i18n | Astro i18n routing plus our own `t()` / `<Bi>` helpers in `src/lib/locale` | See §9 |
 | Sitemap | Custom `/sitemap.xml` endpoint built from the DB plus static routes | `@astrojs/sitemap` does not see SSR routes |
 | Logging | `pino` | JSON logs, so `docker logs` stays readable |
@@ -135,7 +136,7 @@ The same person owns ERPNext and this website, so the API is **designed for this
 In short:
 
 - One whitelisted method per resource, versioned in the path: `/api/method/ie_web.api.v1.<resource>`, read-only API user, `{ version, generated_at, data }` envelope.
-- Resources: `people` (faculty and staff), `research_centers`, `taxonomies` (research areas, announcement types), `announcements` (`news` and `permanent`), `scopus`.
+- Resources: `people` (faculty and staff), `taxonomies` (research areas, announcement types), `announcements` (`news` and `permanent`), `scopus`.
 - **Full snapshot** on every call: ERPNext leaves out what shouldn't be shown (hidden people, private CVs, drafts, expired or too-old news), and the worker removes whatever is missing. With about 100 people and a few hundred announcements there is no need for incremental sync.
 - Bilingual values are `{ th, en | null }`; files are `{ url, hash, size, mime }` with Frappe's `content_hash`, so files are downloaded only when they change.
 - **No webhooks.** After editing in ERPNext, the admin presses "Sync website" in ERPNext, which calls the website's admin API (§6). A slow cron is the safety net.
@@ -234,7 +235,8 @@ Everything else (key facts, credit structure tables, study plans, PLOs, careers,
 | Course ids and groups | The version's `courses.ts` | Once per version |
 | Course title, description, credits, hours, prerequisites | **MIS API** (`mis.courses`, §5.3) | Any time, synced |
 | Facilities and labs | `src/data/facilities.ts` (shared; a page picks the ones it shows) | Rarely |
-| Related faculty and research centers | DB (ERPNext) | Synced |
+| Related faculty | DB (ERPNext) | Synced |
+| Related research centers | Research-center registry (git, §5.5) | Rarely |
 | Official PDFs (curriculum document, study plan charts) | `public/files/curriculum/<program>/<year>/` | Once per version |
 
 **Programs:**
@@ -340,7 +342,8 @@ A program can leave sub-pages out or add its own (for example a research-tracks 
 ### 5.5 Static content (in git)
 
 - Pages are **plain `.astro` files** with both languages in the same file (§9).
-- Repeated content (former faculty, executives if hand-curated, contact, program summaries) goes in `.ts` data files under `src/data/`, using `Bilingual` fields.
+- Repeated content (former faculty, contact, program summaries) goes in `.ts` data files under `src/data/`, using `Bilingual` fields.
+- **Research centers** follow the curriculum pattern (§5.4): a small registry (`src/research-centers/registry.ts`: slug, names, logo, card image, **member codes with role**, legacy slugs) plus one folder of `.astro` pages per center, free in layout. The person profile and the faculty filter read memberships from the registry; member names and photos come from the `person` table by code. A `check` warns when a registry member code isn't in the `person` table.
 - Long prose from `_contents/*.md` is ported into `.astro` with `<Bi>` blocks.
 - **Curriculum:** see §5.4.
 - If any of this turns out to change often, move it to ERPNext and add a job. Pages read through `lib/repo/*` or `src/data/*`, so the switch is local.
@@ -364,8 +367,9 @@ So the whole pipeline (HTTP client, auth header, envelope, zod, file download, s
 | MIS | `/mis/tqf/v1/course-template` | The real MIS API, raw JSON per course (ids seeded from `iel-mko2-71/src/course_des/S01_course_info.csv` until `courses.ts` files exist) |
 
 - **Realistic quirks:** FB image URLs get a new query string on every request (as the CDN does), so the image-key logic is really tested; MIS returns `[]` for unknown ids with HTTP 200.
-- **Scenarios**, switchable at runtime with `POST /_mock/scenario { source, mode }`: `ok`, `empty`, `error500`, `timeout`, `bad-shape`, `fb-token-expired` (Graph code 190), `mis-partial` (some ids fail), `v2` (one person removed, one photo replaced, one announcement edited, one FB post deleted). These test the promise that the site keeps serving the last good data.
+- **Scenarios**, switchable at runtime with `POST /_mock/scenario { source, mode }`: `ok`, `empty`, `error500`, `timeout`, `bad-shape`, `fb-token-expired` (Graph code 190), `fb-token-expiring` (debug_token says 3 days left), `mis-partial` (some ids fail, some only exist in an older year), `v2` (one person removed, one photo replaced, one announcement edited, one FB post deleted). These test the promise that the site keeps serving the last good data.
 - The converted ERPNext fixtures double as the **initial data import into ERPNext**.
+- Pictures are shrunk on capture (portraits ≤ 800 px wide, covers ≤ 1600 px, Facebook ≤ 1200 px; JPEG quality 80) so the committed fixtures stay around 30 MB (Facebook pictures 14 MB, CVs 9 MB, portraits 5 MB).
 - `mock/` and `scripts/capture/` are not shipped in the Docker image.
 
 ---
@@ -447,7 +451,7 @@ Create `src/worker/jobs/<name>.ts`, add a zod contract, add Drizzle tables and a
 | --- | --- | --- |
 | `erp.announcements` | every 6 h | ERPNext button, admin API |
 | `erp.people` (faculty and staff, photos, CVs) | every 6 h | ERPNext button, admin API |
-| `erp.research` (centers, taxonomies) | every 6 h | ERPNext button, admin API |
+| `erp.taxonomies` (research areas, announcement types) | every 6 h | ERPNext button, admin API |
 | `erp.scopus` | daily 03:00 | ERPNext button, admin API |
 | `facebook.feed` | every 30 min | admin API |
 | `mis.courses` (course details from CMU MIS) | daily 04:00 | manual; also on worker start if `course` is empty |
@@ -466,10 +470,7 @@ person             code PK (e.g. "NR", stored upper-case), type ('faculty'|'staf
                    education (json), links (json), photo_hash, cv_hash,
                    display_order, erp_modified, synced_at
 person_position    person_code, kind ('admin'|'job'), key, title_th/en, display_order
-research_center    slug PK, name_th/en, abbreviation, description_th/en (html),
-                   logo_hash, cover_hash, website, display_order, legacy_wp_id
 research_area      key PK, name_th/en, display_order
-person_research_center    person_code, research_center_slug, role
 person_research_area      person_code, research_area_key
 announcement       id PK (ERPNext id), kind ('news'|'permanent'), title_th/en,
                    body_th/en (sanitised html, ERPNext image links rewritten to /media),
@@ -521,7 +522,7 @@ Thai is the default with no prefix; English is under `/en/...` (matches `astro.c
 | `/people/executive` | SSR | DB (from admin positions) or static data |
 | `/people/former` | prerender | static data |
 | `/people/[code]` | SSR | DB: profile, education, centers, Scopus metrics and publications, CV link. Lower-case in URL (`/people/nr`); `/people/NR` 301s to lower case. |
-| `/research-centers`, `/research-centers/[slug]` | SSR | DB |
+| `/research-centers`, `/research-centers/[slug]` | SSR | registry and per-center `.astro` pages (git); member cards from the `person` table |
 | `/curriculum` | SSR | program cards (registry) |
 | `/curriculum/[program]/[...rest]` | SSR | `[<year>/][<section>]`: version and sub-page component from the registry (no year = current version, no section = at a glance); course components read the `course` table |
 | `/courses` | SSR | course search across all programs (`course` table plus every `courses.ts`) |
@@ -537,7 +538,7 @@ Thai is the default with no prefix; English is under `/en/...` (matches `astro.c
 **Redirects from the old site (301, via middleware and `legacy_redirect`):**
 
 - `/people/faculty/[wpId]` → `/people/[code]` (map built once from the WP export: wpId to ieCode)
-- `/research_centers/[wpId]` → `/research-centers/[slug]` via `legacy_wp_id`
+- `/research_centers/...` → `/research-centers` (WordPress has no published centers today, so no per-id map is needed)
 - `/announcements/[wpId]` → `/announcements/[newId]` via `legacy_wp_id` (kept from the initial import into ERPNext), otherwise `/announcements`
 - `/curriculum/undergrad_th` etc. → new program codes (static map in the registry)
 - old curriculum PDF paths (`/files/undergrad_th/*.pdf`, ...) → the new `/files/curriculum/*` files
@@ -558,7 +559,7 @@ Thai is the default with no prefix; English is under `/en/...` (matches `astro.c
 ### 9.2 Redesign
 
 - Pick a direction before building pages: a moodboard of 2 or 3 reference university or department sites, then a custom daisyUI theme with CMU / Engineering colours, Thai-friendly fonts (IBM Plex Sans Thai, Noto Sans Thai, or Anuphan), and line heights tuned for Thai.
-- **Curriculum pages are the priority for the revamp** (the old ones were called too plain). Sub-pages and content are in §5.4. The design pieces below are a toolkit that each program's pages compose freely, not a fixed template: program hero, key-fact stats, credit-structure bar, study-plan grid (years × terms, course chips coloured by category), course list with expandable rows, facility cards, and the related faculty and research centers from the DB.
+- **Curriculum pages are the priority for the revamp** (the old ones were called too plain). Sub-pages and content are in §5.4. The design pieces below are a toolkit that each program's pages compose freely, not a fixed template: program hero, key-fact stats, credit-structure bar, study-plan grid (years × terms, course chips coloured by category), course list with expandable rows, facility cards, the related faculty from the DB, and the related research centers from the registry.
 - Component inventory: Navbar (desktop and mobile, started), Footer, Hero/Carousel, NewsCard, FBPostCard, PersonCard, PersonProfile, MetricTiles, PublicationList, ResearchCenterCard, ProgramCard, ProgramHero, ProgramSubNav, CreditStructure, CourseList, CourseChip, StudyPlanGrid, FacilityCard, Breadcrumbs, LanguageSwitcher (exists), Pagination, EmptyState.
 - Requirements: mobile first, WCAG AA contrast, `prefers-reduced-motion`, Lighthouse ≥ 90.
 - SEO: `<html lang>` per locale, per-page title and description in both languages, `hreflang` alternates (absolute URLs, so configure `site` in `astro.config.mjs`), OG images, JSON-LD (`CollegeOrUniversity`, `Person`).
@@ -576,6 +577,7 @@ src/
     layouts/, navbar/, cards/, people/, news/, ...
   data/                  static bilingual data (.ts): former faculty, contact, programs, facilities, ...
   curriculum/            registry.ts, types.ts, and <program>/<year>/: courses.ts + that version's .astro sub-pages (§5.4)
+  research-centers/      registry.ts (names, members by person code) and one folder of .astro pages per center (§5.5)
   lib/
     env/                 env parsing (exists)
     locale/              getLocale, useT, pick, Bilingual (exists, extended)
@@ -598,7 +600,7 @@ src/
       mis.ts             CMU MIS TQF client: course-template, academic year/term helper
     jobs/
       index.ts           registry
-      erp-people.ts, erp-announcements.ts, erp-research.ts, erp-scopus.ts,
+      erp-people.ts, erp-announcements.ts, erp-taxonomies.ts, erp-scopus.ts,
       facebook-feed.ts, mis-courses.ts, media-gc.ts
     contracts/           zod schemas = ERPNext ↔ website contract
 scripts/
@@ -658,7 +660,7 @@ services:
 | 3a | **Curriculum scaffolding**: registry, types, `courses.ts` per program (ids and groups from each PDF), `check:curriculum`, facilities data | Registry and `courses.ts` files that pass `check:curriculum` | 0 |
 | 3b | **MIS courses job**: contract, client, `mis.courses`, `course` table | Details for every referenced course in SQLite | 1, 3a |
 | 3c | **Curriculum pages**: toolkit components, then each program's sub-pages (one program at a time, reviewed by its director), `/courses`, `/courses/[id]` | Full curriculum section on live MIS data | 2, 3a, 3b |
-| 4 | **Dynamic pages**: home, announcements, people lists, `/people/[code]`, executives, research centers; `/media` and CV routes | All SSR pages on mock data | 1, 2 |
+| 4 | **Dynamic pages**: home, announcements, people lists, `/people/[code]`, executives; `/media` and CV routes. Research-center pages are static, alongside phase 3 | All SSR pages on mock data | 1, 2 |
 | 5 | **Facebook job** with media download | Live FB posts on home | 1 |
 | 6 | **ERPNext endpoint live**: point `ERP_URL` at ERPNext; initial import of the converted fixtures into ERPNext; cron, internal HTTP, admin API, Telegram alerts, "Sync website" button in ERPNext | Live data | ERPNext endpoint |
 | 7 | **Scopus via ERPNext** | Metrics and publications on profiles | ERPNext Scopus module |

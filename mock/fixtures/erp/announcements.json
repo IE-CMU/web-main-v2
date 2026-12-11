@@ -1,0 +1,517 @@
+{
+  "message": {
+    "version": 1,
+    "generated_at": "2026-12-11T04:43:55+00:00",
+    "data": [
+      {
+        "id": "ANN-2026-00001",
+        "legacy_wp_id": 333,
+        "kind": "permanent",
+        "title": {
+          "th": "ประกาศภาควิชาฯ แนวปฏิบัติการเข้าสอบสำหรับนักศึกษา บังคับใช้ 1-2569",
+          "en": "Announcement : Examination Guidelines for Students"
+        },
+        "body": {
+          "th": "<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-1 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"724\" height=\"1024\" data-id=\"335\" src=\"{{BASE}}/files/announcements/wp-333-1.jpg\" alt=\"\" class=\"wp-image-335\" /></figure>\n</figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"724\" height=\"1024\" src=\"{{BASE}}/files/announcements/wp-333-2.jpg\" alt=\"\" class=\"wp-image-334\" /></figure>",
+          "en": null
+        },
+        "summary": null,
+        "cover": null,
+        "types": [
+          "policy",
+          "doctoral",
+          "master",
+          "undergraduate"
+        ],
+        "published_at": "2026-10-09T07:05:32+07:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": 1,
+        "attachments": [
+          {
+            "file": {
+              "url": "{{BASE}}/files/announcements/wp-333-1.jpg",
+              "hash": "7e9fc8575633976b109e3348bc8b3ffb",
+              "size": 109090,
+              "mime": "image/jpeg"
+            },
+            "label": {
+              "th": "ประกาศฉบับเต็ม (ภาพ)",
+              "en": "Full announcement (image)"
+            }
+          }
+        ],
+        "modified": "2026-10-09T07:51:47+07:00"
+      },
+      {
+        "id": "ANN-2026-00002",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "ทำงานแล้วก็เรียนต่อได้! อัปสกิลคนทำงานยุคใหม่ จบไว 1.5 ปี พร้อมทุนสนับสนุน!",
+          "en": null
+        },
+        "body": {
+          "th": "<p>🚀 ทำงานแล้วก็เรียนต่อได้! อัปสกิลคนทำงานยุคใหม่ จบไว 1.5 ปี พร้อมทุนสนับสนุน!</p>\n<p>🎓 อยากเติบโตในสายงาน เพิ่มโอกาสก้าวหน้า หรือยกระดับศักยภาพการทำงาน?<br>ปริญญาโท การจัดการอุตสาหกรรม (แผน 3 แบบวิชาชีพ) วิศวฯ มช. พร้อมพาคุณไปอีกขั้น!</p>\n<p>👥 เหมาะกับคนทำงานหลากหลายสายอาชีพ<br>• บุคลากรมหาวิทยาลัยและสถาบันการศึกษา<br>• บุคลากรหน่วยงานภาครัฐ<br>• บุคลากรบริษัทและองค์กรภาคเอกชน<br>• วิศวกร หัวหน้างาน ผู้จัดการ และบุคลากรภาคอุตสาหกรรม</p>\n<p>💡 อัปสกิลครบทั้ง Hard Skills &amp; Soft Skills<br>Quality | Lean | Data Analytics | AI | Automation | Logistics พร้อมทักษะการคิดเชิงกลยุทธ์ การแก้ปัญหา การตัดสินใจ และการบริหารโครงการ</p>\n<p>🔥 ไฮไลต์ที่ห้ามพลาด<br>• เรียน 30 + ค้นคว้าอิสระ 6 หน่วยกิต<br>• วางแผนจบได้ภายใน 1 ปีครึ่ง<br>• รับทุนสนับสนุนเพิ่มเติม หากสำเร็จการศึกษาตามเกณฑ์ภายใน 1.5 ปี*</p>\n<p>📢 เปิดรับสมัคร ภาคการศึกษา 1/2570<br>• รอบ 1: 8 ธ.ค. 69 – 11 ก.พ. 70<br>• รอบ 2: 12 ก.พ. 70 – 1 เม.ย. 70<br>• รอบ 3: 2 เม.ย. 70 – 13 พ.ค. 70</p>\n<p>✨ ไม่ว่าคุณจะอยู่สายงานไหน ถึงเวลาต่อยอดความรู้ สร้างโอกาส และก้าวสู่อนาคตที่ดีกว่า!</p>\n<p>🔗 รายละเอียดหลักสูตร: https://sites.google.com/eng.cmu.ac.th/imcmu<br>📞 สอบถามเพิ่มเติม: 053-944125 ต่อ 107</p>\n<p>#IMCMU #ปริญญาโทการจัดการอุตสาหกรรม #วิศวะมช #เรียนต่อปริญญาโท #ทุนการศึกษา #เรียนจบใน1ปีครึ่ง #Upskill #Reskill #IndustrialManagement #CMU</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00002-cover.jpg",
+          "hash": "21c32a49344aee449e186f6da8778e16",
+          "size": 142106,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "master"
+        ],
+        "published_at": "2026-12-09T10:30:03+00:00",
+        "expires_at": null,
+        "pinned": true,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-12-09T10:30:03+00:00"
+      },
+      {
+        "id": "ANN-2026-00003",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "Special Lecture | บรรยายพิเศษจากนักวิจัย Free University of Bozen-Bolzano, Italy",
+          "en": null
+        },
+        "body": {
+          "th": "<p>📣 Special Lecture | บรรยายพิเศษจากนักวิจัย Free University of Bozen-Bolzano, Italy</p>\n<p>ภาควิชาวิศวกรรมอุตสาหการ คณะวิศวกรรมศาสตร์ มช. ขอเชิญนักศึกษาที่สนใจเข้าร่วมฟังการบรรยายพิเศษหัวข้อ</p>\n<p>🏭 “From Digital Models to Energy Digital Twins: Physics-Based Modeling of Mechatronic and Robotic Systems” โดย Dr.Chiara Nezzi <br>และ<br>🏭 \"From Watching to Coaching: Vision- and Skeleton-Language Models for Interpretable Multi-View Skill Assessment\" โดย Edoardo Bianchi</p>\n<p>📅 วันจันทร์ที่ 14 ธันวาคม 2569<br>🕐 เวลา 09.30-12.00 น.<br>📍 ห้องบรรยาย 2 ภาควิชาวิศวกรรมอุตสาหการ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่<br>โอกาสดีที่จะได้ฟังจากผู้เชี่ยวชาญตัวจริงแบบใกล้ชิด ไม่ควรพลาด! ✨<br>---------------------------------------------------------------<br>📣 Special Lecture | Free University of Bozen-Bolzano, Italy</p>\n<p>The Department of Industrial Engineering, Faculty of Engineering, Chiang Mai University, invites interested students to join a special lecture:</p>\n<p>🏭 “From Digital Models to Energy Digital Twins: Physics-Based Modeling of Mechatronic and Robotic Systems” โดย Dr.Chiara Nezzi <br>และ<br>🏭 \"From Watching to Coaching: Vision- and Skeleton-Language Models for Interpretable Multi-View Skill Assessment\" โดย Edoardo Bianchi</p>\n<p>📅 Monday, 14 December 2026<br>🕐 09:30AM - 12:00PM<br>📍 Lecture Room 2, Department of Industrial Engineering, Faculty of Engineering, CMU<br>A great opportunity to learn directly from a leading expert. Don’t miss it! ✨<br>#IndustrialEngineering #IECMU #LogisticsCMU #CMU #Unibz #SpecialLecture</p>",
+          "en": null
+        },
+        "summary": {
+          "th": "Special Lecture | บรรยายพิเศษจากนักวิจัย Free University of Bozen-Bolzano, Italy",
+          "en": null
+        },
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00003-cover.jpg",
+          "hash": "f6f7541bc34d09d4be0c990e752d44d7",
+          "size": 82745,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "general"
+        ],
+        "published_at": "2026-12-09T07:18:21+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-12-09T07:18:21+00:00"
+      },
+      {
+        "id": "ANN-2026-00004",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "เด็ก มช. ห้ามพลาด! AIS X CMU: UGC & AI Literacy Workshop",
+          "en": null
+        },
+        "body": {
+          "th": "<p>💚🚀 เด็ก มช. ห้ามพลาด! AIS X CMU: UGC &amp; AI Literacy Workshop<br> .<br>AIS จับมือมหาวิทยาลัยเชียงใหม่ ชวนน้อง ๆ นักศึกษา มช. ทุกคณะ ทุกสาขา ทุกชั้นปี มาร่วมเปิดประสบการณ์การเรียนรู้ AI และการสร้างสรรค์คอนเทนต์ยุคใหม่ ผ่าน Workshop สุดพิเศษที่เน้นการลงมือทำจริง!<br>✅ AI Content Creation Workshop<br>✅ AI Literacy &amp; Cyber Awareness<br>✅ UGC &amp; Soft Skills<br> .<br>ลุ้นรับเงินรางวัลมูลค่ารวมกว่า 10,000 บาท จาก AIS! <br>พร้อมรับ Certificate รับรองจาก AIS X CMU<br>เรียนรู้ทักษะ AI และการสร้างคอนเทนต์ที่นำไปใช้กับการเรียน กิจกรรม และพอร์ตโฟลิโอได้จริง<br> .<br>📅 วันเสาร์ที่ 12 ธันวาคม 2569<br>เวลา 13.00 – 16.00 น.<br>ห้องประชุม 201 ชั้น 2 สำนักบริการเทคโนโลยีสารสนเทศ (ITSC) มหาวิทยาลัยเชียงใหม่ รับจำนวนจำกัดเพียง 130 ที่นั่ง!<br> .<br>📢 เปิดรับสมัครแล้ววันนี้! - 11 ธันวาคม 2569 <br>ลงทะเบียนได้ที่ลิงก์ Fill | https://cmu.to/AISXCMU2026<br>หรือสเเกน QR Code จากโปสเตอร์เพื่อลงทะเบียนเข้าร่วมกิจกรรมได้เลย!<br> .<br>โอกาสดี ๆ แบบนี้ ชวนเพื่อนๆมาร่วมกิจกรรมกันเยอะๆน้าาาาา<br>สอบถามรายละเอียดได้ที่ : academyai@cmu.ac.th</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00004-cover.jpg",
+          "hash": "e3efbac8d541c4cd26e0d7896bc66048",
+          "size": 113739,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "general"
+        ],
+        "published_at": "2026-12-08T07:02:19+00:00",
+        "expires_at": "2027-06-30T23:59:59+07:00",
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-12-08T07:02:19+00:00"
+      },
+      {
+        "id": "ANN-2026-00005",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "เปิดโอกาสสู่ก้าวใหม่ของการเรียนรู้ กับทุนการศึกษาสำหรับผู้มีผลการเรียนดีเยี่ยมของภาควิชาวิศวกรรมอุตสาหการ ภาคการศึกษาที่ 1/2570",
+          "en": null
+        },
+        "body": {
+          "th": "<p>🎓✨ เปิดโอกาสสู่ก้าวใหม่ของการเรียนรู้ กับทุนการศึกษาสำหรับผู้มีผลการเรียนดีเยี่ยมของภาควิชาวิศวกรรมอุตสาหการ ภาคการศึกษาที่ 1/2570<br>.<br>ภาควิชาวิศวกรรมอุตสาหการ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ ขอเชิญชวนนักศึกษาระดับปริญญาตรี ภาควิชาวิศวกรรมอุตสาหการ ที่สนใจศึกษาต่อระดับปริญญาโท สมัครรับทุนการศึกษา 💙<br>.<br>🌟 เปิดรับสมัครจำนวน 2 ทุน<br>.<br>💰 สนับสนุนค่าธรรมเนียมการศึกษาตามที่จ่ายจริง สูงสุดไม่เกิน 25,000 บาท/ภาคการศึกษา<br>.<br>📚 สนับสนุนไม่เกิน 4 ภาคการศึกษาปกติ<br>.<br>โดยมีเงื่อนไข : เข้าศึกษาในระดับปริญญาโทของภาควิชาวิศวกรรมอุตสาหการ (IE, Logistics) หลักสูตรภาคปกติ แผน 2 แบบวิชาการเท่านั้น<br>.<br>📅 เปิดรับสมัครตั้งแต่วันนี้ – 11 กุมภาพันธ์ 2570</p>\n<p>📲 สแกน QR Code ในโปสเตอร์ เพื่อศึกษารายละเอียดและสมัครรับทุนได้เลย!<br>.<br>สอบถามข้อมูลเพิ่มเติมได้ที่<br>☎️ 053-944125-6 ต่อ 106<br>📧 rattiyakorn.c@cmu.ac.th<br>🏢 ห้องธุรการภาควิชาวิศวกรรมอุตสาหการ (ติดต่อพี่เพลิน)<br>.<br>💙 เพราะทุกก้าวของการเรียนรู้ คือโอกาสในการพัฒนาตนเองและสร้างอนาคตที่ดียิ่งขึ้น<br>.<br>#IEScholarship #ทุนการศึกษา #ทุนปริญญาโท #IndustrialEngineering #Logistics #วิศวกรรมอุตสาหการ #ChiangMaiUniversity #CMU</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00005-cover.jpg",
+          "hash": "f99d6cd556f3817bb74194ffe001d3c0",
+          "size": 173464,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "master",
+          "doctoral"
+        ],
+        "published_at": "2026-12-08T03:00:00+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-12-08T03:00:00+00:00"
+      },
+      {
+        "id": "ANN-2026-00006",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "รับสมัครนักศึกษาระดับบัณฑิตศึกษา ภาคการศึกษาที่ 1 ปีการศึกษา 2570",
+          "en": null
+        },
+        "body": {
+          "th": "<p>รับสมัครนักศึกษาระดับบัณฑิตศึกษา ภาคการศึกษาที่ 1 ปีการศึกษา 2570 <br>🎯เปิดรอบที่ 1: 8 ธ.ค.69 - 11 ก.พ.70<br>---------------------------------------------------------------<br>🌟 หลักสูตรวิศวกรรมศาสตรมหาบัณฑิต (M.Eng.)<br>สาขาวิชาวิศวกรรมโลจิสติกส์และการจัดการโซ่อุปทาน<br>📝สอบข้อเขียนและสัมภาษณ์: วันอาทิตย์ที่ 28 กุมภาพันธ์ 2570<br>🗓️ เปิดภาคเรียน: 21 มิถุนายน 2570<br>---------------------------------------------------------------<br>💼 หลักสูตรไหนที่ใช่สำหรับคุณ??<br>💡หลักสูตร แบบ 1 (ภาคปกติ ทำวิจัยอย่างเดียว 36 หน่วยกิต)<br>- ผู้สมัครสำเร็จการศึกษาระดับปริญญาตรีจากสาขาวิศวกรรมศาสตร์หรือเทียบเท่า และมีประสบการณ์การทำงานในงานที่เกี่ยวข้องกับการบริหาร การจัดการงานที่เกี่ยวข้องด้านอุตสาหกรรม โลจิสติกส์และการจัดการโซ่อุปทานมาไม่น้อยกว่า 2 ปี <br>.<br>💡หลักสูตร แบบ 2 (ภาคปกติ เรียนกระบวนวิชา 24 หน่วยกิต และทำวิจัย 12 หน่วยกิต)<br>- ผู้สมัครสำเร็จการศึกษาระดับปริญญาตรีจากสาขาวิศวกรรมศาสตร์ วิทยาศาสตร์ อุตสาหกรรมเกษตร หรือสาขาวิชาที่เกี่ยวข้อง หรือมีประสบการณ์การทำงานในงานที่เกี่ยวข้องโลจิสติกส์และการจัดการโซ่อุปทาน<br>- มีทุนสนันสนุนด้านผู้ช่วยสอน ทุนสนับสนุนการไปดูงานต่างประเทศ ทุนสนับสนุนการทำวิจัย<br>- มีทางเลือกสำหรับ Double Degree กับมหาวิทยาลัยในเยอรมัน และฝรั่งเศส**<br>.<br>💡หลักสูตร แบบ 3 (ภาคพิเศษ เรียน เสาร์-อาทิตย์)<br>(เรียนกระบวนวิชา 30 หน่วยกิต และทำการค้นคว้าอิสระ 6 หน่วยกิต)<br>- ผู้สมัครสำเร็จการศึกษาระดับปริญญาตรีจากทุกสาขา ถ้ามีประสบการณ์การทำงานจะได้รับการพิจารณาเป็นพิเศษ<br>- มีทุนสนับสนุนการทำวิจัย มีทุนสนับสนุนการไปดูงานต่างประเทศ**<br>-------------------------------------------------------------------<br>🔗 ช่องทางการสมัครและข้อมูลเพิ่มเติม:<br>สมัครเลย! ➡️ https://admission.reg.cmu.ac.th/gpas/<br>รายละเอียดหลักสูตร: https://ie.eng.cmu.ac.th/en/curriculum/master_logis<br>📞 ติดต่อสอบถาม:<br>คุณอ้ำ: โทร 053-944125-126 ต่อ 314<br>E-mail: thunyaluk.kiti@cmu.ac.th<br>Inbox Facebook Fanpage: https://www.facebook.com/m.eng.logisticscmu<br>อย่าพลาดโอกาสดีๆ ที่จะเติบโตในสายงานที่กำลังเป็นที่ต้องการของโลกปัจจุบันและอนาคตนะคะ  🥰<br>#IE #IECMU #LogisticsCMU <br>#ไออีมช #โลจิสติกส์มช</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00006-cover.jpg",
+          "hash": "9e8b9bd8bcd1caadb5aca52a82e4cdfd",
+          "size": 136974,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "master"
+        ],
+        "published_at": "2026-12-07T23:00:02+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-12-07T23:00:02+00:00"
+      },
+      {
+        "id": "ANN-2026-00007",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "ภาควิชาวิศวกรรมอุตสาหการ",
+          "en": null
+        },
+        "body": {
+          "th": "<p>ภาควิชาวิศวกรรมอุตสาหการ<br>ขอแสดงความยินดีกับ 👏✨<br>.<br>⚙️ รองศาสตราจารย์ ดร.ชวิศ บุญมี ⚙️<br>ร่วมกับ Huang Zhou และ Takashi Irohara <br>(เป็นความร่วมมือระหว่างมหาวิทยาลัยโซเฟีย ประเทศญี่ปุ่น และ มหาวิทยาลัยเชียงใหม่)<br>.<br>🎖️ได้รับรางวัล ʙᴇꜱᴛ ᴘᴀᴘᴇʀ ᴀᴡᴀʀᴅ<br>🏵️ บทความเรื่อง \"𝘾𝙝𝙚𝙘𝙠𝙥𝙤𝙞𝙣𝙩-𝘽𝙖𝙨𝙚𝙙 𝙁𝙖𝙞𝙧 𝘿𝙚𝙡𝙞𝙫𝙚𝙧𝙮<br>𝙤𝙛 𝙍𝙚𝙡𝙞𝙚𝙛 𝙎𝙪𝙥𝙥𝙡𝙞𝙚𝙨 𝙩𝙤 𝙀𝙫𝙖𝙘𝙪𝙖𝙩𝙞𝙤𝙣 𝙎𝙝𝙚𝙡𝙩𝙚𝙧𝙨 𝙐𝙨𝙞𝙣𝙜 𝙖 𝙏𝙧𝙖𝙘𝙠 𝙖𝙣𝙙 𝙈𝙪𝙡𝙩𝙞𝙥𝙡𝙚 𝘿𝙧𝙤𝙣𝙚𝙨 \"<br>.<br>ในงาน The 26th Asia-Pacific Industrial Engineering and Management Systems Conference (APIEMS 2026) 🏆<br>.<br>🗓️ระหว่างวันที่ 29 พฤศจิกายน – 2 ธันวาคม 2569<br>ณ เมืองปูซาน ประเทศเกาหลีใต้</p>\n<p>#IE #IECMU #APIEM #APIEM2026</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00007-cover.jpg",
+          "hash": "e7068434aef73cfdd1dac6ed2d4e67b8",
+          "size": 119099,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "general"
+        ],
+        "published_at": "2026-12-04T11:44:46+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-12-04T11:44:46+00:00"
+      },
+      {
+        "id": "ANN-2026-00008",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "ถึงเวลาเคลียร์ IS/THESIS วางแผนสอบ เตรียมตัวจบ!",
+          "en": null
+        },
+        "body": {
+          "th": "<p>🎓 ถึงเวลาเคลียร์ IS/THESIS วางแผนสอบ เตรียมตัวจบ!</p>\n<p>📢 นักศึกษา หลักสูตร Industrial Management (IM) ที่กำลังเตรียมสอบ IS/THESIS อย่าพลาด! ตรวจสอบกำหนดการจบ ภาคเรียนที่ 3/2569 และวางแผนยื่นเอกสารให้พร้อมตั้งแต่วันนี้</p>\n<p>🔥 ขอเน้นเป็นพิเศษ!<br>-นักศึกษารหัส 68 ภาคฤดูร้อน ปีการศึกษา 2569 อยู่ในภาคการศึกษาที่ชำระค่าธรรมเนียมแบบเหมาจ่าย (ลงทะเบียน ไม่ต้องชำระค่าเทอมเพิ่ม)อย่าลืมวางแผนสอบและยื่นเอกสารให้ทันตามกำหนด<br>-นักศึกษารหัส 65 ภาคการศึกษาสุดท้ายที่ครบระยะเวลาการศึกษาแล้ว ควรเร่งดำเนินการเพื่อไม่ให้พลาดโอกาสในการสำเร็จการศึกษา</p>\n<p>📌 เอกสารที่ต้องเตรียมสำหรับการยื่นขอสอบ IS/THESIS<br>✅ ร่างรายงาน IS/THESIS ฉบับสมบูรณ์<br>✅ แบบคำร้องขอสอบ (ผ่านการอนุมัติจากอาจารย์ที่ปรึกษาแล้ว)<br>✅ ผลการตรวจสอบ Turnitin (ลงนามรับรองแล้ว)<br>✅ ใบเสร็จรับเงินค่าธรรมเนียมการศึกษา (ภาคเรียนที่ยื่นขอสอบ)<br>✅ ผ่านเงื่อนไขภาษาอังกฤษ และมี GPA สะสมไม่น้อยกว่า 3.00</p>\n<p>📝 ขั้นตอนหลังยื่นเอกสาร<br>เมื่อนักศึกษาส่งเอกสารครบถ้วน เจ้าหน้าที่จะดำเนินการนัดหมายวันสอบกับคณะกรรมการสอบต่อไป</p>\n<p>📥 ดาวน์โหลดกำหนดการจบ ภาคเรียนที่ 3/2569 ได้ที่<br>🔗 https://cmu.to/is32569</p>\n<p>💡 อย่ารอให้ใกล้หมดเทอมแล้วค่อยเริ่ม! เตรียมเอกสารให้พร้อม ประสานอาจารย์ที่ปรึกษา และวางแผนวันสอบล่วงหน้า เพื่อให้การสำเร็จการศึกษาเป็นไปตามแผน</p>\n<p>#IMCMU #IndustrialManagement #IECMU #สอบIS #สอบThesis #กำหนดการจบ #นักศึกษารหัส65 #นักศึกษารหัส68 #เตรียมตัวจบ #บัณฑิตศึกษาCMU</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00008-cover.jpg",
+          "hash": "64f24a2958d644931855c078d460f46f",
+          "size": 135532,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "master"
+        ],
+        "published_at": "2026-12-04T10:00:04+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-12-04T10:00:04+00:00"
+      },
+      {
+        "id": "ANN-2026-00009",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "ᴄᴀʟʟ ꜰᴏʀ ᴀᴘᴘʟɪᴄᴀᴛɪᴏɴ 𝟣/𝟤𝟧70 | ถึงเวลาก้าวต่อของสายวิศวะ",
+          "en": null
+        },
+        "body": {
+          "th": "<p>🎓⚙️ ᴄᴀʟʟ ꜰᴏʀ ᴀᴘᴘʟɪᴄᴀᴛɪᴏɴ 𝟣/𝟤𝟧70 | ถึงเวลาก้าวต่อของสายวิศวะ<br>อยาก “เก่งขึ้นจริง” ไม่ใช่แค่มีวุฒิเพิ่มอีกใบใช่ไหม?<br>.<br>📌 หลักสูตรวิศวกรรมศาสตรมหาบัณฑิต<br>สาขาวิชาวิศวกรรมอุตสาหการ (Industrial Engineering)<br>ภาควิชาวิศวกรรมอุตสาหการ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ 🐘💜<br>เปิดรับสมัครเทอม 1/2570 รอบที่ 1 : ตั้งแต่ 8 ธันวาคม 2569 - 11 กุมภาพันธ์ 2570<br>.<br>✨ เลือกเส้นทางการเรียนที่ใช่สำหรับคุณ<br>🔹 ภาคปกติ<br>• แผน 1 (วิชาการ) : ทำวิทยานิพนธ์<br>• แผน 2 (วิชาการ) : เรียนกระบวนวิชา + วิทยานิพนธ์<br>.<br>🔹 ภาคพิเศษ<br>• แผน 3 (วิชาชีพ) : เรียนกระบวนวิชา + การค้นคว้าอิสระ<br>.<br>🎯 เหมาะสำหรับผู้สำเร็จการศึกษาระดับปริญญาตรี<br>สาขาวิชาวิศวกรรมศาสตร์หรือเทียบเท่า<br>พร้อมต่อยอดสู่สาย วิเคราะห์ระบบ ปรับปรุงกระบวนการ วางแผน และบริหารองค์กร<br>.<br>🚀 เพราะ IE คือกุญแจสำคัญขององค์กรยุคใหม่<br>คิดเป็น วิเคราะห์เป็น และเปลี่ยนไอเดียให้เกิดผลลัพธ์จริง<br>.<br>📲 สมัครได้ที่ : https://admission.reg.cmu.ac.th/gpas/<br>👉 ดูรายละเอียดหลักสูตรที่ :  https://ie.eng.cmu.ac.th/curriculum/master_ie<br>📞 สามารถสอบถามข้อมูลเพิ่มเติมได้ที่ : 053-944125 ต่อ 106 (คุณเพลิน)<br>.<br>#CMUIE #IECMU #วิศวกรรมอุตสาหการมช #เรียนต่อปริญญาโท #CallForApplication<br>#GraduateProgram #IndustrialEngineering #UpskillEngineer #Reskillอนาคต<br>#วิศวะเรียนต่อ #GraduateLife #NextStepEngineer</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00009-cover.jpg",
+          "hash": "9c99a6d3421244164609bc9e038e97ae",
+          "size": 164789,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "master",
+          "doctoral"
+        ],
+        "published_at": "2026-12-04T02:02:39+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-12-04T02:02:39+00:00"
+      },
+      {
+        "id": "ANN-2026-00010",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "ขอเชิญคณาจารย์ บุคลากร และนักศึกษา มช. ทุกท่านเข้าร่วมอบรม",
+          "en": null
+        },
+        "body": {
+          "th": "<p>📢 ขอเชิญคณาจารย์ บุคลากร และนักศึกษา มช. ทุกท่านเข้าร่วมอบรม<br>**Cyber Security for All**<br>เมื่อ AI กลายเป็นอาวุธไซเบอร์ คุณและองค์กร พร้อมรับมือแล้วหรือยัง</p>\n<p>🗓 วันจันทร์ที่ 14 ธันวาคม 2569<br>⏰ เวลา 9.30 – 12.00 น.<br>📍 Rice Grain Auditorium อุทยานวิทยาศาสตร์ และเทคโนโลยี มช.</p>\n<p>👤 วิทยากร: ดร.ปริญญา หอมเอนก<br>กรรมการผู้ทรงคุณวุฒิด้านการรักษาความมั่นคงปลอดภัยไซเบอร์</p>\n<p>สิ่งที่จะได้เรียนรู้<br>1. ภัยไซเบอร์ยุค AI: Deepfake, Phishing, แก๊งคอลเซ็นเตอร์<br>2. เมื่อมหาวิทยาลัยถูกโจมตี: Ransomware, ข้อมูลรั่ว, อีเมลปลอม<br>3. กฎหมายที่บุคลากรต้องรู้: PDPA และ พ.ร.บ.ไซเบอร์<br>4. ใช้ AI อย่างปลอดภัย: บุคลากรคือด่านแรกขององค์กร</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00010-cover.jpg",
+          "hash": "01c0e402156ad7b49758b6304696cff5",
+          "size": 142117,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "undergraduate"
+        ],
+        "published_at": "2026-12-01T06:42:41+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-12-01T06:42:41+00:00"
+      },
+      {
+        "id": "ANN-2026-00011",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "กิจกรรมอบรม “Crafting a Winning Resume”",
+          "en": null
+        },
+        "body": {
+          "th": "<p>📝✨ กิจกรรมอบรม “Crafting a Winning Resume”</p>\n<p>ภาควิชาวิศวกรรมอุตสาหการ ได้จัดกิจกรรมอบรมหัวข้อ “Crafting a Winning Resume” สำหรับนักศึกษาระดับปริญญาตรี สาขาวิชาวิศวกรรมอุตสาหการ เมื่อวันจันทร์ที่ 30 พฤศจิกายน 2569 เวลา 17.00–18.00 น. เพื่อเสริมสร้างความรู้และทักษะในการจัดทำเรซูเม่ให้โดดเด่น พร้อมเตรียมความพร้อมในการสมัครงาน 💼🎯</p>\n<p>🙏 ภาควิชาฯ ขอขอบคุณ บริษัท ออบเรย์ (ประเทศไทย) จำกัด และ คุณเกียรติคุณ วรกุล ที่ให้เกียรติเป็นวิทยากรถ่ายทอดความรู้และประสบการณ์อันเป็นประโยชน์แก่นักศึกษา เพื่อนำไปประยุกต์ใช้ในการจัดทำเรซูเม่และเตรียมความพร้อมสู่เส้นทางอาชีพต่อไป 🌟</p>\n<p>#วิศวกรรมอุตสาหการ #CraftingAWinningResume #เตรียมความพร้อมสู่การทำงาน #IECMU</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00011-cover.jpg",
+          "hash": "e283d632738ccf9b40e4f4513233fdae",
+          "size": 69256,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "undergraduate"
+        ],
+        "published_at": "2026-12-01T02:21:52+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-12-01T02:21:52+00:00"
+      },
+      {
+        "id": "ANN-2026-00012",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "ประกาศ รายชื่อนักศึกษาที่มีสิทธิเข้าร่วมฟังกิจกรรมหัว หัวข้อ “Crafting a Winning Resume” วันจันทร์ที่ 30 พฤศจิกายน 2569 เวลา 17.00 – 18.00 น",
+          "en": null
+        },
+        "body": {
+          "th": "<p>ประกาศ รายชื่อนักศึกษาที่มีสิทธิเข้าร่วมฟังกิจกรรมหัว หัวข้อ “Crafting a Winning Resume” วันจันทร์ที่ 30 พฤศจิกายน 2569 เวลา 17.00 – 18.00 น.  (เฉพาะนักศึกษาที่ฝึกงาน Summer นักศึกษาสหกิจ เข้าร่วมได้เลย)</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00012-cover.jpg",
+          "hash": "d4b7c73a7ed67f6133c19bf166e41b1d",
+          "size": 61128,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "undergraduate"
+        ],
+        "published_at": "2026-11-30T07:48:29+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-11-30T07:48:29+00:00"
+      },
+      {
+        "id": "ANN-2026-00013",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "ข่าวประชาสัมพันธ์",
+          "en": null
+        },
+        "body": {
+          "th": "<p>ข่าวประชาสัมพันธ์</p>\n<p>ทุนสนับสนุนค่าสอบวัดความสามารถทางภาษาอังกฤษตามมาตรฐานสากลTOEIC และ CMU TEGS ของนักศึกษาระดับบัณฑิตศึกษา ประจำปีการศึกษา 2569</p>\n<p>ที่มา : บัณฑิตศึกษา คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00013-cover.jpg",
+          "hash": "a9445fb1bb87d2e1e0366e5f0ca37d36",
+          "size": 150902,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "master"
+        ],
+        "published_at": "2026-11-30T07:33:59+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-11-30T07:33:59+00:00"
+      },
+      {
+        "id": "ANN-2026-00014",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "ข่าวประชาสัมพันธ์",
+          "en": null
+        },
+        "body": {
+          "th": "<p>ข่าวประชาสัมพันธ์</p>\n<p>ขอแจ้งประชาสัมพันธ์ให้ผู้สนใจติวภาษาอังกฤษ (CMU TEGS) ฟรี ทราบคะ สามารถลงชื่อสมัครเรียนได้ตั้งแต่วันที่ 1-15 ธันวาคม 2569 ตาม QR code ในประกาศหรือที่ลิงค์ https://forms.cloud.microsoft/r/tjbyfVKLFs</p>\n<p>ที่มา : บัณฑิตศึกษา คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00014-cover.jpg",
+          "hash": "afc3c0c2476b2e0021fa912d41fe3db2",
+          "size": 139002,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "master"
+        ],
+        "published_at": "2026-11-30T07:33:09+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-11-30T07:33:09+00:00"
+      },
+      {
+        "id": "ANN-2026-00015",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "นักศึกษาคนไหนลืมกุญแจไว้ในห้องน้ำชาย ชั้น 1 ให้มารับคืนที่พี่ต่าย",
+          "en": null
+        },
+        "body": {
+          "th": "<p>นักศึกษาคนไหนลืมกุญแจไว้ในห้องน้ำชาย ชั้น 1 ให้มารับคืนที่พี่ต่าย</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00015-cover.jpg",
+          "hash": "6919d2917ea2b1358781f5d8721d31af",
+          "size": 119015,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "undergraduate"
+        ],
+        "published_at": "2026-11-27T01:34:57+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-11-27T01:34:57+00:00"
+      },
+      {
+        "id": "ANN-2026-00016",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "ขอแสดงความยินดีกับ 👏✨️",
+          "en": null
+        },
+        "body": {
+          "th": "<p>ขอแสดงความยินดีกับ 👏✨️<br>.<br>⚙️ศาสตราจารย์ปฏิบัติ ดร.เศรษฐ์ สัมภัตตะกุล<br>.<br>เนื่องในโอกาสได้รับแต่งตั้งเป็น ✨️<br>\"ที่ปรึกษาการขับเคลื่อนยุทธศาสตร์ การป้องกันและแก้ไขปัญหาไฟป่า หมอกควัน และฝุ่นละอองของจังหวัดเชียงใหม่ ปี 2570\"<br>.<br>ยุทธศาสตร์ที่ 3<br>การจัดการพื้นที่เมือง<br>.<br>คำสั่งจังหวัดเชียงใหม่ ลงวันที่ 23 พฤศจิกายน 2569</p>\n<p>#IE #IECMU</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00016-cover.jpg",
+          "hash": "a616cd4f932e37789bef71a56ea53852",
+          "size": 85260,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "general"
+        ],
+        "published_at": "2026-11-26T10:28:53+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-11-26T10:28:53+00:00"
+      },
+      {
+        "id": "ANN-2026-00017",
+        "legacy_wp_id": null,
+        "kind": "news",
+        "title": {
+          "th": "อยากเรียนต่อปริญญาโท แต่ไม่อยากหยุดทำงาน? หรือกำลังมองหาหลักสูตรที่ต่อยอดอาชีพได้จริง?",
+          "en": null
+        },
+        "body": {
+          "th": "<p>🎓 อยากเรียนต่อปริญญาโท แต่ไม่อยากหยุดทำงาน? หรือกำลังมองหาหลักสูตรที่ต่อยอดอาชีพได้จริง?</p>\n<p>✨ ถึงเวลาอัปเกรดตัวเองกับหลักสูตร วิทยาศาสตรมหาบัณฑิต สาขาการจัดการอุตสาหกรรม (IM) มหาวิทยาลัยเชียงใหม่</p>\n<p>ไม่ว่าคุณจะจบสาขาไหน ทำงานสายอะไร ก็สามารถต่อยอดความรู้ด้านการจัดการอุตสาหกรรมได้!</p>\n<p>🚀 ทำไมต้องเรียน IM CMU?<br>✅ รับผู้จบปริญญาตรีทุกสาขาวิชา ทุกสายอาชีพ<br>✅ เรียนจบได้ภายใน 1 ปีครึ่ง ตามเงื่อนไขของหลักสูตร<br>✅ ค่าเล่าเรียนเพียง 31,500 บาท/ภาคการศึกษา<br>✅ มีให้เลือกทั้งแผนวิทยานิพนธ์ และ Coursework + Research<br>✅ พัฒนาทั้ง Soft Skills และ Hard Skills พร้อมนำไปประยุกต์ใช้ในการทำงาน</p>\n<p>💜 พิเศษ! มีทุนสนับสนุนการศึกษา</p>\n<p>💰 บุคคลทั่วไป / บุคลากรภาคอุตสาหกรรม รับทุนสูงสุด 7,000 บาท<br>💰 บุคลากรมหาวิทยาลัยเชียงใหม่ รับทุนสูงสุด 10,000 บาท</p>\n<p>พร้อมทุนสนับสนุนด้านการวิจัย การดูงาน การตีพิมพ์หรือเสนอผลงาน และทุนสำเร็จการศึกษาตามเงื่อนไข</p>\n<p>📌 เปิดรับสมัครนักศึกษาใหม่ ภาคการศึกษา 1/2570</p>\n<p>รอบที่ 1 : 8 ธ.ค. 2569 – 11 ก.พ. 2570<br>รอบที่ 2 : 12 ก.พ. – 1 เม.ย. 2570<br>รอบที่ 3 : 2 เม.ย. – 13 พ.ค. 2570</p>\n<p>อย่าปล่อยให้ประสบการณ์ทำงานหยุดอยู่แค่วันนี้ มาเติมความรู้ เพิ่มทักษะ และเปิดโอกาสใหม่ให้กับตัวเองไปด้วยกัน!</p>\n<p>📲 สมัครออนไลน์และดูรายละเอียดหลักสูตรได้จาก QR Code ในโปสเตอร์</p>\n<p>#IMCMU #IndustrialManagement #การจัดการอุตสาหกรรม #ปริญญาโทCMU #เรียนต่อปริญญาโท #ปริญญาโทมหาวิทยาลัยเชียงใหม่ #มหาวิทยาลัยเชียงใหม่ #คณะวิศวกรรมศาสตร์มช #เรียนต่อไม่ต้องลาออก #คนทำงานเรียนต่อได้ #UpskillReskill #ทุนการศึกษา #ทุนเรียนต่อ #เรียนจบได้ใน1ปีครึ่ง #รับสมัครนักศึกษา2570</p>",
+          "en": null
+        },
+        "summary": null,
+        "cover": {
+          "url": "{{BASE}}/files/announcements/ANN-2026-00017-cover.jpg",
+          "hash": "eac85f383579da42e6f556079cbd33f3",
+          "size": 115474,
+          "mime": "image/jpeg"
+        },
+        "types": [
+          "master"
+        ],
+        "published_at": "2026-11-26T05:00:05+00:00",
+        "expires_at": null,
+        "pinned": false,
+        "order": null,
+        "attachments": [],
+        "modified": "2026-11-26T05:00:05+00:00"
+      }
+    ]
+  }
+}

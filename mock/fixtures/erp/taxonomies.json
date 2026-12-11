@@ -1,0 +1,572 @@
+{
+  "message": {
+    "version": 1,
+    "generated_at": "2026-12-11T04:43:55+00:00",
+    "data": {
+      "research_areas": [
+        {
+          "key": "3d-printing-technology",
+          "name": {
+            "th": "3D Printing Technology",
+            "en": "3D Printing Technology"
+          },
+          "order": 0
+        },
+        {
+          "key": "advanced-material-synthesis",
+          "name": {
+            "th": "Advanced Material Synthesis",
+            "en": "Advanced Material Synthesis"
+          },
+          "order": 1
+        },
+        {
+          "key": "ai-machine-learning",
+          "name": {
+            "th": "AI/Machine Learning",
+            "en": "AI/Machine Learning"
+          },
+          "order": 2
+        },
+        {
+          "key": "automation",
+          "name": {
+            "th": "Automation",
+            "en": "Automation"
+          },
+          "order": 3
+        },
+        {
+          "key": "biomedical-engineering",
+          "name": {
+            "th": "Biomedical Engineering",
+            "en": "Biomedical Engineering"
+          },
+          "order": 4
+        },
+        {
+          "key": "carbon-water-footprints",
+          "name": {
+            "th": "Carbon/Water footprints",
+            "en": "Carbon/Water footprints"
+          },
+          "order": 5
+        },
+        {
+          "key": "cost-and-budget",
+          "name": {
+            "th": "Cost and Budget",
+            "en": "Cost and Budget"
+          },
+          "order": 6
+        },
+        {
+          "key": "data-mining",
+          "name": {
+            "th": "Data Mining",
+            "en": "Data Mining"
+          },
+          "order": 7
+        },
+        {
+          "key": "design-of-experiments",
+          "name": {
+            "th": "Design of Experiments",
+            "en": "Design of Experiments"
+          },
+          "order": 8
+        },
+        {
+          "key": "disaster-management",
+          "name": {
+            "th": "Disaster Management",
+            "en": "Disaster Management"
+          },
+          "order": 9
+        },
+        {
+          "key": "engineering-economics",
+          "name": {
+            "th": "Engineering Economics",
+            "en": "Engineering Economics"
+          },
+          "order": 10
+        },
+        {
+          "key": "entrepreneur",
+          "name": {
+            "th": "Entrepreneur",
+            "en": "Entrepreneur"
+          },
+          "order": 11
+        },
+        {
+          "key": "ergonomics",
+          "name": {
+            "th": "Ergonomics",
+            "en": "Ergonomics"
+          },
+          "order": 12
+        },
+        {
+          "key": "financial-engineering",
+          "name": {
+            "th": "Financial Engineering",
+            "en": "Financial Engineering"
+          },
+          "order": 13
+        },
+        {
+          "key": "fluid-and-thermodynamics",
+          "name": {
+            "th": "Fluid and Thermodynamics",
+            "en": "Fluid and Thermodynamics"
+          },
+          "order": 14
+        },
+        {
+          "key": "healthcare-management",
+          "name": {
+            "th": "Healthcare management",
+            "en": "Healthcare management"
+          },
+          "order": 15
+        },
+        {
+          "key": "humanitarian-logistics-management",
+          "name": {
+            "th": "Humanitarian logistics management",
+            "en": "Humanitarian logistics management"
+          },
+          "order": 16
+        },
+        {
+          "key": "industrial-automation",
+          "name": {
+            "th": "Industrial Automation",
+            "en": "Industrial Automation"
+          },
+          "order": 17
+        },
+        {
+          "key": "industrial-robotics",
+          "name": {
+            "th": "Industrial Robotics",
+            "en": "Industrial Robotics"
+          },
+          "order": 18
+        },
+        {
+          "key": "information-technology",
+          "name": {
+            "th": "Information Technology",
+            "en": "Information Technology"
+          },
+          "order": 19
+        },
+        {
+          "key": "innovation-management",
+          "name": {
+            "th": "Innovation Management",
+            "en": "Innovation Management"
+          },
+          "order": 20
+        },
+        {
+          "key": "innovation-management-and-entrepreneurship",
+          "name": {
+            "th": "Innovation Management and Entrepreneurship",
+            "en": "Innovation Management and Entrepreneurship"
+          },
+          "order": 21
+        },
+        {
+          "key": "it-and-data-analysis",
+          "name": {
+            "th": "IT and Data Analysis",
+            "en": "IT and Data Analysis"
+          },
+          "order": 22
+        },
+        {
+          "key": "knowledge-management",
+          "name": {
+            "th": "Knowledge Management",
+            "en": "Knowledge Management"
+          },
+          "order": 23
+        },
+        {
+          "key": "lean-and-six-sigma",
+          "name": {
+            "th": "Lean and Six Sigma",
+            "en": "Lean and Six Sigma"
+          },
+          "order": 24
+        },
+        {
+          "key": "lean-manufacturing",
+          "name": {
+            "th": "Lean Manufacturing",
+            "en": "Lean Manufacturing"
+          },
+          "order": 25
+        },
+        {
+          "key": "life-cycle-assessment",
+          "name": {
+            "th": "Life cycle assessment",
+            "en": "Life cycle assessment"
+          },
+          "order": 26
+        },
+        {
+          "key": "logistics-and-supply-chain-management",
+          "name": {
+            "th": "Logistics and Supply Chain Management",
+            "en": "Logistics and Supply Chain Management"
+          },
+          "order": 27
+        },
+        {
+          "key": "logistics-modeling",
+          "name": {
+            "th": "Logistics Modeling",
+            "en": "Logistics Modeling"
+          },
+          "order": 28
+        },
+        {
+          "key": "logistics-optimization",
+          "name": {
+            "th": "Logistics Optimization",
+            "en": "Logistics Optimization"
+          },
+          "order": 29
+        },
+        {
+          "key": "machine-learning-ai",
+          "name": {
+            "th": "Machine Learning/AI",
+            "en": "Machine Learning/AI"
+          },
+          "order": 30
+        },
+        {
+          "key": "maintenance",
+          "name": {
+            "th": "Maintenance",
+            "en": "Maintenance"
+          },
+          "order": 31
+        },
+        {
+          "key": "manufacturing-technology",
+          "name": {
+            "th": "Manufacturing Technology",
+            "en": "Manufacturing Technology"
+          },
+          "order": 32
+        },
+        {
+          "key": "material-analysis",
+          "name": {
+            "th": "Material Analysis",
+            "en": "Material Analysis"
+          },
+          "order": 33
+        },
+        {
+          "key": "material-modeling",
+          "name": {
+            "th": "Material Modeling",
+            "en": "Material Modeling"
+          },
+          "order": 34
+        },
+        {
+          "key": "material-processing-simulations",
+          "name": {
+            "th": "Material Processing Simulations",
+            "en": "Material Processing Simulations"
+          },
+          "order": 35
+        },
+        {
+          "key": "material-processing-technology",
+          "name": {
+            "th": "Material Processing Technology",
+            "en": "Material Processing Technology"
+          },
+          "order": 36
+        },
+        {
+          "key": "metaheuristics",
+          "name": {
+            "th": "Metaheuristics",
+            "en": "Metaheuristics"
+          },
+          "order": 37
+        },
+        {
+          "key": "micro-electro-mechanical-systems",
+          "name": {
+            "th": "Micro-Electro-Mechanical Systems",
+            "en": "Micro-Electro-Mechanical Systems"
+          },
+          "order": 38
+        },
+        {
+          "key": "motion-and-time-study",
+          "name": {
+            "th": "Motion and Time Study",
+            "en": "Motion and Time Study"
+          },
+          "order": 39
+        },
+        {
+          "key": "optimization",
+          "name": {
+            "th": "Optimization",
+            "en": "Optimization"
+          },
+          "order": 40
+        },
+        {
+          "key": "performance-measurement",
+          "name": {
+            "th": "Performance Measurement",
+            "en": "Performance Measurement"
+          },
+          "order": 41
+        },
+        {
+          "key": "plasma-technology",
+          "name": {
+            "th": "Plasma Technology",
+            "en": "Plasma Technology"
+          },
+          "order": 42
+        },
+        {
+          "key": "product-design",
+          "name": {
+            "th": "Product Design",
+            "en": "Product Design"
+          },
+          "order": 43
+        },
+        {
+          "key": "production-planning",
+          "name": {
+            "th": "Production Planning",
+            "en": "Production Planning"
+          },
+          "order": 44
+        },
+        {
+          "key": "production-planning-and-scheduling",
+          "name": {
+            "th": "Production Planning and Scheduling",
+            "en": "Production Planning and Scheduling"
+          },
+          "order": 45
+        },
+        {
+          "key": "production-quality-control",
+          "name": {
+            "th": "Production Quality Control",
+            "en": "Production Quality Control"
+          },
+          "order": 46
+        },
+        {
+          "key": "production-system-simulation",
+          "name": {
+            "th": "Production System Simulation",
+            "en": "Production System Simulation"
+          },
+          "order": 47
+        },
+        {
+          "key": "productivity-improvement",
+          "name": {
+            "th": "Productivity Improvement",
+            "en": "Productivity Improvement"
+          },
+          "order": 48
+        },
+        {
+          "key": "quality-assurance",
+          "name": {
+            "th": "Quality Assurance",
+            "en": "Quality Assurance"
+          },
+          "order": 49
+        },
+        {
+          "key": "residual-stresses-measurement",
+          "name": {
+            "th": "Residual Stresses Measurement",
+            "en": "Residual Stresses Measurement"
+          },
+          "order": 50
+        },
+        {
+          "key": "safety-engineering",
+          "name": {
+            "th": "Safety Engineering",
+            "en": "Safety Engineering"
+          },
+          "order": 51
+        },
+        {
+          "key": "simulation",
+          "name": {
+            "th": "Simulation",
+            "en": "Simulation"
+          },
+          "order": 52
+        },
+        {
+          "key": "sme-4-0-management",
+          "name": {
+            "th": "SME 4.0+ Management",
+            "en": "SME 4.0+ Management"
+          },
+          "order": 53
+        },
+        {
+          "key": "smes-productivity-improvement",
+          "name": {
+            "th": "SMEs Productivity Improvement",
+            "en": "SMEs Productivity Improvement"
+          },
+          "order": 54
+        },
+        {
+          "key": "social-engagement",
+          "name": {
+            "th": "Social Engagement",
+            "en": "Social Engagement"
+          },
+          "order": 55
+        },
+        {
+          "key": "statistical-process-control",
+          "name": {
+            "th": "Statistical Process Control",
+            "en": "Statistical Process Control"
+          },
+          "order": 56
+        },
+        {
+          "key": "statistics-for-quality-improvement",
+          "name": {
+            "th": "Statistics for Quality Improvement",
+            "en": "Statistics for Quality Improvement"
+          },
+          "order": 57
+        },
+        {
+          "key": "sustainable-development",
+          "name": {
+            "th": "Sustainable development",
+            "en": "Sustainable development"
+          },
+          "order": 58
+        },
+        {
+          "key": "sustainable-supply-chain",
+          "name": {
+            "th": "Sustainable Supply Chain",
+            "en": "Sustainable Supply Chain"
+          },
+          "order": 59
+        },
+        {
+          "key": "technology-management",
+          "name": {
+            "th": "Technology Management",
+            "en": "Technology Management"
+          },
+          "order": 60
+        },
+        {
+          "key": "thin-film-coating",
+          "name": {
+            "th": "Thin Film Coating",
+            "en": "Thin Film Coating"
+          },
+          "order": 61
+        },
+        {
+          "key": "university-industry-collaboration",
+          "name": {
+            "th": "University-Industry Collaboration",
+            "en": "University-Industry Collaboration"
+          },
+          "order": 62
+        },
+        {
+          "key": "welding-processes",
+          "name": {
+            "th": "Welding Processes",
+            "en": "Welding Processes"
+          },
+          "order": 63
+        }
+      ],
+      "announcement_types": [
+        {
+          "key": "general",
+          "name": {
+            "th": "ทั่วไป",
+            "en": "General"
+          },
+          "order": 0
+        },
+        {
+          "key": "conference",
+          "name": {
+            "th": "ประชุมวิชาการ",
+            "en": "Conference"
+          },
+          "order": 1
+        },
+        {
+          "key": "doctoral",
+          "name": {
+            "th": "ปริญญาเอก",
+            "en": "Doctoral"
+          },
+          "order": 2
+        },
+        {
+          "key": "master",
+          "name": {
+            "th": "ปริญญาโท",
+            "en": "Master"
+          },
+          "order": 3
+        },
+        {
+          "key": "undergraduate",
+          "name": {
+            "th": "ปริญญาตรี",
+            "en": "Undergraduate"
+          },
+          "order": 4
+        },
+        {
+          "key": "policy",
+          "name": {
+            "th": "ระเบียบและแนวปฏิบัติ",
+            "en": "Policies and Regulations"
+          },
+          "order": 5
+        }
+      ]
+    }
+  }
+}
