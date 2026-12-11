@@ -657,21 +657,42 @@ services:
 
 | # | Phase | Output | Depends on |
 | --- | --- | --- | --- |
-| 0 | **Contract and mock**: zod schemas from [`erpnext_api.md`](erpnext_api.md), Graph and MIS contracts; capture scripts; mock server with scenarios | `worker/contracts`, `mock/` serving all sources from committed fixtures | |
+| 0 ✅ | **Contract and mock**: zod schemas from [`erpnext_api.md`](erpnext_api.md), Graph and MIS contracts; capture scripts; mock server with scenarios | `worker/contracts`, `mock/` serving all sources from committed fixtures | |
 | 1 ✅ | **Foundation**: schema and migrations, DB client (WAL), worker runner (registry, lock, sync_run, files) and CLI (`pnpm sync`); cron and internal HTTP later | `pnpm sync all` works against the mock, every scenario behaves as §6 says | 0 |
-| 2 | **Design**: moodboard, daisyUI theme, layout, navbar/footer, core cards, bilingual helpers (done: `t()`, `<Bi>`) | Style guide page `/dev/styleguide` | runs alongside 1 |
+| 2 ▶ | **Design** (next; see "Phase 2 plan" below): theme, layout shell, navbar/footer, core components on mock data, one full page wired to SQLite. Bilingual helpers done (`t()`, `<Bi>`) | Style guide page `/dev/styleguide`, one real page | 1 |
 | 3 | **Static pages**: about, service, contact, former faculty | Prerendered pages | 2 |
 | 3a | **Curriculum scaffolding**: registry, types, `courses.ts` per program (ids and groups from each PDF), `check:curriculum`, facilities data | Registry and `courses.ts` files that pass `check:curriculum` | 0 |
-| 3b | **MIS courses job**: contract, client, `mis.courses`, `course` table | Details for every referenced course in SQLite | 1, 3a |
+| 3b ✅ | **MIS courses job**: contract, client, `mis.courses`, `course` table (built in phase 1; reads the placeholder IEL 2571 list until 3a) | Details for every referenced course in SQLite | 1, 3a |
 | 3c | **Curriculum pages**: toolkit components, then each program's sub-pages (one program at a time, reviewed by its director), `/courses`, `/courses/[id]` | Full curriculum section on live MIS data | 2, 3a, 3b |
 | 4 | **Dynamic pages**: home, announcements, people lists, `/people/[code]`, executives; `/media` and CV routes. Research-center pages are static, alongside phase 3 | All SSR pages on mock data | 1, 2 |
-| 5 | **Facebook job** with media download | Live FB posts on home | 1 |
+| 5 ✅ | **Facebook job** with media download and de-duplication (built in phase 1; home page display is in phase 4) | Live FB posts on home | 1 |
 | 6 | **ERPNext endpoint live**: point `ERP_URL` at ERPNext; initial import of the converted fixtures into ERPNext; cron, internal HTTP, admin API, Telegram alerts, "Sync website" button in ERPNext | Live data | ERPNext endpoint |
 | 7 | **Scopus via ERPNext** | Metrics and publications on profiles | ERPNext Scopus module |
 | 8 | **SEO and launch prep**: sitemap, hreflang, OG, JSON-LD, legacy redirects, 404/500 | | 4 |
 | 9 | **Cutover**: staging subdomain, content parity check against the old site, point the VM nginx at the new container port, keep the old container ready for rollback for 2 weeks | | all |
 
 Phase 7 can come after launch. Until it does, profiles show Scopus data from the fixtures, or hide the section.
+
+### Phase 2 plan (design), written 2026-12-11
+
+Design **in code**, not in a separate mockup tool: daisyUI themes and Tailwind make trying a look in the browser cheap, and nothing is designed twice. Design against **real mock data** (`pnpm mock`, then `pnpm sync all`): 48 people with photos, 17 announcements, 125 Facebook posts, 243 courses. That shows the hard cases early: long Thai names, missing English names, people without photos, long course descriptions.
+
+Steps:
+
+1. **Theme**: colours (CMU / Engineering), Thai-friendly font (IBM Plex Sans Thai, Noto Sans Thai or Anuphan), type scale, spacing, line heights tuned for Thai. One custom daisyUI theme (dark mode optional, decide later).
+2. **Layout shell**: `BaseLayout`, navbar (desktop and mobile), footer, page container, breadcrumbs, language switcher; works in `th` and `/en`; `<html lang>`, title and description per page.
+3. **Web reads SQLite**: the read-only `db` in pages (`src/db/client.ts`), the `/media/<hash>.<ext>` route (immutable cache headers) and the CV route. First time the web side uses the database, so prove it here.
+4. **`/dev/styleguide`** (not in production builds): colours, type, buttons, and core components rendered from the database: PersonCard, NewsCard, FBPostCard, Breadcrumbs, Pagination, EmptyState. Curriculum toolkit pieces too (CreditStructure bar, StudyPlanGrid, CourseChip, CourseList), using the placeholder IEL 2571 course list, because curriculum is the priority for the redesign.
+5. **One complete page** to validate the look and the data path together: `/people` (faculty list with research-area filter) or the home page.
+
+Then phase 4 (dynamic pages) and 3a/3c (curriculum) build on these components.
+
+Waiting on the owner before step 1 (see §14, questions 6, 15, 16, 17):
+
+- Brand guideline (colours, logo use) and department logo files, ideally SVG.
+- 2 or 3 reference university or department sites whose look is liked, and what to avoid from the old site besides the plain curriculum pages.
+- Navigation: keep the old top menu, or a fresh outline? Offer: draft one from the routes in §8 for review.
+- Review format: working pages in the dev server (proposed), or a static visual mockup first to approve the direction.
 
 ---
 
@@ -710,3 +731,6 @@ Phase 7 can come after launch. Until it does, profiles show Scopus data from the
 12. Who owns the facilities, careers and admission content, and how often does it change (stay in git, or move to ERPNext later)?
 13. **Code `TY` is used twice in WordPress**: lecturer Tanyanuparb Anantana and staff member Thunyaluk Kitiviriyachai. Codes must be unique in ERPNext; the fixtures give the staff member the placeholder `TYS` until the real code is chosen. The lecturer's fixture photo was lost (both were saved as `ty.jpg`) and comes back on the next `capture:erp` (WordPress was down, HTTP 502, on 2026-12-11).
 14. Facebook token expiry warnings (`debug_token`) arrive with the Telegram alerts in phase 6; until then an expired token shows as a failed `facebook.feed` run.
+15. **Design references**: 2 or 3 sites whose look is liked, and what to avoid from the old site (phase 2).
+16. **Navigation**: keep the old site's top menu structure, or a fresh outline drafted from §8 (phase 2)?
+17. **Design review format**: working pages in the dev server, or a static mockup first (phase 2)?
